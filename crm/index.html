@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<style>:root{color-scheme:light;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>GRIFFNER CRM Decision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&display=swap">
+<style>
+/* Ten plan sheets, one screen each, like a set of house drawings: every sheet ends in a title block (project, date, sheet number), the 5:4 GRIFFNER field is the one yellow per sheet, faint plan lines frame the cover. English and German on one page. Figtree stands in for Ofelia. */
+:root {
+  --ground: #FFFFFF;
+  --ink: #000000;
+  --muted: #4A4946;
+  --line: #CACACA;
+  --band: #CFC3B3;
+  --band-muted: #3F3B35;
+  --gelb: #FFB200;
+  --on-gelb: #000000;
+  --font: "Figtree", "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #000000; --ink: #FFFFFF; --muted: #CACACA; --line: #444442;
+    --band: #3A3833; --band-muted: #D8D2C8; --gelb: #FFB200; --on-gelb: #000000; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ground: #000000; --ink: #FFFFFF; --muted: #CACACA; --line: #444442;
+  --band: #3A3833; --band-muted: #D8D2C8; --gelb: #FFB200; --on-gelb: #000000; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+@media (min-width: 900px) and (min-height: 620px) { html { scroll-snap-type: y proximity; } }
+body { background: var(--ground); color: var(--ink); font-family: var(--font); font-size: 18px; line-height: 1.5; }
+p, h1, h2, h3, ol, ul { margin: 0; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--gelb); outline-offset: 2px; }
+
+/* Sheets */
+.slide {
+  display: flex; scroll-snap-align: start; border-bottom: 1px solid var(--line);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 64px 24px;
+}
+@media (min-width: 900px) and (min-height: 620px) { .slide { min-height: 100svh; padding-block: 48px 28px; } }
+.sheet { width: 100%; max-width: 1160px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px; }
+.main { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 32px; min-width: 0; }
+.kicker { font-size: 0.875rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); display: inline-flex; align-items: center; gap: 10px; }
+.kicker.hot::before { content: ""; width: 20px; height: 16px; background: var(--gelb); flex: none; }
+.display { font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; line-height: 1.04; text-wrap: balance; overflow-wrap: break-word; hyphens: manual; }
+h1.display { font-size: clamp(2.25rem, 6.6vw, 5rem); max-width: 15ch; }
+h2.display { font-size: clamp(1.875rem, 4.2vw, 3.375rem); max-width: 22ch; }
+.lede { font-size: clamp(1.125rem, 1.7vw, 1.375rem); max-width: 54ch; }
+.note { color: var(--muted); font-size: 0.9375rem; max-width: 80ch; }
+.head { display: flex; flex-direction: column; gap: 16px; }
+
+/* Drawing title block */
+.tb { display: flex; flex-wrap: wrap; gap: 4px 28px; border-top: 1px solid var(--ink); padding-top: 10px; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tb b { color: var(--ink); font-weight: 600; }
+
+/* Cover plan */
+.plan { position: relative; padding-top: 24px; overflow: hidden; }
+.mark { position: relative; width: 160px; display: flex; flex-direction: column; gap: 12px; z-index: 1; }
+.field { width: 100%; aspect-ratio: 5 / 4; background: var(--gelb); max-width: 100%; }
+.mark svg { width: 100%; height: auto; display: block; color: var(--ink); }
+.g { position: absolute; background: var(--line); pointer-events: none; }
+.g.h { left: 0; right: 0; height: 1px; }
+.g.v { top: 0; width: 1px; height: 236px; }
+.g.t { top: 24px; } .g.b { top: 152px; } .g.l { left: 0; } .g.r { left: 160px; }
+.g.m { top: 88px; left: 160px; right: 0; height: 0; background: none; border-top: 1px dotted var(--line); }
+#s1 .sheet { gap: 20px; }
+#s1 .main { gap: 20px; }
+#s1 h1.display { font-size: clamp(2.25rem, min(6vw, 7vh), 4.5rem); }
+.cover-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--ink); max-width: 860px; }
+.cover-facts > div { padding: 14px 20px 0 0; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.cover-facts > div + div { padding-left: 20px; border-left: 1px solid var(--line); }
+.cover-facts b { font-size: clamp(1.75rem, 3.4vw, 2.5rem); font-weight: 300; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.cover-facts span { color: var(--muted); font-size: 0.9375rem; }
+
+/* Four points */
+.four { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; counter-reset: p; }
+.four li { counter-increment: p; display: grid; align-content: start; grid-template-columns: 52px minmax(0, 1fr); gap: 4px 16px; padding: 20px 0; border-top: 2px solid var(--ink); }
+.four li::before { content: counter(p); font-weight: 300; font-size: 2.5rem; line-height: 1; font-variant-numeric: tabular-nums; grid-row: span 2; }
+.four h3 { font-size: 1.25rem; font-weight: 600; line-height: 1.3; }
+.four p { color: var(--muted); }
+
+/* Journey */
+.jr { border-top: 2px solid var(--ink); }
+.jr-row { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 10px 20px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.jr-ph { font-weight: 600; font-size: 1.125rem; }
+.jr-ph small { display: block; color: var(--muted); font-weight: 400; font-size: 0.875rem; }
+.steps { list-style: none; padding: 0; display: flex; flex-wrap: wrap; align-items: flex-start; align-content: flex-start; gap: 8px; }
+.steps li { border: 1px solid var(--line); padding: 6px 12px; display: inline-flex; gap: 8px; align-items: baseline; font-size: 1rem; }
+.steps li b { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--muted); }
+.steps li.key { border-color: var(--ink); }
+.steps li.key::before { content: ""; width: 15px; height: 12px; background: var(--gelb); align-self: center; flex: none; }
+
+/* Four options */
+.opts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.opt { border-top: 2px solid var(--ink); padding-top: 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.opt.own { border-top-style: dashed; }
+.role { font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); display: inline-flex; align-items: center; gap: 8px; min-height: 16px; }
+.role.best { color: var(--ink); }
+.role.best::before { content: ""; width: 15px; height: 12px; background: var(--gelb); flex: none; }
+.opt h3 { font-size: 1.25rem; font-weight: 600; line-height: 1.25; }
+.opt p { color: var(--muted); font-size: 1rem; }
+.opt .cost { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 2px; }
+.opt .cost b { font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 300; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.opt .cost span { color: var(--muted); font-size: 0.875rem; }
+
+/* Side by side */
+.scroll { overflow-x: auto; }
+.mx { border-collapse: collapse; width: 100%; min-width: 600px; border-top: 2px solid var(--ink); font-size: 1.0625rem; }
+.mx th, .mx td { padding: 14px 12px; border-bottom: 1px solid var(--line); text-align: center; vertical-align: middle; }
+.mx th:first-child, .mx td:first-child { text-align: left; padding-left: 0; font-weight: 600; }
+.mx thead th { font-weight: 600; vertical-align: bottom; }
+.mx thead th:first-child { font-weight: 400; color: var(--muted); font-size: 0.875rem; }
+.mx thead th.best::before { content: ""; display: block; width: 20px; height: 16px; background: var(--gelb); margin: 0 auto 8px; }
+.mx .own { border-left: 1px dashed var(--line); }
+.m { display: inline-flex; gap: 4px; }
+.m i { width: 15px; height: 12px; background: var(--line); display: block; }
+.m3 i, .m2 i:nth-child(-n+2), .m1 i:first-child { background: var(--ink); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 28px; color: var(--muted); font-size: 0.9375rem; }
+.legend > span { display: inline-flex; align-items: center; gap: 10px; }
+
+/* Cost ranges, one scale 0 to 100 thousand euro */
+.bars { display: flex; flex-direction: column; gap: 16px; border-top: 2px solid var(--ink); padding-top: 22px; }
+.bar-row { display: grid; grid-template-columns: 210px minmax(0, 1fr) 150px; gap: 6px 20px; align-items: center; }
+.bar-row .n { font-weight: 600; font-size: 1.0625rem; }
+.bar-row .n small { display: block; font-weight: 400; color: var(--muted); font-size: 0.875rem; }
+.bar-row .r { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; font-size: 1.125rem; }
+.track { display: flex; height: 26px; border-left: 1px solid var(--ink); min-width: 0; }
+.track i { display: block; height: 100%; }
+.lo { background: var(--ink); }
+.hi { background: repeating-linear-gradient(135deg, var(--muted) 0 1.5px, transparent 1.5px 6px); box-shadow: inset 0 0 0 1px var(--line); }
+.bar-row.ref .lo { background: var(--line); }
+.bar-row.ref .n, .bar-row.ref .r { color: var(--muted); }
+.axis { display: grid; grid-template-columns: 210px minmax(0, 1fr) 150px; gap: 20px; color: var(--muted); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+.axis div { grid-column: 2; display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 4px; }
+.sw { width: 24px; height: 12px; display: inline-block; flex: none; }
+
+/* Own build */
+.split { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+.nums { display: flex; flex-direction: column; border-top: 2px solid var(--ink); }
+.nums > div { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 4px 20px; padding: 16px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.nums b { font-size: clamp(2rem, 3.6vw, 2.75rem); font-weight: 300; line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.nums span { color: var(--muted); }
+.cond { background: var(--band); padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+.cond h3 { font-size: 1.125rem; font-weight: 600; }
+.cond ol { padding-left: 22px; display: flex; flex-direction: column; gap: 10px; }
+.cond li { padding-left: 4px; }
+.cond p { color: var(--band-muted); font-size: 0.9375rem; }
+
+/* Recommendation */
+.recs { border-top: 2px solid var(--ink); margin: 0; }
+.recs > div { display: grid; grid-template-columns: 210px minmax(0, 1fr) 140px; gap: 6px 20px; padding: 18px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.recs dt { font-weight: 600; font-size: 0.875rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.recs dd { margin: 0; font-size: 1.125rem; }
+.recs dd.c { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); font-size: 1rem; white-space: nowrap; }
+.recs dd strong { font-weight: 600; }
+
+/* Dates */
+.dates { list-style: none; padding: 0; border-top: 2px solid var(--ink); }
+.dates li { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 6px 20px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.dates .d { font-weight: 600; font-variant-numeric: tabular-nums; display: flex; align-items: baseline; gap: 10px; }
+.dates li.key .d::before { content: ""; width: 15px; height: 12px; background: var(--gelb); flex: none; align-self: center; }
+.dates li.key span:last-child { font-weight: 600; }
+
+/* Questions */
+.asks { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; counter-reset: a; }
+.asks li { counter-increment: a; display: grid; align-content: start; grid-template-columns: 52px minmax(0, 1fr); gap: 4px 16px; padding: 20px 0; border-top: 2px solid var(--ink); }
+.asks li::before { content: counter(a); font-weight: 300; font-size: 2.5rem; line-height: 1; font-variant-numeric: tabular-nums; grid-row: span 2; }
+.asks h3 { font-size: 1.25rem; font-weight: 600; line-height: 1.3; }
+.asks p { color: var(--muted); }
+.close { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; }
+.close .mark { width: 120px; }
+.more { font-size: 1rem; max-width: 60ch; }
+.more a { font-weight: 600; }
+
+/* Language and presenter controls */
+.deck { position: fixed; z-index: 5; right: calc(16px + env(safe-area-inset-right, 0px)); top: calc(12px + env(safe-area-inset-top, 0px)); display: flex; align-items: stretch; background: var(--ground); border: 1px solid var(--ink); }
+.deck button { font: inherit; font-size: 0.875rem; font-weight: 600; color: var(--ink); background: transparent; border: 0; padding: 8px 12px; cursor: pointer; }
+.deck button:hover { background: var(--band); }
+.deck button[aria-pressed="true"] { background: var(--ink); color: var(--ground); }
+.langs, .pager { display: flex; align-items: stretch; }
+.langs button { letter-spacing: 0.08em; min-width: 44px; }
+.pager { display: none; border-left: 1px solid var(--ink); }
+.pager button + button, .pager output { border-left: 1px solid var(--line); }
+.pager output { padding: 8px 12px; font-size: 0.875rem; font-variant-numeric: tabular-nums; min-width: 72px; text-align: center; }
+@media (min-width: 900px) { .pager { display: flex; } .deck { right: calc(20px + env(safe-area-inset-right, 0px)); } }
+
+@media (max-width: 1000px) {
+  .opts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; }
+}
+@media (max-width: 720px) {
+  body { font-size: 17px; }
+  .sheet { gap: 28px; }
+  .main { gap: 24px; }
+  .four, .asks { grid-template-columns: 1fr; }
+  .jr-row { grid-template-columns: 1fr; }
+  .opts { grid-template-columns: 1fr; }
+  .cover-facts { grid-template-columns: 1fr; }
+  .cover-facts > div { padding: 14px 0; }
+  .cover-facts > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+  .bar-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .bar-row .track { grid-column: 1 / -1; grid-row: 2; }
+  .axis { grid-template-columns: 1fr; }
+  .axis div { grid-column: 1; }
+  .split { grid-template-columns: 1fr; gap: 28px; }
+  .nums > div { grid-template-columns: 1fr; }
+  .recs > div { grid-template-columns: 1fr; gap: 4px; }
+  .recs dd.c { text-align: left; }
+  .dates li { grid-template-columns: 1fr; gap: 2px; }
+}
+@media print {
+  .deck { display: none; }
+  .slide { min-height: auto; break-after: page; border-bottom: 0; }
+}
+</style>
+</head>
+<body>
+<!-- 01 Cover -->
+<section class="slide" id="s1" aria-labelledby="t1">
+  <div class="sheet">
+    <div class="plan">
+      <span class="g h t" aria-hidden="true"></span>
+      <span class="g h b" aria-hidden="true"></span>
+      <span class="g v l" aria-hidden="true"></span>
+      <span class="g v r" aria-hidden="true"></span>
+      <span class="g m" aria-hidden="true"></span>
+      <div class="mark" role="img" aria-label="GRIFFNER">
+        <span class="field"></span>
+        <svg viewBox="0 878.45 1000 127.11" aria-hidden="true" focusable="false"><path fill="currentColor" d="M25.6175,943.7201c0,11.20975 3.53369,20.21351 10.65137,27.03844c7.15581,6.86148 17.16066,10.74236 30.87103,10.74236c4.96815,0 8.50697,-0.8061 12.3691,-1.96933l0,-42.46217h24.9939l0,57.77744l-1.226,0.90146c-6.02352,4.42902 -21.12992,9.8111 -36.9165,9.8111c-20.21738,0 -37.18365,-6.8534 -48.50981,-17.79528c-11.35724,-10.9719 -17.85059,-26.86115 -17.85059,-44.04402c0,-18.28634 7.01257,-35.0372 19.08935,-46.58802c12.04754,-11.52285 29.94264,-18.68108 51.01265,-18.68108c13.2843,0 26.20787,3.04911 33.95395,7.42282l1.53825,0.86855l0,25.04651l-4.45708,-2.28646c-7.71088,-3.95564 -19.01914,-7.46063 -30.09972,-7.46063c-14.73455,0 -25.71753,4.16415 -33.58926,11.64783c-7.83912,7.45268 -11.83064,17.42693 -11.83064,30.03047z M205.21355,966.00257c-3.38938,0.35155 -6.23481,0.58183 -10.71755,0.58183c-7.65244,0 -10.69508,-0.3876 -14.8635,-0.99759v37.47819h-25.3057l0,-123.055h46.717c15.87667,0.06529 28.81055,3.90787 37.29433,10.86786c8.5691,7.02999 13.32017,17.93298 13.32017,30.54854c0,9.38225 -2.39398,17.82267 -6.66033,24.32575c-4.27781,6.52054 -9.10355,10.24684 -15.53701,13.6009l27.13716,43.71195h-28.74392zM218.55349,937.7964c4.91627,-3.75645 6.8637,-8.60615 6.8637,-16.0582c0,-5.99161 -1.27187,-9.96813 -5.14359,-13.16941c-4.03263,-3.33434 -10.22514,-5.18466 -20.78881,-5.12389h-19.8523v39.26481c4.00979,0.61469 7.50415,0.90749 14.7076,0.90749c11.61829,0 19.15071,-1.95248 24.2134,-5.8208z M324.29349,880.01l0,123.055h-24.9939v-123.055z M402.85289,903.7567v22.2438l41.1576,0l0,23.7467l-41.1576,0v53.3178h-25.3057l0,-123.055l68.3341,0l0,23.7467z M516.80159,903.7567v22.2438l41.1576,0l0,23.7467l-41.1576,0v53.3178h-25.3057l0,-123.055l68.3341,0l0,23.7467z M715.09218,1003.6886h-7.41239l-77.24131,-73.84446l0,73.22086h-24.9939l0,-123.8345h7.08819l77.40961,72.97777l0,-72.19827l25.1498,0z M849.77558,1003.065h-82.0533l0,-123.055l80.4943,0l0,23.7467l-56.124,0v22.2438l53.3178,0v23.7467l-53.3178,0v29.5711l57.683,0z M948.61543,966.00257c-3.38938,0.35155 -6.23481,0.58183 -10.71755,0.58183c-7.65244,0 -10.69508,-0.3876 -14.8635,-0.99759v37.47819h-25.3057l0,-123.055h46.717c15.87667,0.06529 28.81055,3.90787 37.29433,10.86786c8.5691,7.02999 13.32017,17.93298 13.32017,30.54854c0,9.38225 -2.39398,17.82267 -6.66033,24.32575c-4.27781,6.52054 -9.10355,10.24684 -15.53701,13.6009l27.13716,43.71195h-28.74392zM961.95537,937.7964c4.91627,-3.75645 6.8637,-8.60615 6.8637,-16.0582c0,-5.99161 -1.27187,-9.96813 -5.14359,-13.16941c-4.03263,-3.33434 -10.22514,-5.18466 -20.78881,-5.12389h-19.8523v39.26481c4.00979,0.61469 7.50415,0.90749 14.7076,0.90749c11.61829,0 19.15071,-1.95248 24.2134,-5.8208z"/></svg>
+      </div>
+    </div>
+    <div class="main">
+      <p class="kicker" data-t="k1">For Hannes · New CRM</p>
+      <h1 class="display" id="t1" data-t="h1">One system from first call to handover.</h1>
+      <p class="lede" data-t="lede">Sellsation is no longer in use. I checked more than 150 products and the option to build our own. Four are left, and I need four answers from you before we decide on 18 December.</p>
+      <div class="cover-facts">
+        <div><b>4</b><span data-t="f1">options left: HubSpot, CAS, monday, our own build</span></div>
+        <div><b>€5–91k</b><span data-t="f2">over three years for 20 users, from cheapest to dearest</span></div>
+        <div><b data-t="f3b">18 Dec</b><span data-t="f3">decision day, after the demos</span></div>
+      </div>
+    </div>
+    <p class="tb"><b>GRIFFNER</b><span data-t="crm">New CRM</span><span>Paul Borlovan</span><span data-t="date">1 December 2026</span><span><span data-t="sheet">Sheet</span> 01 / 10</span></p>
+  </div>
+</section>
+
+<!-- 02 Requirements -->
+<section class="slide" id="s2" aria-labelledby="t2">
+  <div class="sheet">
+    <div class="main">
+      <div class="head">
+        <p class="kicker" data-t="k2">What we need</p>
+        <h2 class="display" id="t2" data-t="h2">Four things it must do.</h2>
+      </div>
+      <ol class="four">
+        <li><h3 data-t="r1h">Follow the Journey</h3><p data-t="r1p">Our 14 steps are the standard. Some clients skip a step, some need extra ones.</p></li>
+        <li><h3 data-t="r2h">Show where every client stands</h3><p data-t="r2p">One overview to plan production, money and sales ahead.</p></li>
+        <li><h3 data-t="r3h">Work for 17 people</h3><p data-t="r3p">Inside sales (2) plus 15 salespeople on phone or laptop. Each reads their leads and reports the status.</p></li>
+        <li><h3 data-t="r4h">Come with help</h3><p data-t="r4p">Onboarding, set-up and support from the vendor. We shape the flow and the views ourselves.</p></li>
+      </ol>
+    </div>
+    <p class="tb"><b>GRIFFNER</b><span data-t="crm">New CRM</span><span data-t="tb2">Requirements</span><span><span data-t="sheet">Sheet</span> 02 / 10</span></p>
+  </div>
+</section>
+
+<!-- 03 Journey -->
+<section class="slide" id="s3" aria-labelledby="t3">
+  <div class="sheet">
+    <div class="main">
+      <div class="head">
+        <p class="kicker" data-t="k3">The process</p>
+        <h2 class="display" id="t3" data-t="h3">The Journey becomes the pipeline.</h2>
+      </div>
+      <div class="jr">
+        <div class="jr-row">
+          <div class="jr-ph"><span data-t="lead">Lead</span><small data-t="leadsub">before the Journey</small></div>
+          <ul class="steps"><li data-t="new">New enquiry</li><li data-t="qual">Qualified</li></ul>
+        </div>
+        <div class="jr-row">
+          <div class="jr-ph">Besser planen.<small>Tag 01 bis 07</small></div>
+          <ul class="steps"><li><b>01</b>Architekturkonzept</li><li><b>02</b>Machbarkeitsanalyse</li><li><b>03</b>Budgetanalyse</li><li><b>04</b>Varianten</li><li><b>05</b>Entwurfsplanung</li><li><b>06</b>Innenarchitektur</li><li class="key"><b>07</b>Beauftragung</li></ul>
+        </div>
+        <div class="jr-row">
+          <div class="jr-ph">Besser bauen.<small>Tag 08 bis 14</small></div>
+          <ul class="steps"><li><b>08</b>Projektstart</li><li><b>09</b>Einreichung</li><li><b>10</b>Detailplanung</li><li><b>11</b>Design Day</li><li class="key"><b>12</b>Freigabe</li><li class="key"><b>13</b>Montage</li><li class="key"><b>14</b>Übergabe</li></ul>
+        </div>
+      </div>
+      <p class="note" data-t="jnote">Each step is one stage. A step can be skipped with a reason, an extra step is a task inside a stage. The yellow steps carry the dates we plan with: contract, production release, assembly, handover.</p>
+    </div>
+    <p class="tb"><b>GRIFFNER</b><span data-t="crm">New CRM</span><span data-t="tb3">Journey as pipeline</span><span><span data-t="sheet">Sheet</span> 03 / 10</span></p>
+  </div>
+</section>
+
+<!-- 04 Options -->
+<section class="slide" id="s4" aria-labelledby="t4">
+  <div class="sheet">
+    <div class="main">
+      <div class="head">
+        <p class="kicker" data-t="k4">The shortlist</p>
+        <h2 class="display" id="t4" data-t="h4">150 checked. Four left.</h2>
+      </div>
+      <div class="opts">
+        <article class="opt">
+          <span class="role best" data-t="o1r">Best fit to buy</span>
+          <h3>HubSpot Sales Hub Pro</h3>
+          <p data-t="o1p">Easiest for 15 salespeople. Each sees only their own leads. Onboarding and support in German, Meta and Google built in.</p>
+          <div class="cost"><b>€74–91k</b><span data-t="y20">three years, 20 users</span></div>
+        </article>
+        <article class="opt">
+          <span class="role" data-t="o2r">What our peers run</span>
+          <h3>CAS genesisWorld</h3>
+          <p data-t="o2p">Genböck Haus and Baufritz use it. SOL4 in Vienna builds the Journey for us. Slowest start, 3 to 5 months.</p>
+          <div class="cost"><b>€44–83k</b><span data-t="o2c">three years, modules and set-up open</span></div>
+        </article>
+        <article class="opt">
+          <span class="role" data-t="o3r">Cheapest to buy</span>
+          <h3>monday CRM Pro</h3>
+          <p data-t="o3p">The Journey fits it naturally. On this plan every salesperson sees all leads, and support is in English.</p>
+          <div class="cost"><b>€25–35k</b><span data-t="y20">three years, 20 users</span></div>
+        </article>
+        <article class="opt own">
+          <span class="role" data-t="o4r">Cheapest of all</span>
+          <h3 data-t="o4h">Our own, built with Claude</h3>
+          <p data-t="o4p">A sales part inside our Marketing Cockpit. The exact fit, but it runs on me.</p>
+          <div class="cost"><b>€5–20k</b><span data-t="o4c">three years, plus my time</span></div>
+        </article>
+      </div>
+      <p class="note" data-t="o5">Zoho and Pipedrive dropped out after the first round: weaker help and a weaker planning overview.</p>
+    </div>
+    <p class="tb"><b>GRIFFNER</b><span data-t="crm">New CRM</span><span data-t="tb4">Shortlist</span><span><span data-t="sheet">Sheet</span> 04 / 10</span></p>
+  </div>
+</section>
+
+<!-- 05 Side by side -->
+<section class="slide" id="s5" aria-labelledby="t5">
+  <div class="sheet">
+    <div class="main">
+      <div class="head">
+        <p class="kicker" data-t="k5">Against the four points</p>
+        <h2 class="display" id="t5" data-t="h5">Side by side.</h2>
+      </div>
+      <div class="scroll">
+        <table class="mx">
+          <thead>
+            <tr><th scope="col" data-t="mx0">How well it does</th><th scope="col" class="best">HubSpot</th><th scope="col">CAS</th><th scope="col">monday</th><th scope="col" class="own" data-t="own">Own build</th></tr>
+          </thead>
+          <tbody>
+            <tr><td data-t="mx1">Journey flow</td><td><span class="m m2" role="img" aria-label="fair"><i></i><i></i><i></i></span></td><td><span class="m m3" role="img" aria-label="strong"><i></i><i></i><i></i></span></td><td><span class="m m3" role="img" aria-label="strong"><i></i><i></i><i></i></span></td><td class="own"><span class="m m3" role="img" aria-label="strong"><i></i><i></i><i></i></span></td></tr>
+            <tr><td data-t="mx2">Overview for planning</td><td><span class="m m3" role="img" aria-label="strong"><i></i><i></i><i></i></span></td><td><span class="m m3" role="img" aria-label="strong"><i></i><i></i><i></i></span></td><td><span class="m m3" role="img" aria-label="strong"><i></i><i></i><i></i></span></td><td class="own"><span class="m m3" role="img" aria-label="strong"><i></i><i></i><i></i></span></td></tr>
+            <tr><td data-t="mx3">Salespeople on the phone</td><td><span class="m m3" role="img" aria-label="strong"><i></i><i></i><i></i></span></td><td><span class="m m2" role="img" aria-label="fair"><i></i><i></i><i></i></span></td><td><span class="m m2" role="img" aria-label="fair"><i></i><i></i><i></i></span></td><td class="own"><span class="m m2" role="img" aria-label="fair"><i></i><i></i><i></i></span></td></tr>
+            <tr><td data-t="mx4">Onboarding and support</td><td><span class="m m3" role="img" aria-label="strong"><i></i><i></i><i></i></span></td><td><span class="m m3" role="img" aria-label="strong"><i></i><i></i><i></i></span></td><td><span class="m m2" role="img" aria-label="fair"><i></i><i></i><i></i></span></td><td class="own"><span class="m m1" role="img" aria-label="weak"><i></i><i></i><i></i></span></td></tr>
+            <tr><td>Website, Meta, Google</td><td><span class="m m3" role="img" aria-label="strong"><i></i><i></i><i></i></span></td><td><span class="m m1" role="img" aria-label="weak"><i></i><i></i><i></i></span></td><td><span class="m m2" role="img" aria-label="fair"><i></i><i></i><i></i></span></td><td class="own"><span class="m m3" role="img" aria-label="strong"><i></i><i></i><i></i></span></td></tr>
+            <tr><td data-t="mx6">Runs when I am away</td><td><span class="m m3" role="img" aria-label="strong"><i></i><i></i><i></i></span></td><td><span class="m m3" role="img" aria-label="strong"><i></i><i></i><i></i></span></td><td><span class="m m3" role="img" aria-label="strong"><i></i><i></i><i></i></span></td><td class="own"><span class="m m1" role="img" aria-label="weak"><i></i><i></i><i></i></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="legend">
+        <span><span class="m m3" aria-hidden="true"><i></i><i></i><i></i></span><span data-t="strong">Strong</span></span>
+        <span><span class="m m2" aria-hidden="true"><i></i><i></i><i></i></span><span data-t="fair">Fair</span></span>
+        <span><span class="m m1" aria-hidden="true"><i></i><i></i><i></i></span><span data-t="weak">Weak</span></span>
+        <span data-t="mxnote">From vendor pages, reviews and references. The demos confirm or correct it.</span>
+      </div>
+    </div>
+    <p class="tb"><b>GRIFFNER</b><span data-t="crm">New CRM</span><span data-t="tb5">Comparison</span><span><span data-t="sheet">Sheet</span> 05 / 10</span></p>
+  </div>
+</section>
+
+<!-- 06 Cost -->
+<section class="slide" id="s6" aria-labelledby="t6">
+  <div class="sheet">
+    <div class="main">
+      <div class="head">
+        <p class="kicker" data-t="k6">Cost</p>
+        <h2 class="display" id="t6" data-t="h6">Three years, 20 users.</h2>
+      </div>
+      <div class="bars" role="img" data-ta="bars" aria-label="Cost over three years for 20 users, in thousand euro. Our own build 5 to 20 plus Paul's time, monday 25 to 35, CAS 44 to 83, HubSpot 74 to 91. Sellsation at list price 65 to 72.">
+        <div class="bar-row"><span class="n"><span data-t="own2">Our own build</span><small data-t="mytime">plus my time</small></span><span class="track"><i class="lo" style="width:5%"></i><i class="hi" style="width:15%"></i></span><span class="r">€5–20k</span></div>
+        <div class="bar-row"><span class="n">monday CRM Pro</span><span class="track"><i class="lo" style="width:25%"></i><i class="hi" style="width:10%"></i></span><span class="r">€25–35k</span></div>
+        <div class="bar-row"><span class="n">CAS genesisWorld</span><span class="track"><i class="lo" style="width:44%"></i><i class="hi" style="width:39%"></i></span><span class="r">€44–83k</span></div>
+        <div class="bar-row"><span class="n">HubSpot</span><span class="track"><i class="lo" style="width:74%"></i><i class="hi" style="width:17%"></i></span><span class="r">€74–91k</span></div>
+        <div class="bar-row ref"><span class="n">Sellsation<small data-t="ssub">for comparison, list price</small></span><span class="track"><i class="lo" style="width:65%"></i><i class="hi" style="width:7%"></i></span><span class="r">€65–72k</span></div>
+        <div class="axis" aria-hidden="true"><div><span>0</span><span>€25k</span><span>€50k</span><span>€75k</span><span>€100k</span></div></div>
+      </div>
+      <div class="legend">
+        <span><i class="sw lo"></i><span data-t="from">From</span></span>
+        <span><i class="sw hi"></i><span data-t="upto">Up to, with the bigger plan and the higher set-up</span></span>
+      </div>
+      <p class="note" data-t="cnote">Licences from the vendors’ own price pages on 1 December, without VAT. Set-up costs are estimates until the quotes come in.</p>
+    </div>
+    <p class="tb"><b>GRIFFNER</b><span data-t="crm">New CRM</span><span data-t="k6">Cost</span><span><span data-t="sheet">Sheet</span> 06 / 10</span></p>
+  </div>
+</section>
+
+<!-- 07 Own build -->
+<section class="slide" id="s7" aria-labelledby="t7">
+  <div class="sheet">
+    <div class="main">
+      <div class="head">
+        <p class="kicker" data-t="k7">The fourth option</p>
+        <h2 class="display" id="t7" data-t="h7">We could build it ourselves.</h2>
+      </div>
+      <div class="split">
+        <div class="nums">
+          <div><b data-t="n1b">12 days</b><span data-t="n1">to build our Marketing Cockpit with Claude, without a programmer. Login, people list, EU database, daily mail reports and a phone view already run.</span></div>
+          <div><b>€0</b><span data-t="n2">in licences. The free plans carry it, the login is free for up to 50 people.</span></div>
+          <div><b>1</b><span data-t="n3">person it depends on: me. No vendor answers the phone when 15 salespeople can’t work.</span></div>
+        </div>
+        <div class="cond">
+          <h3 data-t="c0">It only works if</h3>
+          <ol>
+            <li data-t="c1">You agree that the sales team’s daily tool runs on me.</li>
+            <li data-t="c2">A second person or an IT partner can take over.</li>
+            <li data-t="c3">An outside security check passes before real client data goes in.</li>
+          </ol>
+          <p data-t="c4">Lead part in about 3 to 4 weeks, the whole Journey in 2 to 3 months. My estimate.</p>
+        </div>
+      </div>
+    </div>
+    <p class="tb"><b>GRIFFNER</b><span data-t="crm">New CRM</span><span data-t="own">Own build</span><span><span data-t="sheet">Sheet</span> 07 / 10</span></p>
+  </div>
+</section>
+
+<!-- 08 Recommendation -->
+<section class="slide" id="s8" aria-labelledby="t8">
+  <div class="sheet">
+    <div class="main">
+      <div class="head">
+        <p class="kicker hot" data-t="k8">My recommendation</p>
+        <h2 class="display" id="t8" data-t="h8">HubSpot, unless our own build passes.</h2>
+      </div>
+      <dl class="recs">
+        <div><dt data-t="e1t">Safe choice</dt><dd data-t="e1"><strong>HubSpot.</strong> The team can use it from the first day, each salesperson sees only their own leads, help comes in German.</dd><dd class="c">€74–91k</dd></div>
+        <div><dt data-t="e2t">Cheapest</dt><dd data-t="e2"><strong>Our own build</strong>, if the prototype passes the same test and the three conditions hold.</dd><dd class="c">€5–20k</dd></div>
+        <div><dt data-t="e3t">Also possible</dt><dd data-t="e3"><strong>CAS</strong> if we want what Genböck and Baufritz run. <strong>monday</strong> only if salespeople may see each other’s leads.</dd><dd class="c">€25–83k</dd></div>
+      </dl>
+    </div>
+    <p class="tb"><b>GRIFFNER</b><span data-t="crm">New CRM</span><span data-t="tb8">Recommendation</span><span><span data-t="sheet">Sheet</span> 08 / 10</span></p>
+  </div>
+</section>
+
+<!-- 09 Dates -->
+<section class="slide" id="s9" aria-labelledby="t9">
+  <div class="sheet">
+    <div class="main">
+      <div class="head">
+        <p class="kicker" data-t="k9">Timing</p>
+        <h2 class="display" id="t9" data-t="h9">Three weeks to a decision.</h2>
+      </div>
+      <ol class="dates">
+        <li><span class="d" data-t="d1">This week</span><span data-t="d1t">Demo requests go to HubSpot, SOL4 for CAS, and monday.</span></li>
+        <li><span class="d" data-t="d2">7 – 17 Dec</span><span data-t="d2t">Demos with three test clients: a standard one, one who brings their own architect (04 and 05 skipped), one on a slope with cellar and pool (extra steps). Our own prototype takes the same test, with made-up data.</span></li>
+        <li class="key"><span class="d" data-t="d3">Fri 18 Dec</span><span data-t="d3t">Decision. The CAS price offer ends the same day.</span></li>
+        <li><span class="d" data-t="d4">January</span><span data-t="d4t">Contract and set-up, or our own build starts.</span></li>
+        <li><span class="d">Live</span><span data-t="d5t">HubSpot or monday after 2 to 10 weeks, CAS after 3 to 5 months, our own lead part after 3 to 4 weeks. Estimates.</span></li>
+      </ol>
+    </div>
+    <p class="tb"><b>GRIFFNER</b><span data-t="crm">New CRM</span><span data-t="k9">Timing</span><span><span data-t="sheet">Sheet</span> 09 / 10</span></p>
+  </div>
+</section>
+
+<!-- 10 Asks -->
+<section class="slide" id="s10" aria-labelledby="t10">
+  <div class="sheet">
+    <div class="main">
+      <div class="head">
+        <p class="kicker" data-t="k10">Before 18 December</p>
+        <h2 class="display" id="t10" data-t="h10">What I need from you.</h2>
+      </div>
+      <ol class="asks">
+        <li><h3 data-t="a1h">May the salespeople see each other’s leads?</h3><p data-t="a1p">If yes, monday’s cheap plan is enough. If no, monday needs its top plan.</p></li>
+        <li><h3 data-t="a2h">Who keeps steps 08 to 14 up to date?</h3><p data-t="a2p">Sales or the project managers. Every extra person needs a seat.</p></li>
+        <li><h3 data-t="a3h">Where do contracts, factory weeks and invoices live today?</h3><p data-t="a3p">The CRM should read from there, so nobody types things twice.</p></li>
+        <li><h3 data-t="a4h">May the sales tool run on me?</h3><p data-t="a4p">Only for our own build, and only with a second person who can take over.</p></li>
+      </ol>
+      <div class="close">
+        <p class="more" data-t="more">All six variants, the sources and what is still unconfirmed: <a href="https://claude.ai/artifact/H7ztqMXkB7Gff2CSPgocoz">full comparison</a>.</p>
+        <div class="mark" role="img" aria-label="GRIFFNER">
+          <span class="field"></span>
+          <svg viewBox="0 878.45 1000 127.11" aria-hidden="true" focusable="false"><path fill="currentColor" d="M25.6175,943.7201c0,11.20975 3.53369,20.21351 10.65137,27.03844c7.15581,6.86148 17.16066,10.74236 30.87103,10.74236c4.96815,0 8.50697,-0.8061 12.3691,-1.96933l0,-42.46217h24.9939l0,57.77744l-1.226,0.90146c-6.02352,4.42902 -21.12992,9.8111 -36.9165,9.8111c-20.21738,0 -37.18365,-6.8534 -48.50981,-17.79528c-11.35724,-10.9719 -17.85059,-26.86115 -17.85059,-44.04402c0,-18.28634 7.01257,-35.0372 19.08935,-46.58802c12.04754,-11.52285 29.94264,-18.68108 51.01265,-18.68108c13.2843,0 26.20787,3.04911 33.95395,7.42282l1.53825,0.86855l0,25.04651l-4.45708,-2.28646c-7.71088,-3.95564 -19.01914,-7.46063 -30.09972,-7.46063c-14.73455,0 -25.71753,4.16415 -33.58926,11.64783c-7.83912,7.45268 -11.83064,17.42693 -11.83064,30.03047z M205.21355,966.00257c-3.38938,0.35155 -6.23481,0.58183 -10.71755,0.58183c-7.65244,0 -10.69508,-0.3876 -14.8635,-0.99759v37.47819h-25.3057l0,-123.055h46.717c15.87667,0.06529 28.81055,3.90787 37.29433,10.86786c8.5691,7.02999 13.32017,17.93298 13.32017,30.54854c0,9.38225 -2.39398,17.82267 -6.66033,24.32575c-4.27781,6.52054 -9.10355,10.24684 -15.53701,13.6009l27.13716,43.71195h-28.74392zM218.55349,937.7964c4.91627,-3.75645 6.8637,-8.60615 6.8637,-16.0582c0,-5.99161 -1.27187,-9.96813 -5.14359,-13.16941c-4.03263,-3.33434 -10.22514,-5.18466 -20.78881,-5.12389h-19.8523v39.26481c4.00979,0.61469 7.50415,0.90749 14.7076,0.90749c11.61829,0 19.15071,-1.95248 24.2134,-5.8208z M324.29349,880.01l0,123.055h-24.9939v-123.055z M402.85289,903.7567v22.2438l41.1576,0l0,23.7467l-41.1576,0v53.3178h-25.3057l0,-123.055l68.3341,0l0,23.7467z M516.80159,903.7567v22.2438l41.1576,0l0,23.7467l-41.1576,0v53.3178h-25.3057l0,-123.055l68.3341,0l0,23.7467z M715.09218,1003.6886h-7.41239l-77.24131,-73.84446l0,73.22086h-24.9939l0,-123.8345h7.08819l77.40961,72.97777l0,-72.19827l25.1498,0z M849.77558,1003.065h-82.0533l0,-123.055l80.4943,0l0,23.7467l-56.124,0v22.2438l53.3178,0v23.7467l-53.3178,0v29.5711l57.683,0z M948.61543,966.00257c-3.38938,0.35155 -6.23481,0.58183 -10.71755,0.58183c-7.65244,0 -10.69508,-0.3876 -14.8635,-0.99759v37.47819h-25.3057l0,-123.055h46.717c15.87667,0.06529 28.81055,3.90787 37.29433,10.86786c8.5691,7.02999 13.32017,17.93298 13.32017,30.54854c0,9.38225 -2.39398,17.82267 -6.66033,24.32575c-4.27781,6.52054 -9.10355,10.24684 -15.53701,13.6009l27.13716,43.71195h-28.74392zM961.95537,937.7964c4.91627,-3.75645 6.8637,-8.60615 6.8637,-16.0582c0,-5.99161 -1.27187,-9.96813 -5.14359,-13.16941c-4.03263,-3.33434 -10.22514,-5.18466 -20.78881,-5.12389h-19.8523v39.26481c4.00979,0.61469 7.50415,0.90749 14.7076,0.90749c11.61829,0 19.15071,-1.95248 24.2134,-5.8208z"/></svg>
+        </div>
+      </div>
+    </div>
+    <p class="tb"><b>GRIFFNER</b><span data-t="crm">New CRM</span><span data-t="tb10">Decisions</span><span><span data-t="sheet">Sheet</span> 10 / 10</span></p>
+  </div>
+</section>
+
+<nav class="deck" data-ta="nav" aria-label="Slides">
+  <div class="langs" role="group" data-ta="langs" aria-label="Language">
+    <button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
+    <button type="button" data-lang="de" aria-pressed="false" lang="de">DE</button>
+  </div>
+  <div class="pager">
+    <button type="button" id="prev" data-ta="prev" aria-label="Previous slide">←</button>
+    <output id="count" aria-live="polite">01 / 10</output>
+    <button type="button" id="next" data-ta="next" aria-label="Next slide">→</button>
+    <button type="button" id="full" hidden>Full screen</button>
+  </div>
+</nav>
+
+<script>
+(() => {
+  /* German text; English stays in the markup and is read back from it. */
+  const DE = {
+    k1: 'Für Hannes · Neues CRM',
+    h1: 'Ein System vom ersten Anruf bis zur Übergabe.',
+    lede: 'Sellsation ist nicht mehr im Einsatz. Ich habe mehr als 150 Produkte geprüft und auch, ob wir selbst bauen. Vier Optionen sind übrig, und vor der Entscheidung am 18. Dezember brauche ich vier Antworten von dir.',
+    f1: 'Optionen übrig: HubSpot, CAS, monday, Eigenbau',
+    f2: 'über drei Jahre für 20 Nutzer, vom günstigsten bis zum teuersten',
+    f3b: '18. Dez.',
+    f3: 'Entscheidung, nach den Demos',
+    crm: 'Neues CRM',
+    date: '1. Dezember 2026',
+    sheet: 'Blatt',
+    k2: 'Was wir brauchen',
+    h2: 'Vier Dinge, die es können muss.',
+    r1h: 'Der Journey folgen',
+    r1p: 'Unsere 14 Schritte sind der Standard. Manche Kunden überspringen einen Schritt, manche brauchen zusätzliche.',
+    r2h: 'Zeigen, wo jeder Kunde steht',
+    r2p: 'Eine Übersicht, um Produktion, Geld und Verkauf vorauszuplanen.',
+    r3h: 'Für 17 Personen funktionieren',
+    r3p: 'Innendienst (2) und 15 Personen im Verkauf, am Handy oder Laptop. Alle sehen ihre Anfragen und melden den Status.',
+    r4h: 'Hilfe vom Anbieter',
+    r4p: 'Einschulung, Einrichtung und Support vom Anbieter. Ablauf und Ansichten gestalten wir selbst.',
+    tb2: 'Anforderungen',
+    k3: 'Der Ablauf',
+    h3: 'Die Journey wird zur Pipeline.',
+    lead: 'Anfrage',
+    leadsub: 'vor der Journey',
+    new: 'Neue Anfrage',
+    qual: 'Qualifiziert',
+    jnote: 'Jeder Schritt ist eine Stufe. Ein Schritt kann mit Begründung übersprungen werden, ein zusätzlicher Schritt ist eine Aufgabe in einer Stufe. Die gelben Schritte tragen die Termine, mit denen wir planen: Auftrag, Produktionsfreigabe, Montage, Übergabe.',
+    tb3: 'Journey als Pipeline',
+    k4: 'Die engere Wahl',
+    h4: '150 geprüft. Vier übrig.',
+    o1r: 'Beste Kauflösung',
+    o1p: 'Am einfachsten für 15 Personen im Verkauf. Jede sieht nur die eigenen Anfragen. Einschulung und Support auf Deutsch, Meta und Google eingebaut.',
+    y20: 'drei Jahre, 20 Nutzer',
+    o2r: 'Was Mitbewerber nutzen',
+    o2p: 'Genböck Haus und Baufritz arbeiten damit. SOL4 in Wien baut die Journey für uns. Langsamster Start, 3 bis 5 Monate.',
+    o2c: 'drei Jahre, Module und Einrichtung offen',
+    o3r: 'Günstigste Kauflösung',
+    o3p: 'Die Journey passt gut hinein. In diesem Tarif sieht jede Person im Verkauf alle Anfragen, Support nur auf Englisch.',
+    o4r: 'Am günstigsten',
+    o4h: 'Eigenbau mit Claude',
+    o4p: 'Ein Verkaufsteil in unserem Marketing-Cockpit. Passt genau, hängt aber an mir.',
+    o4c: 'drei Jahre, plus meine Zeit',
+    o5: 'Zoho und Pipedrive sind nach der ersten Runde ausgeschieden: weniger Hilfe vom Anbieter und eine schwächere Planungsübersicht.',
+    tb4: 'Engere Wahl',
+    k5: 'Gemessen an den vier Punkten',
+    h5: 'Im Vergleich.',
+    mx0: 'Wie gut es das kann',
+    own: 'Eigenbau',
+    mx1: 'Ablauf nach der Journey',
+    mx2: 'Übersicht für die Planung',
+    mx3: 'Verkauf am Handy',
+    mx4: 'Einschulung und Support',
+    mx6: 'Läuft, wenn ich weg bin',
+    strong: 'Stark',
+    fair: 'Mittel',
+    weak: 'Schwach',
+    mxnote: 'Aus Anbieterseiten, Bewertungen und Referenzen. Die Demos bestätigen oder korrigieren das.',
+    tb5: 'Vergleich',
+    k6: 'Kosten',
+    h6: 'Drei Jahre, 20 Nutzer.',
+    own2: 'Eigenbau',
+    mytime: 'plus meine Zeit',
+    ssub: 'zum Vergleich, Listenpreis',
+    from: 'Ab',
+    upto: 'Bis zu, mit größerem Tarif und höherer Einrichtung',
+    cnote: 'Lizenzen laut den Preisseiten der Anbieter am 1. Dezember, ohne USt. Einrichtungskosten sind Schätzungen, bis die Angebote da sind.',
+    k7: 'Die vierte Option',
+    h7: 'Wir könnten es selbst bauen.',
+    n1b: '12 Tage',
+    n1: 'für unser Marketing-Cockpit, gebaut mit Claude, ohne Programmierer. Login, Personenliste, EU-Datenbank, tägliche Mail-Berichte und Handy-Ansicht laufen schon.',
+    n2: 'an Lizenzen. Die Gratis-Tarife reichen, der Login ist für bis zu 50 Personen kostenlos.',
+    n3: 'Person, an der es hängt: ich. Kein Anbieter hebt ab, wenn 15 Leute im Verkauf nicht arbeiten können.',
+    c0: 'Das geht nur, wenn',
+    c1: 'du zustimmst, dass das tägliche Werkzeug des Verkaufs an mir hängt.',
+    c2: 'eine zweite Person oder ein IT-Partner übernehmen kann.',
+    c3: 'eine externe Sicherheitsprüfung bestanden ist, bevor echte Kundendaten hineinkommen.',
+    c4: 'Anfrageteil in etwa 3 bis 4 Wochen, die ganze Journey in 2 bis 3 Monaten. Meine Schätzung.',
+    k8: 'Meine Empfehlung',
+    h8: 'HubSpot, außer der Eigenbau besteht.',
+    e1t: 'Sichere Wahl',
+    e1: '<strong>HubSpot.</strong> Das Team kann ab dem ersten Tag damit arbeiten, jede Person im Verkauf sieht nur ihre Anfragen, Hilfe gibt es auf Deutsch.',
+    e2t: 'Am günstigsten',
+    e2: '<strong>Eigenbau</strong>, wenn der Prototyp denselben Test besteht und die drei Bedingungen erfüllt sind.',
+    e3t: 'Auch möglich',
+    e3: '<strong>CAS</strong>, wenn wir das wollen, womit Genböck und Baufritz arbeiten. <strong>monday</strong> nur, wenn der Verkauf die Anfragen der anderen sehen darf.',
+    tb8: 'Empfehlung',
+    k9: 'Zeitplan',
+    h9: 'Drei Wochen bis zur Entscheidung.',
+    d1: 'Diese Woche',
+    d1t: 'Demo-Anfragen gehen an HubSpot, an SOL4 für CAS und an monday.',
+    d2: '7. – 17. Dez.',
+    d2t: 'Demos mit drei Testkunden: ein Standardkunde, einer mit eigenem Architekten (04 und 05 entfallen), einer am Hang mit Keller und Pool (zusätzliche Schritte). Unser Prototyp macht denselben Test, mit erfundenen Daten.',
+    d3: 'Fr 18. Dez.',
+    d3t: 'Entscheidung. Am selben Tag endet die CAS-Preisaktion.',
+    d4: 'Jänner',
+    d4t: 'Vertrag und Einrichtung, oder der Eigenbau startet.',
+    d5t: 'HubSpot oder monday nach 2 bis 10 Wochen, CAS nach 3 bis 5 Monaten, der Anfrageteil im Eigenbau nach 3 bis 4 Wochen. Schätzungen.',
+    k10: 'Bis 18. Dezember',
+    h10: 'Was ich von dir brauche.',
+    a1h: 'Darf der Verkauf die Anfragen der anderen sehen?',
+    a1p: 'Wenn ja, reicht bei monday der günstige Tarif. Wenn nein, braucht monday den teuersten Tarif.',
+    a2h: 'Wer pflegt die Schritte 08 bis 14?',
+    a2p: 'Der Verkauf oder die Projektleitung. Jede weitere Person braucht eine Lizenz.',
+    a3h: 'Wo liegen heute Verträge, Fertigungswochen und Rechnungen?',
+    a3p: 'Das CRM soll von dort lesen, damit niemand doppelt tippt.',
+    a4h: 'Darf das Verkaufswerkzeug an mir hängen?',
+    a4p: 'Nur für den Eigenbau, und nur mit einer zweiten Person, die übernehmen kann.',
+    more: 'Alle sechs Varianten, die Quellen und was noch offen ist: <a href="https://claude.ai/artifact/H7ztqMXkB7Gff2CSPgocoz">ganzer Vergleich</a> (Englisch).',
+    tb10: 'Entscheidungen'
+  };
+  const DE_ATTR = {
+    bars: 'Kosten über drei Jahre für 20 Nutzer, in tausend Euro. Eigenbau 5 bis 20 plus Pauls Zeit, monday 25 bis 35, CAS 44 bis 83, HubSpot 74 bis 91. Sellsation zum Listenpreis 65 bis 72.',
+    nav: 'Folien', langs: 'Sprache', prev: 'Vorherige Folie', next: 'Nächste Folie'
+  };
+  const MARK_DE = { strong: 'stark', fair: 'mittel', weak: 'schwach' };
+  const FULL = { en: ['Full screen', 'Exit full screen'], de: ['Vollbild', 'Vollbild beenden'] };
+
+  const texts = [...document.querySelectorAll('[data-t]')].map(el => ({ el, key: el.dataset.t, en: el.innerHTML }));
+  const attrs = [...document.querySelectorAll('[data-ta]')].map(el => ({ el, key: el.dataset.ta, en: el.getAttribute('aria-label') }));
+  const marks = [...document.querySelectorAll('.m[role="img"]')].map(el => ({ el, en: el.getAttribute('aria-label') }));
+  const langBtns = [...document.querySelectorAll('[data-lang]')];
+  const full = document.getElementById('full');
+  let lang = 'en';
+
+  const setFullLabel = () => { full.textContent = FULL[lang][document.fullscreenElement ? 1 : 0]; };
+  const apply = next => {
+    lang = next === 'de' ? 'de' : 'en';
+    const de = lang === 'de';
+    texts.forEach(t => { t.el.innerHTML = de && DE[t.key] != null ? DE[t.key] : t.en; });
+    attrs.forEach(a => { a.el.setAttribute('aria-label', de && DE_ATTR[a.key] ? DE_ATTR[a.key] : a.en); });
+    marks.forEach(m => { m.el.setAttribute('aria-label', de ? (MARK_DE[m.en] || m.en) : m.en); });
+    langBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    document.documentElement.lang = lang;
+    setFullLabel();
+  };
+  const fromHash = () => { const h = location.hash.replace('#', '').toLowerCase(); return h === 'de' || h === 'en' ? h : null; };
+  let saved = null;
+  try { saved = localStorage.getItem('griffner-crm-deck-lang'); } catch (e) {}
+  apply(fromHash() || saved || 'en');
+  langBtns.forEach(b => b.addEventListener('click', () => {
+    apply(b.dataset.lang);
+    try { localStorage.setItem('griffner-crm-deck-lang', lang); } catch (e) {}
+    try { history.replaceState(null, '', '#' + lang); } catch (e) {}
+  }));
+  window.addEventListener('hashchange', () => { const h = fromHash(); if (h) apply(h); });
+
+  /* Paging */
+  const slides = [...document.querySelectorAll('.slide')];
+  const count = document.getElementById('count');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const pad = n => String(n).padStart(2, '0');
+  const current = () => {
+    const mark = window.innerHeight * 0.4;
+    let i = 0;
+    slides.forEach((s, k) => { if (s.getBoundingClientRect().top <= mark) i = k; });
+    return i;
+  };
+  const show = () => { count.textContent = pad(current() + 1) + ' / ' + pad(slides.length); };
+  const go = n => {
+    const i = Math.max(0, Math.min(slides.length - 1, n));
+    slides[i].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  };
+  let raf = 0;
+  window.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(show); }, { passive: true });
+  document.getElementById('prev').addEventListener('click', () => go(current() - 1));
+  document.getElementById('next').addEventListener('click', () => go(current() + 1));
+  if (document.fullscreenEnabled && document.documentElement.requestFullscreen) {
+    full.hidden = false;
+    full.addEventListener('click', () => {
+      const p = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+      if (p && p.catch) p.catch(() => { full.hidden = true; });
+    });
+    document.addEventListener('fullscreenchange', setFullLabel);
+  }
+  document.addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    const k = e.key;
+    if (k === 'ArrowDown' || k === 'ArrowRight' || k === 'PageDown' || (k === ' ' && !e.shiftKey)) { e.preventDefault(); go(current() + 1); }
+    else if (k === 'ArrowUp' || k === 'ArrowLeft' || k === 'PageUp' || (k === ' ' && e.shiftKey)) { e.preventDefault(); go(current() - 1); }
+    else if (k === 'Home') { e.preventDefault(); go(0); }
+    else if (k === 'End') { e.preventDefault(); go(slides.length - 1); }
+  });
+  show();
+})();
+</script>
+</body>
+</html>
