@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GRIFFNER Concepts, einfach</title>
+<meta name="description" content="Erst die Menschen, dann der Plan. GRIFFNER Concepts sind Ideen zum Weiterdenken, geplant nach deinem Leben und deinem Ort.">
+<link rel="stylesheet" href="ds/fonts.css">
+<link rel="stylesheet" href="ds/colors.css">
+<link rel="stylesheet" href="ds/typography.css">
+<link rel="stylesheet" href="ds/layout.css">
+<link rel="stylesheet" href="ds/base.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/fokus.css">
+</head>
+<!-- Einfache Fassung der Concepts-Seite (Entwurf 2026-12-01, nur lokal). Die Bewegung der Seite bleibt, aber im Hintergrund:
+     die Geschichte aus dem Hero (js/hero.js, unverändert) läuft fest hinter allem und zieht mit, während vorne nur wenige,
+     klare Abschnitte stehen: Einstieg, vier Concepts, drei Fragen, drei Schritte, Film, Anfrage. Steuerung in js/fokus.js. -->
+<body class="fo" data-page="fokus">
+<div class="site">
+  <div class="bgl" data-bgl aria-hidden="true"></div>
+
+  <!-- HINTERGRUND. Modellhaus fällt, das Paar steht auf, Wörter werden Grundriss, Wände wachsen, das Haus wechselt durch die Concepts,
+       am Ende ein Feld aus Häusern. Fenster-Abschnitte (data-story) schalten die Geschichte weiter, volle Abschnitte decken sie ab. -->
+  <section id="k-hero" class="fo-bg" aria-hidden="true">
+    <div class="hero__stage">
+      <div class="hero__gl" data-h-gl></div>
+      <div class="hero__shade" data-h-shade></div>
+      <div class="hero__top" data-h-top></div>
+      <span class="hero__w" data-h-w>Kochen</span>
+      <span class="hero__w" data-h-w>Schlafen</span>
+      <span class="hero__w" data-h-w>Lesen</span>
+      <span class="hero__w" data-h-w>Arbeiten</span>
+      <span class="hero__w" data-h-w>Baden</span>
+      <span class="hero__w" data-h-w>Ankommen</span>
+      <span class="hero__w" data-h-w>Blick</span>
+      <span class="hero__w" data-h-w>Licht</span>
+      <span class="hero__w" data-h-w>Weite</span>
+      <div class="dockbox" data-h-dock></div>
+    </div>
+  </section>
+
+  <div class="connector" data-connector aria-hidden="true"><span></span><span></span></div>
+  <header class="hd" data-header></header>
+  <nav class="menu" id="menu" data-menu hidden aria-label="Hauptmenü"></nav>
+
+  <main id="top" class="fo-main">
+
+    <!-- 1 EINSTIEG. Fenster: Modellhaus, dann das Paar -->
+    <section id="start" class="fo-hero fo-win" data-room="fo-win" data-story="0 0 0 .14" data-lift=".09">
+      <div class="fo-hero__in">
+        <p class="info fo-eyebrow fo-rise" style="--d:0ms">GRIFFNER Concepts</p>
+        <h1 class="fo-h1 fo-rise" style="--d:80ms">Ein Haus, das zu dir passt.</h1>
+        <p class="fo-lead fo-rise" style="--d:160ms">Vier Concepts als Anfang. Geplant nach deinem Leben und deinem Ort.</p>
+        <div class="fo-acts fo-rise" style="--d:240ms">
+          <a class="fo-btn" href="#anfrage" data-fo-cta="hero">Gespräch anfragen</a>
+          <a class="fo-link info" href="#concepts">Die 4 Concepts ansehen</a>
+        </div>
+      </div>
+      <ul class="fo-trust fo-rise" style="--d:320ms">
+        <li><b>Seit 1950</b><span class="info">in Griffen, Kärnten</span></li>
+        <li><b>9.985+</b><span class="info">Häuser gebaut</span></li>
+        <li><b>85 %</b><span class="info">Made in Austria</span></li>
+      </ul>
+    </section>
+
+    <!-- 2 VIER CONCEPTS. Voll, weiß. Karten aus CONCEPTS (data/content.js) -->
+    <section id="concepts" class="fo-cc fo-solid" data-room="fo-weiss">
+      <div class="fo-wrap">
+        <div class="fo-head">
+          <h2 class="fo-h2" data-reveal="0">Vier Concepts. Dein Haus.</h2>
+          <p class="fo-txt" data-reveal="120">Ideen zum Weiterdenken. Wir planen jedes Haus individuell, nach deinem Leben und deinem Ort.</p>
+        </div>
+        <div class="fo-cards" data-fo-cards></div>
+        <p class="fo-more info" data-reveal="0"><span>Die Sammlung wächst</span><a class="fo-link" href="#finder">Welches passt zu mir?</a></p>
+      </div>
+    </section>
+
+    <!-- 3 DREI FRAGEN. Fenster: Wörter schweben, werden Grundriss, Wände wachsen -->
+    <section id="finder" class="fo-quiz fo-win" data-room="fo-win" data-story=".15 .2 .64 .7">
+      <div class="fo-quiz__pin">
+        <div class="fo-panel" id="fo-panel">
+          <div class="fo-panel__head">
+            <p class="info">In 3 Fragen</p>
+            <h2 class="fo-h3">Welches Concept passt zu dir?</h2>
+          </div>
+          <form class="fo-ask" data-fo-ask onsubmit="return false" aria-label="Drei Fragen"></form>
+          <div class="fo-res" data-fo-res aria-live="polite">
+            <div class="fo-res__img"><img data-fo-res-img alt="" decoding="async"></div>
+            <div class="fo-res__txt">
+              <span class="info" data-fo-res-k>Dein Concept</span>
+              <b class="fo-res__name" data-fo-res-name>Noch offen</b>
+              <span class="fo-res__why" data-fo-res-why>Beantworte die Fragen, dann zeigen wir dir, welches Concept am nächsten ist.</span>
+            </div>
+          </div>
+          <a class="fo-btn fo-btn--wide" href="#anfrage" data-fo-quiz data-fo-cta="quiz">Gespräch anfragen</a>
+          <div class="dockbox dockbox--corner" data-dock="box" data-dock-trigger="fo-panel" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 DREI SCHRITTE. Fenster: das Haus wechselt durch die Concepts (drehen, strecken, stufen) -->
+    <section id="weg" class="fo-weg fo-win" data-room="fo-win" data-story=".68 .71 .87 .88" data-shift=".1">
+      <div class="fo-weg__pin">
+        <div class="fo-weg__in">
+          <h2 class="fo-h2" data-reveal="0">Dein Weg zum Haus.</h2>
+          <ol class="fo-steps">
+            <li class="fo-step"><span class="info">01</span><h3>Gespräch</h3><p>Erzähl uns, wie du lebst. Am Telefon, per Video oder bei uns in Griffen.</p><i aria-hidden="true"></i></li>
+            <li class="fo-step"><span class="info">02</span><h3>Planung</h3><p>Wir planen dein Concept weiter. Wir drehen, strecken und stufen es, bis es auf dein Grundstück passt.</p><i aria-hidden="true"></i></li>
+            <li class="fo-step"><span class="info">03</span><h3>Dein Haus</h3><p>Gefertigt in Griffen und aufgestellt von Menschen, die Holz verstehen.</p><i aria-hidden="true"></i></li>
+          </ol>
+          <div class="fo-acts"><a class="fo-btn" href="#anfrage" data-fo-cta="weg">Gespräch anfragen</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 FILM. Voll: der Einzug-Film läuft stumm als Hintergrund, die Momente als Untertitel -->
+    <section id="einzug" class="fo-film fo-solid" data-room="fo-schwarz">
+      <video data-fo-video muted playsinline loop preload="none" poster="assets/video/wald-film.jpg" aria-hidden="true"><source src="assets/video/wald-film.mp4" type="video/mp4"></video>
+      <div class="fo-film__shade" aria-hidden="true"></div>
+      <div class="fo-film__in">
+        <p class="info fo-film__now" data-fo-now aria-hidden="true">01 / 09</p>
+        <h2 class="fo-h2">Und dann wohnst du.</h2>
+        <p class="fo-film__cap" data-fo-cap aria-hidden="true">Ankommen.</p>
+        <div class="fo-acts">
+          <a class="fo-btn" href="#anfrage" data-fo-cta="film">Gespräch anfragen</a>
+          <a class="fo-link info" href="https://griffner.com/visit">Musterhaus besuchen</a>
+        </div>
+      </div>
+      <div class="fo-film__bar" aria-hidden="true"><i data-fo-bar></i></div>
+      <span class="tag fo-film__tag">Concept Bold / Visualisierung</span>
+      <div class="fo-film__dock" id="fo-film-dock" data-dock="edge" data-dock-x=".62" data-dock-trigger="einzug" aria-hidden="true"></div>
+    </section>
+
+    <!-- 6 ANFRAGE. Fenster: das Feld aus Häusern. Der gelbe Connector landet im Formular. -->
+    <section id="anfrage" class="fo-form fo-win" data-room="fo-win" data-story=".86 .97 .97 1">
+      <div class="fo-wrap fo-form__grid">
+        <div class="fo-form__head">
+          <h2 class="fo-h2" data-reveal="0">Dein Haus beginnt mit einem Gespräch.</h2>
+          <p class="fo-txt" data-reveal="100">Unverbindlich. Wir melden uns persönlich bei dir.</p>
+        </div>
+        <div class="fo-form__box" id="fo-box" data-dock="rect" data-dock-solid="1" data-dock-trigger="fo-box">
+          <div class="fo-form__in">
+            <form class="kf fo-kf" data-fo-form novalidate aria-label="Anfrage">
+              <fieldset class="kf__f kf__f--wide">
+                <legend class="info">Welches Concept interessiert dich? <em>optional</em></legend>
+                <div class="kf__how" data-fo-picks></div>
+              </fieldset>
+              <div class="kf__grid">
+                <label class="kf__f"><span class="info">Vorname</span><input name="vorname" type="text" autocomplete="given-name" required></label>
+                <label class="kf__f"><span class="info">Nachname</span><input name="nachname" type="text" autocomplete="family-name" required></label>
+                <label class="kf__f kf__f--wide"><span class="info">E-Mail</span><input name="email" type="email" autocomplete="email" required></label>
+                <label class="kf__f"><span class="info">Telefon <em>optional</em></span><input name="tel" type="tel" autocomplete="tel"></label>
+                <label class="kf__f"><span class="info">PLZ Grundstück <em>optional</em></span><input name="plz" type="text" inputmode="numeric" autocomplete="postal-code"></label>
+                <label class="kf__f kf__f--wide"><span class="info">Nachricht <em>optional</em></span><textarea name="msg" rows="3"></textarea></label>
+              </div>
+              <label class="kf__ok"><input type="checkbox" name="ok" required><span>Ich bin einverstanden, dass GRIFFNER meine Angaben verwendet, um mir zu antworten. <a href="https://griffner.com/privacy">Datenschutz</a></span></label>
+              <div class="kf__acts"><button class="fo-btn fo-btn--ink" type="submit" data-fo-cta="senden">Gespräch anfragen</button><span class="info kf__note">Vorschau, es wird nichts gesendet</span></div>
+              <p class="kf__err" aria-live="polite"></p>
+            </form>
+            <div class="kf__done fo-done" hidden tabindex="-1">
+              <p class="fo-h3">Danke.</p>
+              <p class="fo-txt">Wir melden uns bei dir. Bis dahin kannst du dir die Concepts in Ruhe ansehen.</p>
+              <span class="info kf__note">Vorschau, es wurde nichts gesendet</span>
+            </div>
+          </div>
+        </div>
+        <div class="fo-faq" data-reveal="120">
+          <details><summary>Muss ich ein Concept so nehmen, wie es ist?</summary><p>Nein. Concepts sind Ideen zum Weiterdenken. Wir planen jedes Haus individuell, nach deinem Leben und deinem Ort.</p></details>
+          <details><summary>Passt ein Concept auf mein Grundstück?</summary><p>Kein Grundstück ist wie das andere. Darum setzen wir kein Haus einfach ab. Wir drehen, strecken und stufen es, bis es passt.</p></details>
+          <details><summary>Kann ich ein GRIFFNER Haus vorher sehen?</summary><p>Ja. Auf unserem Campus in Griffen und in Musterhäusern in Österreich, Deutschland und Tschechien. <a href="https://griffner.com/visit">Besuch planen</a></p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ft" data-room="footer" data-footer></footer>
+  <a class="fo-btn fo-sticky" href="#anfrage" data-fo-sticky data-fo-cta="sticky">Gespräch anfragen</a>
+</div>
+<script type="module" src="js/fokus.js"></script>
+</body>
+</html>
