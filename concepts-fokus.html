@@ -22,7 +22,7 @@
   <div class="bgl" data-bgl aria-hidden="true"></div>
 
   <!-- HINTERGRUND. Modellhaus fällt, das Paar steht auf, Wörter werden Grundriss, Wände wachsen, das Haus wechselt durch die Concepts,
-       am Ende ein Feld aus Häusern. Fenster-Abschnitte (data-story) schalten die Geschichte weiter, volle Abschnitte decken sie ab. -->
+       (das Feld aus Häusern am Ende zeigt diese Fassung nicht mehr). Fenster-Abschnitte (data-story) schalten die Geschichte weiter, volle Abschnitte decken sie ab. -->
   <section id="k-hero" class="fo-bg" aria-hidden="true">
     <div class="hero__stage">
       <div class="hero__gl" data-h-gl></div>
@@ -65,14 +65,15 @@
       </ul>
     </section>
 
-    <!-- 2 VIER CONCEPTS. Voll, weiß. Karten aus CONCEPTS (data/content.js) -->
-    <section id="concepts" class="fo-cc fo-solid" data-room="fo-weiss">
+    <!-- 2 VIER CONCEPTS. Voll, schwarz (Runde 3: alles auf Schwarz, keine Karten). Eine ruhige Liste aus CONCEPTS (data/content.js),
+         ein Bild daneben wechselt mit der Zeile (js/fokus-base.js initIndex) -->
+    <section id="concepts" class="fo-cc fo-solid" data-room="fo-schwarz">
       <div class="fo-wrap">
         <div class="fo-head">
           <h2 class="fo-h2" data-reveal="0">Vier Concepts. Dein Haus.</h2>
           <p class="fo-txt" data-reveal="120">Ideen zum Weiterdenken. Wir planen jedes Haus individuell, nach deinem Leben und deinem Ort.</p>
         </div>
-        <div class="fo-cards" data-fo-cards></div>
+        <div class="fo-ix" data-fo-index></div>
         <p class="fo-more info" data-reveal="0"><span>Die Sammlung wächst</span><a class="fo-link" href="#finder">Welches passt zu mir?</a></p>
       </div>
     </section>
@@ -133,8 +134,8 @@
       <div class="fo-film__dock" id="fo-film-dock" data-dock="edge" data-dock-x=".62" data-dock-trigger="einzug" aria-hidden="true"></div>
     </section>
 
-    <!-- 6 ANFRAGE. Fenster: das Feld aus Häusern. Der gelbe Connector landet im Formular. -->
-    <section id="anfrage" class="fo-form fo-win" data-room="fo-win" data-story=".86 .97 .97 1">
+    <!-- 6 ANFRAGE. Voll, schwarz (Runde 3: ohne das Feld aus Häusern). Der gelbe Connector landet im Formular. -->
+    <section id="anfrage" class="fo-form fo-solid" data-room="fo-schwarz">
       <div class="fo-wrap fo-form__grid">
         <div class="fo-form__head">
           <h2 class="fo-h2" data-reveal="0">Dein Haus beginnt mit einem Gespräch.</h2>

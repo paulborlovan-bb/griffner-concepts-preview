@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Concept Free, einfach / GRIFFNER Concepts</title>
+<meta name="description" content="Concept Free. Für alle, die sich nicht einengen lassen. 185 m², 2 Ebenen, Auskragung.">
+<link rel="stylesheet" href="ds/fonts.css">
+<link rel="stylesheet" href="ds/colors.css">
+<link rel="stylesheet" href="ds/typography.css">
+<link rel="stylesheet" href="ds/layout.css">
+<link rel="stylesheet" href="ds/base.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/fokus.css">
+<link rel="stylesheet" href="css/free-fokus.css">
+<link rel="preload" as="image" href="https://framerusercontent.com/images/FgqcPVVxOsp6bfePRyWpzND3ylQ.jpg">
+</head>
+<!-- Concept Free in der einfachen Fassung (Runde 3, 2026-12-01, Entwurf). Alles auf Schwarz, wenige ruhige Abschnitte:
+     Haus, Idee, zwei Bilder, Grundriss als 2D Zeichnung aus dem CAD (tools/plan2d.mjs), Anfrage, weitere Concepts.
+     Texte aus data/content.js (Concept Free), neu nur, was in TEXTE stehen muss. Steuerung in js/free-fokus.js. -->
+<body class="fo ff" data-page="fokus-free">
+<div class="site">
+  <div class="bgl" data-bgl aria-hidden="true"></div>
+  <div class="connector" data-connector aria-hidden="true"><span></span><span></span></div>
+  <header class="hd" data-header></header>
+  <nav class="menu" id="menu" data-menu hidden aria-label="Hauptmenü"></nav>
+
+  <main id="top" class="fo-main">
+
+    <!-- 1 EINSTIEG -->
+    <section id="start" class="ff-hero" data-room="fo-schwarz">
+      <figure class="ff-hero__img"><img src="https://framerusercontent.com/images/FgqcPVVxOsp6bfePRyWpzND3ylQ.jpg" alt="Weißes Haus mit auskragendem Obergeschoss am Abend, davor ein Pool, Foto, Platzhalter" decoding="async" fetchpriority="high"></figure>
+      <div class="fo-hero__in">
+        <p class="info fo-eyebrow fo-rise" style="--d:0ms">Concept 04</p>
+        <h1 class="ff-name fo-rise" style="--d:80ms">Free.</h1>
+        <p class="fo-lead fo-rise" style="--d:160ms">Für alle, die sich nicht einengen lassen.</p>
+        <div class="fo-acts fo-rise" style="--d:240ms">
+          <a class="fo-btn" href="#anfrage" data-fo-cta="hero">Gespräch anfragen</a>
+          <a class="fo-link info" href="#plan">Grundriss ansehen</a>
+        </div>
+      </div>
+      <ul class="fo-trust fo-rise" style="--d:320ms">
+        <li><b>185 m²</b><span class="info">Wohnfläche gesamt</span></li>
+        <li><b>2</b><span class="info">Ebenen</span></li>
+        <li><b>2</b><span class="info">Loggien</span></li>
+      </ul>
+    </section>
+
+    <!-- 2 DIE IDEE -->
+    <section id="idee" class="ff-sec" data-room="fo-schwarz">
+      <div class="ff-idee">
+        <div class="fo-hero__in">
+          <p class="info" data-reveal="0">Die Idee</p>
+          <p class="ff-say" data-reveal="80">Ein Obergeschoss, das weit über das gläserne Erdgeschoss ragt, und eine Giebelfront, die sich ganz öffnet. Viel Raum, viel Licht, viel Freiheit.</p>
+        </div>
+        <figure data-reveal="120"><img src="https://framerusercontent.com/images/MivYWJEaGgbGD41Wrk5KtjDWPqU.jpg" alt="Haus am Hang von oben, Foto, Platzhalter" loading="lazy" decoding="async"></figure>
+      </div>
+    </section>
+
+    <!-- 3 RAUM UND LICHT -->
+    <section id="licht" class="ff-sec" data-room="fo-schwarz">
+      <div class="ff-rows">
+        <div class="ff-row">
+          <figure data-reveal="0"><img src="https://framerusercontent.com/images/akgUOvcI77asKhnC9ditt1tvV0.jpg" alt="Wohnraum mit Glasfront zur Terrasse, Foto, Platzhalter" loading="lazy" decoding="async"></figure>
+          <div class="ff-row__t">
+            <h2 class="fo-h3" data-reveal="0">Die Front gehört dem Blick.</h2>
+            <p class="fo-txt" data-reveal="100">Die Giebelfront öffnet sich ganz. Drinnen und draußen werden ein Raum, so weit du schauen kannst.</p>
+          </div>
+        </div>
+        <div class="ff-row ff-row--r">
+          <figure data-reveal="0"><img src="https://framerusercontent.com/images/dwSiRsZPRfR256KgbCD7stEgR3I.jpg" alt="Essplatz vor der Glasfront, dahinter die Küche, Foto, Platzhalter" loading="lazy" decoding="async"></figure>
+          <div class="ff-row__t">
+            <h2 class="fo-h3" data-reveal="0">Unten offen, oben weit.</h2>
+            <p class="fo-txt" data-reveal="100">Unten öffnet sich das Wohnen zum Garten, oben ragt das Geschoss weit hinaus. Niemand rückt hier zusammen.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 GRUNDRISS. 2D Zeichnung aus den CAD Linien, beide Geschoße im selben Maßstab, Norden oben; am Telefon eins nach dem anderen -->
+    <section id="plan" class="ff-sec ff-plan" data-room="fo-schwarz">
+      <div class="ff-plan__head">
+        <h2 class="fo-h2" data-reveal="0">So wohnst du Free.</h2>
+        <p class="fo-txt" data-reveal="100">Unten Wohnen, Essen und Kochen in einem Raum, dazu Büro, Sauna und die Garage. Oben Eltern, Kinder, zwei Bäder und an jedem Giebel eine Loggia. Der Plan ist ein Anfang. Wir planen ihn mit dir weiter.</p>
+      </div>
+      <div class="ff-plan__bar">
+        <span class="info">Grundriss / Norden oben / Maße in m</span>
+        <div class="ff-tabs" role="group" aria-label="Geschoß">
+          <button type="button" class="chip" data-ff-floor="eg" aria-pressed="true">Erdgeschoß</button>
+          <button type="button" class="chip" data-ff-floor="og" aria-pressed="false">Obergeschoß</button>
+        </div>
+        <span class="info">Flächen ca.</span>
+      </div>
+      <div class="ff-sheet">
+        <div class="ff-draw" data-ff-draw></div>
+        <div class="ff-rooms">
+          <div class="ff-list is-on" data-ff-list="eg"><h3>Erdgeschoß</h3><ol></ol></div>
+          <div class="ff-list" data-ff-list="og"><h3>Obergeschoß</h3><ol></ol></div>
+          <div class="fo-acts"><a class="fo-btn" href="#anfrage" data-fo-cta="plan">Gespräch anfragen</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 ANFRAGE. Der gelbe Connector landet im Formular, Concept Free ist vorgewählt. -->
+    <section id="anfrage" class="fo-form fo-solid" data-room="fo-schwarz">
+      <div class="fo-wrap fo-form__grid">
+        <div class="fo-form__head">
+          <h2 class="fo-h2" data-reveal="0">Dein Haus beginnt mit einem Gespräch.</h2>
+          <p class="fo-txt" data-reveal="100">Unverbindlich. Wir melden uns persönlich bei dir.</p>
+        </div>
+        <div class="fo-form__box" id="fo-box" data-dock="rect" data-dock-solid="1" data-dock-trigger="fo-box">
+          <div class="fo-form__in">
+            <form class="kf fo-kf" data-fo-form novalidate aria-label="Anfrage">
+              <fieldset class="kf__f kf__f--wide">
+                <legend class="info">Welches Concept interessiert dich? <em>optional</em></legend>
+                <div class="kf__how" data-fo-picks></div>
+              </fieldset>
+              <div class="kf__grid">
+                <label class="kf__f"><span class="info">Vorname</span><input name="vorname" type="text" autocomplete="given-name" required></label>
+                <label class="kf__f"><span class="info">Nachname</span><input name="nachname" type="text" autocomplete="family-name" required></label>
+                <label class="kf__f kf__f--wide"><span class="info">E-Mail</span><input name="email" type="email" autocomplete="email" required></label>
+                <label class="kf__f"><span class="info">Telefon <em>optional</em></span><input name="tel" type="tel" autocomplete="tel"></label>
+                <label class="kf__f"><span class="info">PLZ Grundstück <em>optional</em></span><input name="plz" type="text" inputmode="numeric" autocomplete="postal-code"></label>
+                <label class="kf__f kf__f--wide"><span class="info">Nachricht <em>optional</em></span><textarea name="msg" rows="3"></textarea></label>
+              </div>
+              <label class="kf__ok"><input type="checkbox" name="ok" required><span>Ich bin einverstanden, dass GRIFFNER meine Angaben verwendet, um mir zu antworten. <a href="https://griffner.com/privacy">Datenschutz</a></span></label>
+              <div class="kf__acts"><button class="fo-btn fo-btn--ink" type="submit" data-fo-cta="senden">Gespräch anfragen</button><span class="info kf__note">Vorschau, es wird nichts gesendet</span></div>
+              <p class="kf__err" aria-live="polite"></p>
+            </form>
+            <div class="kf__done fo-done" hidden tabindex="-1">
+              <p class="fo-h3">Danke.</p>
+              <p class="fo-txt">Wir melden uns bei dir. Bis dahin kannst du dir die Concepts in Ruhe ansehen.</p>
+              <span class="info kf__note">Vorschau, es wurde nichts gesendet</span>
+            </div>
+          </div>
+        </div>
+        <div class="fo-faq" data-reveal="120">
+          <details><summary>Muss ich ein Concept so nehmen, wie es ist?</summary><p>Nein. Concepts sind Ideen zum Weiterdenken. Wir planen jedes Haus individuell, nach deinem Leben und deinem Ort.</p></details>
+          <details><summary>Passt ein Concept auf mein Grundstück?</summary><p>Kein Grundstück ist wie das andere. Darum setzen wir kein Haus einfach ab. Wir drehen, strecken und stufen es, bis es passt.</p></details>
+          <details><summary>Kann ich ein GRIFFNER Haus vorher sehen?</summary><p>Ja. Auf unserem Campus in Griffen und in Musterhäusern in Österreich, Deutschland und Tschechien. <a href="https://griffner.com/visit">Besuch planen</a></p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 WEITERE CONCEPTS -->
+    <section id="weiter" class="ff-sec ff-next" data-room="fo-schwarz">
+      <div class="fo-head">
+        <h2 class="fo-h2" data-reveal="0">Weitere Concepts.</h2>
+        <p class="info" data-reveal="80"><a class="fo-link" href="concepts-fokus.html#concepts">Alle Concepts</a></p>
+      </div>
+      <div class="fo-ix fo-ix--plain" data-fo-index></div>
+    </section>
+  </main>
+
+  <footer class="ft" data-room="footer" data-footer></footer>
+  <a class="fo-btn fo-sticky" href="#anfrage" data-fo-sticky data-fo-cta="sticky">Gespräch anfragen</a>
+</div>
+<script type="module" src="js/free-fokus.js"></script>
+</body>
+</html>

@@ -11,11 +11,9 @@ import { loop, $, $$, clamp, lerp, reduce, vhs, h } from './core.js';
 import { initChrome, frame } from './chrome.js';
 import { initHero } from './hero.js';
 import { CONCEPTS, QUESTIONS, program, sentence, FILM } from '../data/content.js';
+import { run, initHeaderCta, initForm, initLinks, initSticky, initReveal, initIndex, pick, prefill } from './fokus-base.js';
 
-const run = (name, fn) => { try { fn(); } catch (e) { console.error(name, e); } };
-const NAME = Object.fromEntries(CONCEPTS.map(c => [c.id, c.name]));
 const N2 = n => String(n).padStart(2, '0');
-const fine = matchMedia('(pointer: fine)').matches;
 
 /* 1. Die Geschichte im Hintergrund. hero.js misst seinen Fortschritt an #k-hero; hier bekommt es ein gedachtes, zehn Bildschirme
    hohes Rechteck, dessen Lage aus dem sichtbarsten Fenster kommt. Kein Fenster im Bild: das Rechteck liegt weit unten, die Szene ruht. */
@@ -58,31 +56,8 @@ function initStory() {
   };
 }
 
-/* Header: statt „Contact“ führt der Aufruf oben rechts zum Formular auf dieser Seite */
-function initHeaderCta() {
-  const c = $('.hd__cta'); if (!c) return;
-  c.href = '#anfrage'; c.innerHTML = '<span class="fo-wide">Gespräch </span>anfragen'; c.dataset.foCta = 'header';
-}
-
-/* 2. Vier Karten aus CONCEPTS: Bild (beim Darüberfahren das zweite), Name, für wen, drei Fakten, ansehen oder anfragen */
-function initCards() {
-  $('[data-fo-cards]').innerHTML = CONCEPTS.map((c, i) => `
-    <article class="fo-card" data-reveal="${i * 90}">
-      <a class="fo-card__img" href="${c.href}" aria-label="Concept ${c.name} ansehen">
-        <img src="${c.img}" alt="" loading="lazy" decoding="async" style="object-position:${c.pos || '50% 50%'}">${c.views && c.views[0] ? `<img src="${c.views[0].img}" alt="" loading="lazy" decoding="async">` : ''}
-        <span class="fo-card__nr info">${c.nr}</span>
-      </a>
-      <div class="fo-card__body">
-        <h3 class="fo-card__name">${c.name}.</h3>
-        <p class="fo-card__fuer">${c.fuer}</p>
-        <ul class="fo-card__facts info">${c.facts.map(f => `<li>${f}</li>`).join('')}</ul>
-        <div class="fo-card__acts info">
-          <a class="fo-link" href="${c.href}">Ansehen</a>
-          <a class="fo-link fo-card__ask" href="#anfrage" data-fo-pick="${c.id}" data-fo-cta="karte-${c.id}">Anfragen</a>
-        </div>
-      </div>
-    </article>`).join('');
-}
+/* 2. Vier Concepts als ruhige Liste (fokus-base.js), ein Bild wechselt mit der Zeile */
+function initCards() { initIndex($('[data-fo-index]')); }
 
 /* 3. Drei Fragen (wie Kennenlernen auf der Seite, Fragen vom Kunden). Antworten bleiben nur im Speicher dieser Seite. */
 const A = { who: null, live: [], wichtig: null };
@@ -177,68 +152,6 @@ function initFilm() {
   }), { threshold: .2 }).observe(v);
 }
 
-/* 6. Formular. Concepts zum Ankreuzen (aus Karte und Fragen vorgewählt), die Nachricht schreibt sich aus dem, was wir schon wissen,
-   solange du sie nicht selbst änderst. */
-const picked = new Set();
-let msg, auto = '';
-function prefill() {
-  if (!msg) return;
-  const l = [];
-  if (done()) l.push(sentence({ ...A, live: A.live.slice() }));
-  const names = [...picked].map(id => NAME[id]);
-  if (names.length) l.push(`Mich interessiert Concept ${names.length > 1 ? names.slice(0, -1).join(', ') + ' und ' + names[names.length - 1] : names[0]}.`);
-  const t = l.join(' ');
-  if (msg.value === auto || !msg.value.trim()) { msg.value = t; auto = t; }
-}
-function pick(id, on = true) {
-  if (!NAME[id]) return;
-  on ? picked.add(id) : picked.delete(id);
-  const box = $(`[data-fo-picks] input[value="${id}"]`); if (box) box.checked = on;
-  prefill();
-}
-function initForm() {
-  const form = $('[data-fo-form]'), host = $('[data-fo-picks]'), err = $('.kf__err', form), ok = $('.fo-done');
-  msg = $('textarea', form);
-  host.innerHTML = CONCEPTS.map(c => `<label><input type="checkbox" name="concept" value="${c.id}"><span class="info">${c.name}</span></label>`).join('');
-  host.addEventListener('change', e => { const i = e.target; if (i.name === 'concept') pick(i.value, i.checked); });
-  form.addEventListener('input', e => e.target.closest('.kf__f, .kf__ok')?.classList.remove('is-bad'));
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    const bad = $$('[required]', form).filter(i => i.type === 'checkbox' ? !i.checked : i.type === 'email' ? !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(i.value.trim()) : !i.value.trim());
-    $$('.is-bad', form).forEach(x => x.classList.remove('is-bad'));
-    bad.forEach(i => i.closest('.kf__f, .kf__ok').classList.add('is-bad'));
-    if (bad.length) { err.textContent = bad.length === 1 && bad[0].type === 'checkbox' ? 'Bitte bestätige noch den Datenschutz.' : 'Bitte fülle die markierten Felder aus.'; bad[0].focus(); return; }
-    err.textContent = ''; form.hidden = true; ok.hidden = false; ok.focus({ preventScroll: true });
-  });
-  prefill();
-}
-
-/* Sprungmarken: weich scrollen; „Anfragen“ an einer Karte und der Knopf unter den Fragen wählen das Concept im Formular vor */
-function initLinks() {
-  document.addEventListener('click', e => {
-    const a = e.target.closest('a[href^="#"]'); if (!a) return;
-    const id = a.getAttribute('href').slice(1), t = id && document.getElementById(id); if (!t) return;
-    e.preventDefault();
-    if (a.dataset.foPick) pick(a.dataset.foPick);
-    if (a.hasAttribute('data-fo-quiz')) { const b = best(); if (b) pick(b.c.id); }
-    const y = id === 'anfrage' && innerWidth < 1200 ? $('#fo-box').getBoundingClientRect().top + scrollY - 88 : t.getBoundingClientRect().top + scrollY;
-    scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
-    if (id === 'anfrage' && fine) setTimeout(() => $('[data-fo-form] input[name="vorname"]')?.focus({ preventScroll: true }), reduce ? 0 : 900);
-  });
-}
-
-/* Mitlaufender Aufruf: nach dem Einstieg sichtbar; weg, solange ein anderer gelber Knopf ganz im Bild ist oder das Formular kommt */
-function initSticky() {
-  const s = $('[data-fo-sticky]'), f = $('#anfrage'), btns = $$('.fo-main .fo-btn:not(.fo-btn--ink)');
-  loop.add({ tick() {
-    const vh = vhs(), r = f.getBoundingClientRect();
-    const other = btns.some(b => { const q = b.getBoundingClientRect(); return q.height && q.top > 0 && q.bottom < vh; });
-    s.classList.toggle('is-on', scrollY > vh * .7 && r.top > vh * .85 && !other);
-    /* Am Formular braucht es den Aufruf oben rechts nicht mehr (er läge sonst gelb auf dem gelben Kasten) */
-    document.body.classList.toggle('fo-at-form', r.top < vh * .5 && r.bottom > vh * .3);
-  } });
-}
-
 /* Angeheftet nur, wenn es passt: sind der Kasten mit den Fragen oder die drei Schritte höher als der Bildschirm (niedrige Laptops,
    Tablet quer, Telefon quer), laufen sie normal mit der Seite (is-flow) statt abgeschnitten zu kleben. Am Telefon regelt das CSS. */
 let fitEls = null;
@@ -254,20 +167,6 @@ function initFit() {
   if (document.fonts) document.fonts.ready.then(fitLayout);
 }
 
-/* Einblenden: wie reveal() in core.js, aber ohne den unteren Rand von 14 %. Sonst bleibt Text, der beim Anhalten ganz unten steht
-   (Ende der Karten, Film), unsichtbar, bis man weiterscrollt. */
-function initReveal() {
-  const els = $$('[data-reveal]:not([data-rv])');
-  els.forEach(el => { el.dataset.rv = '1'; });
-  if (reduce || typeof IntersectionObserver !== 'function') { els.forEach(el => el.classList.add('is-in')); return; }
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
-    e.target.style.transitionDelay = (parseFloat(e.target.dataset.reveal) || 0) + 'ms';
-    e.target.classList.add('is-in'); io.unobserve(e.target);
-  }));
-  els.forEach(el => io.observe(el));
-}
-
 run('chrome', initChrome);
 run('header', initHeaderCta);
 run('story', initStory);
@@ -276,8 +175,8 @@ run('cards', initCards);
 run('quiz', initQuiz);
 run('steps', initSteps);
 run('film', initFilm);
-run('form', initForm);
-run('links', initLinks);
+run('form', () => initForm({ lead: () => done() ? [sentence({ ...A, live: A.live.slice() })] : [] }));
+run('links', () => initLinks(a => { if (a.hasAttribute('data-fo-quiz')) { const b = best(); if (b) pick(b.c.id); } }));
 run('sticky', initSticky);
 run('fit', initFit);
 run('reveal', initReveal);
