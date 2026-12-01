@@ -6,11 +6,11 @@ import { loop, $, $$ } from './core.js';
 import { initChrome, frame } from './chrome.js';
 import F from '../data/grundriss-free.js';
 import { planRooms, fmtM2 } from './plan2d-rooms.js';
-import { run, initHeaderCta, initForm, initLinks, initSticky, initReveal, initIndex } from './fokus-base.js';
+import { run, initHeaderCta, initForm, initLinks, initSticky, initReveal } from './fokus-base.js';
 
 const N2 = n => String(n).padStart(2, '0');
 
-/* Grundriss: Zeichnung laden, Räume daneben auflisten, Schrift in festen Pixeln (--s = Pixel je Planpunkt),
+/* Grundriss: Zeichnung laden, Räume darunter auflisten (eingeklappt, Runde 4), Schrift in festen Pixeln (--s = Pixel je Planpunkt),
    am Telefon ein Geschoß nach dem anderen, Raum in Liste und Plan zusammen hervorheben */
 async function initPlan() {
   const host = $('[data-ff-draw]');
@@ -52,9 +52,8 @@ run('chrome', initChrome);
 run('header', initHeaderCta);
 run('plan', () => initPlan().catch(e => console.error('plan', e)));
 run('form', () => initForm({ picks: ['free'] }));
-run('next', () => initIndex($('[data-fo-index]'), ['bold', 'calm', 'light']));
 run('links', () => initLinks());
-run('sticky', initSticky);
+run('at-form', initSticky);
 run('reveal', initReveal);
 loop.start(frame);
 if (document.fonts) document.fonts.ready.then(() => loop.poke());

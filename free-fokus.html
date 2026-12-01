@@ -37,21 +37,14 @@
         <p class="fo-lead fo-rise" style="--d:160ms">Für alle, die sich nicht einengen lassen.</p>
         <div class="fo-acts fo-rise" style="--d:240ms">
           <a class="fo-btn" href="#anfrage" data-fo-cta="hero">Gespräch anfragen</a>
-          <a class="fo-link info" href="#plan">Grundriss ansehen</a>
         </div>
       </div>
-      <ul class="fo-trust fo-rise" style="--d:320ms">
-        <li><b>185 m²</b><span class="info">Wohnfläche gesamt</span></li>
-        <li><b>2</b><span class="info">Ebenen</span></li>
-        <li><b>2</b><span class="info">Loggien</span></li>
-      </ul>
     </section>
 
     <!-- 2 DIE IDEE -->
     <section id="idee" class="ff-sec" data-room="fo-schwarz">
       <div class="ff-idee">
         <div class="fo-hero__in">
-          <p class="info" data-reveal="0">Die Idee</p>
           <p class="ff-say" data-reveal="80">Ein Obergeschoss, das weit über das gläserne Erdgeschoss ragt, und eine Giebelfront, die sich ganz öffnet. Viel Raum, viel Licht, viel Freiheit.</p>
         </div>
         <figure data-reveal="120"><img src="https://framerusercontent.com/images/MivYWJEaGgbGD41Wrk5KtjDWPqU.jpg" alt="Haus am Hang von oben, Foto, Platzhalter" loading="lazy" decoding="async"></figure>
@@ -82,40 +75,35 @@
     <section id="plan" class="ff-sec ff-plan" data-room="fo-schwarz">
       <div class="ff-plan__head">
         <h2 class="fo-h2" data-reveal="0">So wohnst du Free.</h2>
-        <p class="fo-txt" data-reveal="100">Unten Wohnen, Essen und Kochen in einem Raum, dazu Büro, Sauna und die Garage. Oben Eltern, Kinder, zwei Bäder und an jedem Giebel eine Loggia. Der Plan ist ein Anfang. Wir planen ihn mit dir weiter.</p>
+        <p class="fo-txt" data-reveal="100">Unten Wohnen, Essen und Kochen in einem Raum, dazu Büro, Sauna und die Garage. Oben Eltern, Kinder, zwei Bäder und an jedem Giebel eine Loggia.</p>
+        <p class="info ff-plan__facts" data-reveal="160">185 m² Wohnfläche / 2 Ebenen</p>
       </div>
-      <div class="ff-plan__bar">
-        <span class="info">Grundriss / Norden oben / Maße in m</span>
-        <div class="ff-tabs" role="group" aria-label="Geschoß">
-          <button type="button" class="chip" data-ff-floor="eg" aria-pressed="true">Erdgeschoß</button>
-          <button type="button" class="chip" data-ff-floor="og" aria-pressed="false">Obergeschoß</button>
-        </div>
-        <span class="info">Flächen ca.</span>
+      <!-- Runde 4: am Telefon die Knöpfe für die Geschoße, die Liste der Räume eingeklappt unter der Zeichnung -->
+      <div class="ff-tabs" role="group" aria-label="Geschoß">
+        <button type="button" class="chip" data-ff-floor="eg" aria-pressed="true">Erdgeschoß</button>
+        <button type="button" class="chip" data-ff-floor="og" aria-pressed="false">Obergeschoß</button>
       </div>
-      <div class="ff-sheet">
-        <div class="ff-draw" data-ff-draw></div>
-        <div class="ff-rooms">
+      <div class="ff-draw" data-ff-draw></div>
+      <details class="ff-rooms">
+        <summary class="info">Räume und Flächen</summary>
+        <div class="ff-rooms__in">
           <div class="ff-list is-on" data-ff-list="eg"><h3>Erdgeschoß</h3><ol></ol></div>
           <div class="ff-list" data-ff-list="og"><h3>Obergeschoß</h3><ol></ol></div>
-          <div class="fo-acts"><a class="fo-btn" href="#anfrage" data-fo-cta="plan">Gespräch anfragen</a></div>
         </div>
-      </div>
+      </details>
     </section>
 
-    <!-- 5 ANFRAGE. Der gelbe Connector landet im Formular, Concept Free ist vorgewählt. -->
+    <!-- 5 ANFRAGE. Der gelbe Connector landet im Formular, die Nachricht nennt schon Concept Free. -->
     <section id="anfrage" class="fo-form fo-solid" data-room="fo-schwarz">
       <div class="fo-wrap fo-form__grid">
         <div class="fo-form__head">
           <h2 class="fo-h2" data-reveal="0">Dein Haus beginnt mit einem Gespräch.</h2>
           <p class="fo-txt" data-reveal="100">Unverbindlich. Wir melden uns persönlich bei dir.</p>
+          <p class="info fo-since" data-reveal="160">Seit 1950 in Griffen, Kärnten / 9.985+ Häuser gebaut</p>
         </div>
         <div class="fo-form__box" id="fo-box" data-dock="rect" data-dock-solid="1" data-dock-trigger="fo-box">
           <div class="fo-form__in">
             <form class="kf fo-kf" data-fo-form novalidate aria-label="Anfrage">
-              <fieldset class="kf__f kf__f--wide">
-                <legend class="info">Welches Concept interessiert dich? <em>optional</em></legend>
-                <div class="kf__how" data-fo-picks></div>
-              </fieldset>
               <div class="kf__grid">
                 <label class="kf__f"><span class="info">Vorname</span><input name="vorname" type="text" autocomplete="given-name" required></label>
                 <label class="kf__f"><span class="info">Nachname</span><input name="nachname" type="text" autocomplete="family-name" required></label>
@@ -145,16 +133,17 @@
 
     <!-- 6 WEITERE CONCEPTS -->
     <section id="weiter" class="ff-sec ff-next" data-room="fo-schwarz">
-      <div class="fo-head">
-        <h2 class="fo-h2" data-reveal="0">Weitere Concepts.</h2>
-        <p class="info" data-reveal="80"><a class="fo-link" href="concepts-fokus.html#concepts">Alle Concepts</a></p>
-      </div>
-      <div class="fo-ix fo-ix--plain" data-fo-index></div>
+      <p class="info ff-next__k" data-reveal="0">Weitere Concepts</p>
+      <nav class="ff-next__list" aria-label="Weitere Concepts" data-reveal="80">
+        <a href="bold.html">Bold.</a>
+        <a href="calm.html">Calm.</a>
+        <a href="light.html">Light.</a>
+      </nav>
+      <p class="info" data-reveal="160"><a class="fo-link" href="concepts-fokus.html#concepts">Alle Concepts</a></p>
     </section>
   </main>
 
   <footer class="ft" data-room="footer" data-footer></footer>
-  <a class="fo-btn fo-sticky" href="#anfrage" data-fo-sticky data-fo-cta="sticky">Gespräch anfragen</a>
 </div>
 <script type="module" src="js/free-fokus.js"></script>
 </body>

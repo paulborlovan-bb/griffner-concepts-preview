@@ -55,14 +55,8 @@
         <p class="fo-lead fo-rise" style="--d:160ms">Vier Concepts als Anfang. Geplant nach deinem Leben und deinem Ort.</p>
         <div class="fo-acts fo-rise" style="--d:240ms">
           <a class="fo-btn" href="#anfrage" data-fo-cta="hero">Gespräch anfragen</a>
-          <a class="fo-link info" href="#concepts">Die 4 Concepts ansehen</a>
         </div>
       </div>
-      <ul class="fo-trust fo-rise" style="--d:320ms">
-        <li><b>Seit 1950</b><span class="info">in Griffen, Kärnten</span></li>
-        <li><b>9.985+</b><span class="info">Häuser gebaut</span></li>
-        <li><b>85 %</b><span class="info">Made in Austria</span></li>
-      </ul>
     </section>
 
     <!-- 2 VIER CONCEPTS. Voll, schwarz (Runde 3: alles auf Schwarz, keine Karten). Eine ruhige Liste aus CONCEPTS (data/content.js),
@@ -74,28 +68,34 @@
           <p class="fo-txt" data-reveal="120">Ideen zum Weiterdenken. Wir planen jedes Haus individuell, nach deinem Leben und deinem Ort.</p>
         </div>
         <div class="fo-ix" data-fo-index></div>
-        <p class="fo-more info" data-reveal="0"><span>Die Sammlung wächst</span><a class="fo-link" href="#finder">Welches passt zu mir?</a></p>
       </div>
     </section>
 
     <!-- 3 DREI FRAGEN. Fenster: Wörter schweben, werden Grundriss, Wände wachsen -->
     <section id="finder" class="fo-quiz fo-win" data-room="fo-win" data-story=".15 .2 .64 .7">
       <div class="fo-quiz__pin">
+        <!-- Runde 4 (Paul: „too crowded … keep it simple and nice“): eine Frage nach der anderen, am Ende ein Concept -->
         <div class="fo-panel" id="fo-panel">
-          <div class="fo-panel__head">
-            <p class="info">In 3 Fragen</p>
-            <h2 class="fo-h3">Welches Concept passt zu dir?</h2>
-          </div>
+          <h2 class="fo-h3">Welches Concept passt zu dir?</h2>
           <form class="fo-ask" data-fo-ask onsubmit="return false" aria-label="Drei Fragen"></form>
-          <div class="fo-res" data-fo-res aria-live="polite">
+          <div class="fo-res" data-fo-res hidden aria-live="polite">
             <div class="fo-res__img"><img data-fo-res-img alt="" decoding="async"></div>
-            <div class="fo-res__txt">
-              <span class="info" data-fo-res-k>Dein Concept</span>
-              <b class="fo-res__name" data-fo-res-name>Noch offen</b>
-              <span class="fo-res__why" data-fo-res-why>Beantworte die Fragen, dann zeigen wir dir, welches Concept am nächsten ist.</span>
+            <span class="info" data-fo-res-k>Am nächsten</span>
+            <b class="fo-res__name" data-fo-res-name></b>
+            <span class="fo-res__why" data-fo-res-why></span>
+            <div class="fo-acts info">
+              <a class="fo-link" href="#" data-fo-res-go>Concept ansehen</a>
+              <a class="fo-link" href="#anfrage" data-fo-res-ask data-fo-cta="quiz">Damit anfragen</a>
             </div>
           </div>
-          <a class="fo-btn fo-btn--wide" href="#anfrage" data-fo-quiz data-fo-cta="quiz">Gespräch anfragen</a>
+          <div class="fo-qnav info">
+            <span data-fo-n></span>
+            <span class="fo-qnav__b">
+              <button type="button" data-fo-back>Zurück</button>
+              <button type="button" data-fo-next>Weiter</button>
+              <button type="button" data-fo-again hidden>Nochmal</button>
+            </span>
+          </div>
           <div class="dockbox dockbox--corner" data-dock="box" data-dock-trigger="fo-panel" aria-hidden="true"></div>
         </div>
       </div>
@@ -111,7 +111,6 @@
             <li class="fo-step"><span class="info">02</span><h3>Planung</h3><p>Wir planen dein Concept weiter. Wir drehen, strecken und stufen es, bis es auf dein Grundstück passt.</p><i aria-hidden="true"></i></li>
             <li class="fo-step"><span class="info">03</span><h3>Dein Haus</h3><p>Gefertigt in Griffen und aufgestellt von Menschen, die Holz verstehen.</p><i aria-hidden="true"></i></li>
           </ol>
-          <div class="fo-acts"><a class="fo-btn" href="#anfrage" data-fo-cta="weg">Gespräch anfragen</a></div>
         </div>
       </div>
     </section>
@@ -121,17 +120,9 @@
       <video data-fo-video muted playsinline loop preload="none" poster="assets/video/wald-film.jpg" aria-hidden="true"><source src="assets/video/wald-film.mp4" type="video/mp4"></video>
       <div class="fo-film__shade" aria-hidden="true"></div>
       <div class="fo-film__in">
-        <p class="info fo-film__now" data-fo-now aria-hidden="true">01 / 09</p>
         <h2 class="fo-h2">Und dann wohnst du.</h2>
         <p class="fo-film__cap" data-fo-cap aria-hidden="true">Ankommen.</p>
-        <div class="fo-acts">
-          <a class="fo-btn" href="#anfrage" data-fo-cta="film">Gespräch anfragen</a>
-          <a class="fo-link info" href="https://griffner.com/visit">Musterhaus besuchen</a>
-        </div>
       </div>
-      <div class="fo-film__bar" aria-hidden="true"><i data-fo-bar></i></div>
-      <span class="tag fo-film__tag">Concept Bold / Visualisierung</span>
-      <div class="fo-film__dock" id="fo-film-dock" data-dock="edge" data-dock-x=".62" data-dock-trigger="einzug" aria-hidden="true"></div>
     </section>
 
     <!-- 6 ANFRAGE. Voll, schwarz (Runde 3: ohne das Feld aus Häusern). Der gelbe Connector landet im Formular. -->
@@ -140,14 +131,11 @@
         <div class="fo-form__head">
           <h2 class="fo-h2" data-reveal="0">Dein Haus beginnt mit einem Gespräch.</h2>
           <p class="fo-txt" data-reveal="100">Unverbindlich. Wir melden uns persönlich bei dir.</p>
+          <p class="info fo-since" data-reveal="160">Seit 1950 in Griffen, Kärnten / 9.985+ Häuser gebaut</p>
         </div>
         <div class="fo-form__box" id="fo-box" data-dock="rect" data-dock-solid="1" data-dock-trigger="fo-box">
           <div class="fo-form__in">
             <form class="kf fo-kf" data-fo-form novalidate aria-label="Anfrage">
-              <fieldset class="kf__f kf__f--wide">
-                <legend class="info">Welches Concept interessiert dich? <em>optional</em></legend>
-                <div class="kf__how" data-fo-picks></div>
-              </fieldset>
               <div class="kf__grid">
                 <label class="kf__f"><span class="info">Vorname</span><input name="vorname" type="text" autocomplete="given-name" required></label>
                 <label class="kf__f"><span class="info">Nachname</span><input name="nachname" type="text" autocomplete="family-name" required></label>
@@ -177,7 +165,6 @@
   </main>
 
   <footer class="ft" data-room="footer" data-footer></footer>
-  <a class="fo-btn fo-sticky" href="#anfrage" data-fo-sticky data-fo-cta="sticky">Gespräch anfragen</a>
 </div>
 <script type="module" src="js/fokus.js"></script>
 </body>

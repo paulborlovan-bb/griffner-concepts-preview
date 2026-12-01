@@ -35,8 +35,11 @@ export function initForm(opts = {}) {
   if (opts.lead) lead = opts.lead;
   const form = $('[data-fo-form]'), host = $('[data-fo-picks]'), err = $('.kf__err', form), ok = $('.fo-done');
   msg = $('textarea', form);
-  host.innerHTML = CONCEPTS.map(c => `<label><input type="checkbox" name="concept" value="${c.id}"><span class="info">${c.name}</span></label>`).join('');
-  host.addEventListener('change', e => { const i = e.target; if (i.name === 'concept') pick(i.value, i.checked); });
+  /* Runde 4: ohne Concepts zum Ankreuzen (zu voll); steht die Liste noch in einer Seite, wird sie gefüllt */
+  if (host) {
+    host.innerHTML = CONCEPTS.map(c => `<label><input type="checkbox" name="concept" value="${c.id}"><span class="info">${c.name}</span></label>`).join('');
+    host.addEventListener('change', e => { const i = e.target; if (i.name === 'concept') pick(i.value, i.checked); });
+  }
   form.addEventListener('input', e => e.target.closest('.kf__f, .kf__ok')?.classList.remove('is-bad'));
   form.addEventListener('submit', e => {
     e.preventDefault();
@@ -65,15 +68,17 @@ export function initLinks(onLink) {
   });
 }
 
-/* Mitlaufender Knopf (am Telefon): nach dem Einstieg sichtbar; weg, solange ein anderer gelber Knopf ganz im Bild ist oder das
-   Formular kommt. Am Formular braucht es auch den Aufruf oben rechts nicht mehr (fo-at-form). */
+/* Am Formular braucht es den Aufruf oben rechts nicht (body.fo-at-form). Der mitlaufende Knopf (data-fo-sticky) ist seit
+   Runde 4 von den Seiten genommen; steht er noch in einer Seite, zeigt er sich wie zuvor nach dem Einstieg. */
 export function initSticky() {
   const s = $('[data-fo-sticky]'), f = $('#anfrage'), btns = $$('.fo-main .fo-btn:not(.fo-btn--ink)');
-  if (!s || !f) return;
+  if (!f) return;
   loop.add({ tick() {
     const vh = vhs(), r = f.getBoundingClientRect();
-    const other = btns.some(b => { const q = b.getBoundingClientRect(); return q.height && q.top > 0 && q.bottom < vh; });
-    s.classList.toggle('is-on', scrollY > vh * .7 && r.top > vh * .85 && !other);
+    if (s) {
+      const other = btns.some(b => { const q = b.getBoundingClientRect(); return q.height && q.top > 0 && q.bottom < vh; });
+      s.classList.toggle('is-on', scrollY > vh * .7 && r.top > vh * .85 && !other);
+    }
     document.body.classList.toggle('fo-at-form', r.top < vh * .5 && r.bottom > vh * .3);
   } });
 }
@@ -107,7 +112,6 @@ export function initIndex(host, ids = CONCEPTS.map(c => c.id)) {
           <span class="fo-ix__thumb"><img src="${c.img}" alt="" loading="lazy" decoding="async" style="object-position:${c.pos || '50% 50%'}"></span>
           <span class="fo-ix__name">${c.name}.</span>
           <span class="fo-ix__fuer">${c.fuer}</span>
-          <span class="info fo-ix__facts">${c.facts.join(' / ')}</span>
           <span class="fo-ix__go" aria-hidden="true">→</span>
         </a>
       </li>`).join('')}

@@ -10,10 +10,8 @@
 import { loop, $, $$, clamp, lerp, reduce, vhs, h } from './core.js';
 import { initChrome, frame } from './chrome.js';
 import { initHero } from './hero.js';
-import { CONCEPTS, QUESTIONS, program, sentence, FILM } from '../data/content.js';
-import { run, initHeaderCta, initForm, initLinks, initSticky, initReveal, initIndex, pick, prefill } from './fokus-base.js';
-
-const N2 = n => String(n).padStart(2, '0');
+import { CONCEPTS, QUESTIONS, sentence, FILM } from '../data/content.js';
+import { run, initHeaderCta, initForm, initLinks, initSticky, initReveal, initIndex, prefill, HREF } from './fokus-base.js';
 
 /* 1. Die Geschichte im Hintergrund. hero.js misst seinen Fortschritt an #k-hero; hier bekommt es ein gedachtes, zehn Bildschirme
    hohes Rechteck, dessen Lage aus dem sichtbarsten Fenster kommt. Kein Fenster im Bild: das Rechteck liegt weit unten, die Szene ruht. */
@@ -76,12 +74,14 @@ function fit(c) {
 }
 const best = () => done() ? CONCEPTS.map(c => ({ c, ...fit(c) })).sort((x, y) => y.score - x.score)[0] : null;
 
-let lastBest = '';
+/* Runde 4 (Paul: „too crowded … keep it simple and nice“): eine Frage nach der anderen. Einfachauswahl geht von selbst weiter,
+   „Wie lebst du?“ (mehrere möglich) mit Weiter. Am Ende ein Concept mit Bild und zwei leisen Links statt eines gelben Knopfs. */
+let step = 0;
 function initQuiz() {
   const form = $('[data-fo-ask]');
-  QUESTIONS.forEach((q, qi) => {
+  QUESTIONS.forEach(q => {
     const fs = h('fieldset', { class: 'fo-q' });
-    fs.innerHTML = `<legend><span class="info">${qi + 1} / ${QUESTIONS.length}</span>${q.label}${q.multi ? '<em class="info">mehrere möglich</em>' : ''}</legend>`;
+    fs.innerHTML = `<legend>${q.label}${q.multi ? '<em class="info">mehrere möglich</em>' : ''}</legend>`;
     const chips = h('div', { class: 'chips' });
     q.opts.forEach(([v, l]) => {
       const b = h('button', { type: 'button', class: 'chip', 'data-k': q.key, 'data-v': v, 'aria-pressed': 'false' }, l);
@@ -89,35 +89,49 @@ function initQuiz() {
         if (q.multi) { const i = A.live.indexOf(v); i < 0 ? A.live.push(v) : A.live.splice(i, 1); }
         else A[q.key] = A[q.key] === v ? null : v;
         renderQuiz(); prefill();
+        if (!q.multi && A[q.key]) { const s = step; setTimeout(() => { if (step === s) go(s + 1, true); }, reduce ? 0 : 320); }
       });
       chips.appendChild(b);
     });
     fs.appendChild(chips); form.appendChild(fs);
   });
+  $('[data-fo-back]').addEventListener('click', () => go(step - 1, true));
+  $('[data-fo-next]').addEventListener('click', () => go(step + 1, true));
+  $('[data-fo-again]').addEventListener('click', () => { A.who = null; A.live = []; A.wichtig = null; renderQuiz(); prefill(); go(0, true); });
+  go(0);
+}
+function go(n, moved) {
+  const max = QUESTIONS.length, end = n >= max;
+  step = Math.max(0, Math.min(max, n));
+  const qs = $$('[data-fo-ask] .fo-q');
+  qs.forEach((f, i) => { f.hidden = i !== step; });
+  $('[data-fo-ask]').hidden = end;
+  $('[data-fo-res]').hidden = !end;
+  $('[data-fo-n]').textContent = end ? '' : `${step + 1} / ${max}`;
+  $('[data-fo-back]').hidden = step === 0 || end;
+  $('[data-fo-next]').hidden = end;
+  $('[data-fo-again]').hidden = !end;
   renderQuiz();
+  /* Tastatur: der Fokus geht mit zur nächsten Frage oder zum Ergebnis */
+  if (moved && $('#fo-panel').contains(document.activeElement)) {
+    const t = end ? $('[data-fo-res-go]') : ($('.chip[aria-pressed="true"]', qs[step]) || $('.chip', qs[step]));
+    if (t) t.focus({ preventScroll: true });
+  }
+  fitLayout();
 }
 function renderQuiz() {
   $$('[data-fo-ask] .chip').forEach(b => {
     const cur = A[b.dataset.k];
     b.setAttribute('aria-pressed', String(Array.isArray(cur) ? cur.includes(b.dataset.v) : cur === b.dataset.v));
   });
-  const res = $('[data-fo-res]'), b = best(), cta = $('[data-fo-quiz]');
-  res.classList.toggle('is-on', !!b);
-  if (!b) {
-    $('[data-fo-res-k]').textContent = 'Dein Concept';
-    $('[data-fo-res-name]').textContent = 'Noch offen';
-    $('[data-fo-res-why]').textContent = A.who || A.wichtig ? 'Noch eine Frage, dann siehst du, welches Concept am nächsten ist.' : 'Beantworte die Fragen, dann zeigen wir dir, welches Concept am nächsten ist.';
-    cta.textContent = 'Gespräch anfragen'; lastBest = ''; fitLayout(); return;
-  }
-  const P = program({ ...A, live: A.live.slice() }), m2 = Math.round(P.total / 5) * 5;
-  const why = b.reasons.length ? `Weil du ${b.reasons.join(' und ')}.` : 'Ein guter Anfang zum Weiterdenken.';
+  const q = QUESTIONS[step];
+  $('[data-fo-next]').disabled = !!q && !q.multi && !A[q.key];
+  const b = best(); if (!b) return;
   $('[data-fo-res-img]').src = b.c.views && b.c.views[0] ? b.c.views[0].img : b.c.img;
-  $('[data-fo-res-k]').textContent = `Am nächsten / rund ${m2} m²`;
   $('[data-fo-res-name]').textContent = `${b.c.name}.`;
-  $('[data-fo-res-why]').textContent = why;
-  cta.textContent = `Mit Concept ${b.c.name} anfragen`;
-  if (lastBest !== b.c.id) { res.classList.remove('is-new'); void res.offsetWidth; res.classList.add('is-new'); lastBest = b.c.id; }
-  fitLayout();
+  $('[data-fo-res-why]').textContent = b.reasons.length ? `Weil du ${b.reasons.join(' und ')}.` : 'Ein guter Anfang zum Weiterdenken.';
+  $('[data-fo-res-go]').href = HREF[b.c.id] || b.c.href;
+  $('[data-fo-res-ask]').dataset.foPick = b.c.id;
 }
 
 /* 4. Drei Schritte: der Schritt, der dran ist, steht hell, sein Strich läuft mit (Telefon: alle hell, CSS) */
@@ -132,21 +146,17 @@ function initSteps() {
   } });
 }
 
-/* 5. Film: läuft stumm, sobald er im Bild ist. Die Momente aus FILM wechseln mit der Filmzeit, darunter die Laufleiste. */
+/* 5. Film: läuft stumm, sobald er im Bild ist. Die Momente aus FILM wechseln mit der Filmzeit (Runde 4: ohne Zähler und Laufleiste). */
 function initFilm() {
-  const v = $('[data-fo-video]'), cap = $('[data-fo-cap]'), bar = $('[data-fo-bar]'), now = $('[data-fo-now]');
+  const v = $('[data-fo-video]'), cap = $('[data-fo-cap]');
   let cur = -1;
   const sync = () => {
-    const t = v.currentTime;
-    bar.style.transform = `scaleX(${(t / (v.duration || 31)).toFixed(4)})`;
-    const i = FILM.findIndex(([a, b]) => t >= a && t < b);
+    const i = FILM.findIndex(([a, b]) => v.currentTime >= a && v.currentTime < b);
     if (i < 0 || i === cur) return;
-    cur = i; now.textContent = `${N2(i + 1)} / ${N2(FILM.length)}`;
-    cap.classList.add('is-out');
+    cur = i; cap.classList.add('is-out');
     setTimeout(() => { cap.textContent = FILM[i][2]; cap.classList.remove('is-out'); }, reduce ? 0 : 260);
   };
   v.addEventListener('timeupdate', sync);
-  const raf = () => { if (!v.paused) sync(); requestAnimationFrame(raf); }; raf();
   new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting && !reduce) v.play().catch(() => {}); else v.pause();
   }), { threshold: .2 }).observe(v);
@@ -176,8 +186,8 @@ run('quiz', initQuiz);
 run('steps', initSteps);
 run('film', initFilm);
 run('form', () => initForm({ lead: () => done() ? [sentence({ ...A, live: A.live.slice() })] : [] }));
-run('links', () => initLinks(a => { if (a.hasAttribute('data-fo-quiz')) { const b = best(); if (b) pick(b.c.id); } }));
-run('sticky', initSticky);
+run('links', () => initLinks());
+run('at-form', initSticky);
 run('fit', initFit);
 run('reveal', initReveal);
 loop.start(frame);
