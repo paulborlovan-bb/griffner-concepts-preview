@@ -100,14 +100,16 @@ export function initReveal() {
 /* Liste der Concepts: eine ruhige Zeile je Haus, ein Bild daneben wechselt mit der Zeile, über der du bist (Maus, Tastatur).
    Am Telefon steht ein kleines Bild in jeder Zeile. href: Concept → Seite (die einfache Free-Seite, sobald es sie gibt). */
 export const HREF = { free: 'free-fokus.html' };
-export function initIndex(host, ids = CONCEPTS.map(c => c.id)) {
+/* opts.href / opts.img: eigene Ziele und Bilder je Concept (v2: Free-Seite v2 und die Visualisierung von griffner.com) */
+export function initIndex(host, ids = CONCEPTS.map(c => c.id), opts = {}) {
   if (!host) return;
-  const list = CONCEPTS.filter(c => ids.includes(c.id));
+  const hrefs = { ...HREF, ...(opts.href || {}) }, pics = opts.img || {};
+  const list = CONCEPTS.filter(c => ids.includes(c.id)).map(c => pics[c.id] ? { ...c, img: pics[c.id], pos: '50% 50%' } : c);
   host.innerHTML = `
     <figure class="fo-ix__fig" aria-hidden="true">${list.map((c, i) => `<img src="${c.img}" alt="" loading="lazy" decoding="async" style="object-position:${c.pos || '50% 50%'}"${i ? '' : ' class="is-on"'}>`).join('')}</figure>
     <ol class="fo-ix__list">${list.map((c, i) => `
       <li class="fo-ix__row${i ? '' : ' is-on'}" data-reveal="${i * 80}">
-        <a class="fo-ix__a" href="${HREF[c.id] || c.href}" data-i="${i}">
+        <a class="fo-ix__a" href="${hrefs[c.id] || c.href}" data-i="${i}">
           <span class="info fo-ix__nr">${c.nr}</span>
           <span class="fo-ix__thumb"><img src="${c.img}" alt="" loading="lazy" decoding="async" style="object-position:${c.pos || '50% 50%'}"></span>
           <span class="fo-ix__name">${c.name}.</span>
@@ -122,5 +124,16 @@ export function initIndex(host, ids = CONCEPTS.map(c => c.id)) {
     const i = +a.dataset.i;
     a.addEventListener('pointerenter', () => show(i));
     a.addEventListener('focus', () => show(i));
+  });
+}
+
+/* Footer: Services und Journey sind auf griffner.com längst online, im Prototyp aber noch blass und ohne Link (zu wenig Kontrast).
+   Auf den v2 und v3 Seiten werden sie echte Links. */
+export function fixFooter() {
+  $$('.ft .is-dim').forEach(s => {
+    const a = document.createElement('a');
+    a.href = 'https://griffner.com/' + s.textContent.trim().toLowerCase();
+    a.textContent = s.textContent;
+    s.replaceWith(a);
   });
 }

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="https://framerusercontent.com/images/xSSrHSrWxb2ceO94SyNFR0XgKk.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GRIFFNER Concepts, einfach v2</title>
+<meta name="description" content="Erst die Menschen, dann der Plan. GRIFFNER Concepts sind Ideen zum Weiterdenken, geplant nach deinem Leben und deinem Ort.">
+<link rel="stylesheet" href="ds/fonts.css">
+<link rel="stylesheet" href="ds/colors.css">
+<link rel="stylesheet" href="ds/typography.css">
+<link rel="stylesheet" href="ds/layout.css">
+<link rel="stylesheet" href="ds/base.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/fokus.css">
+<link rel="stylesheet" href="css/fokus-v2.css">
+</head>
+<!-- Einfache Fassung v2 (2026-12-01). Paul: „I got from hannes a video with the beggining for the hero section, so I think we swap
+     the animation with it. and let's also keep some small effects with the scroll, or appearing elements but keep it low so we have a
+     very high accessibillity score.“ Kein 3D mehr: oben der Film von Hannes (mit Knopf zum Anhalten), sonst ruhige schwarze
+     Abschnitte, die beim Scrollen leise einblenden. Steuerung in js/fokus-v2.js. -->
+<body class="fo fo2" data-page="fokus">
+<a class="fo2-skip" href="#inhalt">Zum Inhalt springen</a>
+<div class="site">
+  <div class="bgl" data-bgl aria-hidden="true"></div>
+
+  <div class="connector" data-connector aria-hidden="true"><span></span><span></span></div>
+  <header class="hd" data-header></header>
+  <nav class="menu" id="menu" data-menu hidden aria-label="Hauptmenü"></nav>
+
+  <main id="top" class="fo-main">
+    <span id="inhalt" tabindex="-1"></span>
+
+    <!-- 1 EINSTIEG. Film von Hannes (16 s: Bold, Free, Calm, Light), stumm, in Schleife, mit Knopf zum Anhalten (WCAG 2.2.2).
+         Wer weniger Bewegung eingestellt hat, sieht das Standbild und startet den Film selbst. -->
+    <section id="start" class="fo2-hero" data-room="fo-schwarz" aria-labelledby="start-h">
+      <div class="fo2-hero__media" aria-hidden="true">
+        <video data-fo2-video muted playsinline loop preload="metadata" poster="assets/video/concepts-hero.jpg">
+          <source src="assets/video/concepts-hero-720.mp4" type="video/mp4" media="(max-width: 900px)">
+          <source src="assets/video/concepts-hero-1080.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="fo2-hero__in">
+        <p class="fo2-eyebrow fo-rise" style="--d:0ms">GRIFFNER Concepts</p>
+        <h1 id="start-h" class="fo-h1 fo-rise" style="--d:80ms">Ein Haus, das zu dir passt.</h1>
+        <p class="fo-lead fo-rise" style="--d:160ms">Vier Concepts als Anfang. Geplant nach deinem Leben und deinem Ort.</p>
+        <div class="fo-acts fo-rise" style="--d:240ms">
+          <a class="fo-btn" href="#anfrage" data-fo-cta="hero">Gespräch anfragen</a>
+        </div>
+      </div>
+      <div class="fo2-hero__bar fo-rise" style="--d:400ms">
+        <p class="fo2-now" aria-hidden="true">Im Film <b data-fo2-now>Concept Bold</b></p>
+        <button type="button" class="fo2-play" data-fo2-play data-for="video" aria-pressed="false"><span class="fo2-play__i" aria-hidden="true"></span><span data-fo2-play-l>Film anhalten</span></button>
+      </div>
+    </section>
+
+    <!-- 2 VIER CONCEPTS. Voll, schwarz (Runde 3: alles auf Schwarz, keine Karten). Eine ruhige Liste aus CONCEPTS (data/content.js),
+         ein Bild daneben wechselt mit der Zeile (js/fokus-base.js initIndex) -->
+    <section id="concepts" class="fo-cc fo-solid" data-room="fo-schwarz" aria-labelledby="concepts-h">
+      <div class="fo-wrap">
+        <div class="fo-head">
+          <h2 id="concepts-h" class="fo-h2" data-reveal="0">Vier Concepts. Dein Haus.</h2>
+          <p class="fo-txt" data-reveal="120">Ideen zum Weiterdenken. Wir planen jedes Haus individuell, nach deinem Leben und deinem Ort.</p>
+        </div>
+        <div class="fo-ix" data-fo-index></div>
+      </div>
+    </section>
+
+    <!-- 3 DREI FRAGEN. v2: voll, schwarz, links der Text von der Seite (Erzähl uns von dir.), rechts die Fragen, eine nach der anderen -->
+    <section id="finder" class="fo2-quiz fo-solid" data-room="fo-schwarz" aria-labelledby="finder-h">
+      <div class="fo-wrap fo2-quiz__in">
+        <div class="fo2-quiz__head">
+          <h2 id="finder-h" class="fo-h2" data-reveal="0">Erzähl uns von dir.</h2>
+          <p class="fo-txt" data-reveal="100">Wer wohnt bei dir, wie lebst du, was ist dir wichtig. Bevor wir den ersten Strich zeichnen, hören wir zu.</p>
+        </div>
+        <div class="fo-panel" id="fo-panel" data-reveal="160">
+          <p class="fo2-panel__k">Welches Concept passt zu dir?</p>
+          <form class="fo-ask" data-fo-ask onsubmit="return false" aria-label="Drei Fragen"></form>
+          <div class="fo-res" data-fo-res hidden aria-live="polite">
+            <div class="fo-res__img"><img data-fo-res-img alt="" decoding="async"></div>
+            <span class="info" data-fo-res-k>Am nächsten</span>
+            <h3 class="fo-res__name" data-fo-res-name tabindex="-1"></h3>
+            <span class="fo-res__why" data-fo-res-why></span>
+            <div class="fo-acts info">
+              <a class="fo-link" href="#" data-fo-res-go>Concept ansehen</a>
+              <a class="fo-link" href="#anfrage" data-fo-res-ask data-fo-cta="quiz">Damit anfragen</a>
+            </div>
+          </div>
+          <div class="fo-qnav info">
+            <span data-fo-n aria-live="polite"></span>
+            <span class="fo-qnav__b">
+              <button type="button" data-fo-back>Zurück</button>
+              <button type="button" data-fo-next>Weiter</button>
+              <button type="button" data-fo-again hidden>Nochmal</button>
+            </span>
+          </div>
+          <div class="dockbox dockbox--corner" data-dock="box" data-dock-trigger="fo-panel" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 DREI SCHRITTE. v2: voll, schwarz, drei Spalten -->
+    <section id="weg" class="fo2-weg fo-solid" data-room="fo-schwarz" aria-labelledby="weg-h">
+      <div class="fo-wrap">
+        <div>
+          <h2 id="weg-h" class="fo-h2" data-reveal="0">Dein Weg zum Haus.</h2>
+          <ol class="fo-steps">
+            <li class="fo-step" data-reveal="0"><span class="info">01</span><h3>Gespräch</h3><p>Erzähl uns, wie du lebst. Am Telefon, per Video oder bei uns in Griffen.</p></li>
+            <li class="fo-step" data-reveal="120"><span class="info">02</span><h3>Planung</h3><p>Wir planen dein Concept weiter. Wir drehen, strecken und stufen es, bis es auf dein Grundstück passt.</p></li>
+            <li class="fo-step" data-reveal="240"><span class="info">03</span><h3>Dein Haus</h3><p>Gefertigt in Griffen und aufgestellt von Menschen, die Holz verstehen.</p></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 FILM. Voll: der Einzug-Film läuft stumm als Hintergrund, die Momente als Untertitel -->
+    <section id="einzug" class="fo-film fo-solid" data-room="fo-schwarz" aria-labelledby="einzug-h">
+      <video data-fo-video muted playsinline loop preload="none" poster="assets/video/wald-film.jpg" aria-hidden="true" id="fo2-film"><source src="assets/video/wald-film.mp4" type="video/mp4"></video>
+      <div class="fo-film__shade" aria-hidden="true"></div>
+      <div class="fo-film__in">
+        <h2 id="einzug-h" class="fo-h2">Und dann wohnst du.</h2>
+        <p class="fo-film__cap" data-fo-cap aria-hidden="true">Ankommen.</p>
+        <button type="button" class="fo2-play" data-fo2-play data-for="film" aria-pressed="false"><span class="fo2-play__i" aria-hidden="true"></span><span data-fo2-play-l>Film anhalten</span></button>
+      </div>
+    </section>
+
+    <!-- 6 ANFRAGE. Voll, schwarz (Runde 3: ohne das Feld aus Häusern). Der gelbe Connector landet im Formular. -->
+    <section id="anfrage" class="fo-form fo-solid" data-room="fo-schwarz" aria-labelledby="anfrage-h">
+      <div class="fo-wrap fo-form__grid">
+        <div class="fo-form__head">
+          <h2 id="anfrage-h" class="fo-h2" data-reveal="0">Dein Haus beginnt mit einem Gespräch.</h2>
+          <p class="fo-txt" data-reveal="100">Unverbindlich. Wir melden uns persönlich bei dir.</p>
+          <p class="info fo-since" data-reveal="160">Seit 1950 in Griffen, Kärnten / 9.985+ Häuser gebaut</p>
+        </div>
+        <div class="fo-form__box" id="fo-box" data-dock="rect" data-dock-solid="1" data-dock-trigger="fo-box">
+          <div class="fo-form__in">
+            <form class="kf fo-kf" data-fo-form novalidate aria-label="Anfrage">
+              <div class="kf__grid">
+                <label class="kf__f"><span class="info">Vorname</span><input name="vorname" type="text" autocomplete="given-name" required></label>
+                <label class="kf__f"><span class="info">Nachname</span><input name="nachname" type="text" autocomplete="family-name" required></label>
+                <label class="kf__f kf__f--wide"><span class="info">E-Mail</span><input name="email" type="email" autocomplete="email" required></label>
+                <label class="kf__f"><span class="info">Telefon <em>optional</em></span><input name="tel" type="tel" autocomplete="tel"></label>
+                <label class="kf__f"><span class="info">PLZ Grundstück <em>optional</em></span><input name="plz" type="text" inputmode="numeric" autocomplete="postal-code"></label>
+                <label class="kf__f kf__f--wide"><span class="info">Nachricht <em>optional</em></span><textarea name="msg" rows="3"></textarea></label>
+              </div>
+              <label class="kf__ok"><input type="checkbox" name="ok" required><span>Ich bin einverstanden, dass GRIFFNER meine Angaben verwendet, um mir zu antworten. <a href="https://griffner.com/privacy">Datenschutz</a></span></label>
+              <div class="kf__acts"><button class="fo-btn fo-btn--ink" type="submit" data-fo-cta="senden">Gespräch anfragen</button><span class="info kf__note">Vorschau, es wird nichts gesendet</span></div>
+              <p class="kf__err" aria-live="polite"></p>
+            </form>
+            <div class="kf__done fo-done" hidden tabindex="-1">
+              <p class="fo-h3">Danke.</p>
+              <p class="fo-txt">Wir melden uns bei dir. Bis dahin kannst du dir die Concepts in Ruhe ansehen.</p>
+              <span class="info kf__note">Vorschau, es wurde nichts gesendet</span>
+            </div>
+          </div>
+        </div>
+        <div class="fo-faq" data-reveal="120">
+          <details><summary>Muss ich ein Concept so nehmen, wie es ist?</summary><p>Nein. Concepts sind Ideen zum Weiterdenken. Wir planen jedes Haus individuell, nach deinem Leben und deinem Ort.</p></details>
+          <details><summary>Passt ein Concept auf mein Grundstück?</summary><p>Kein Grundstück ist wie das andere. Darum setzen wir kein Haus einfach ab. Wir drehen, strecken und stufen es, bis es passt.</p></details>
+          <details><summary>Kann ich ein GRIFFNER Haus vorher sehen?</summary><p>Ja. Auf unserem Campus in Griffen und in Musterhäusern in Österreich, Deutschland und Tschechien. <a href="https://griffner.com/visit">Besuch planen</a></p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ft" data-room="footer" data-footer></footer>
+</div>
+<script type="module" src="js/fokus-v2.js"></script>
+</body>
+</html>

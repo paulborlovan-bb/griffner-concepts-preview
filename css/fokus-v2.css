@@ -1,0 +1,117 @@
+/* Einfache Fassung v2 (concepts-fokus-v2.html, free-fokus-v2.html, 2026-12-01). Baut auf site.css, fokus.css (und free-fokus.css) auf.
+   Paul: „swap the animation with [Hannes's video] … keep some small effects with the scroll, or appearing elements but keep it low so
+   we have a very high accessibillity score.“ Darum: Film statt 3D, größere Schrift (auch für Menschen ab 55), Schaltflächen
+   mindestens 44 px, sichtbarer Fokus, ruhiges Einblenden, das bei „weniger Bewegung“ ganz entfällt. */
+
+/* Zum Inhalt springen: unsichtbar, bis man mit der Tabulatortaste kommt */
+.fo2-skip{position:fixed;left:16px;top:16px;z-index:200;background:var(--griffner-gelb);color:var(--griffner-schwarz);padding:14px 18px;font-family:var(--font-text);font-weight:600;font-size:16px;transform:translateY(-200%);transition:transform 200ms ease}
+.fo2-skip:focus{transform:none;outline:3px solid var(--griffner-weiss);outline-offset:2px}
+#inhalt{position:absolute;top:100vh;outline:none}
+
+/* Sichtbarer Fokus überall, gelb auf Schwarz, schwarz auf Gelb und Weiß */
+.fo2 a:focus-visible,.fo2 button:focus-visible,.fo2 summary:focus-visible,.fo2 input:focus-visible,.fo2 textarea:focus-visible,.fo2 [tabindex]:focus-visible{outline:3px solid var(--griffner-gelb);outline-offset:3px}
+.fo2 .fo-form__box :focus-visible,.fo2 .fo-btn:focus-visible{outline-color:var(--griffner-schwarz)}
+.fo2 .fo-main .fo-btn:not(.fo-btn--ink):focus-visible{outline-color:var(--griffner-weiss)}
+
+/* Lesbarkeit: kleinste Schrift 13 px, Fließtext ab 18 px, Infoebene weniger gesperrt */
+.fo2{--fs-info-web:13px}
+.fo2 .info{letter-spacing:.12em;line-height:1.35}
+.fo2 .fo-txt,.fo2 .fo-lead{font-size:max(18px,var(--t-body-l));line-height:1.55}
+.fo2 .fo-ix__fuer{font-size:17px;opacity:.88}
+.fo2 .fo-ix__nr{opacity:.7}
+.fo2 .fo-btn{min-height:52px;font-size:13px;letter-spacing:.14em;padding:16px 22px 15px 24px}
+.fo2 .chip{min-height:44px;font-size:15px;padding:11px 16px 10px}
+.fo2 .fo-link{padding:10px 0 7px}
+.fo2 .fo-faq summary{font-size:18px;padding:18px 0;min-height:44px;box-sizing:border-box}
+.fo2 .fo-faq p{font-size:17px;opacity:.88}
+.fo2 .fo-since{opacity:.72}
+.fo2 .kf__f em{opacity:.75}
+.fo2 .kf input[type=text],.fo2 .kf input[type=email],.fo2 .kf input[type=tel],.fo2 .kf textarea{font-size:18px;min-height:44px}
+.fo2 .kf__ok{font-size:15px}
+.fo2 .kf__ok input{width:22px;height:22px}
+
+/* Liste der Concepts: die anderen Zeilen treten beim Zeigen nur so weit zurück, dass sie lesbar bleiben (Kontrast) */
+@media (hover:hover) and (min-width:1200px){
+  .fo2 .fo-ix:not(.fo-ix--plain) .fo-ix__row:not(.is-on) .fo-ix__name{opacity:.6}
+  .fo2 .fo-ix:not(.fo-ix--plain) .fo-ix__row:not(.is-on) .fo-ix__fuer,.fo2 .fo-ix:not(.fo-ix--plain) .fo-ix__row:not(.is-on) .fo-ix__go{opacity:.62}
+}
+
+/* Einblenden leiser als auf der Seite: kürzer und nur 12 px Weg */
+.fo2 [data-reveal]{transform:translateY(12px);transition:opacity 700ms var(--ease),transform 700ms var(--ease)}
+.fo2 [data-reveal].is-in{transform:none}
+
+/* 1 EINSTIEG mit dem Film von Hannes */
+.fo2-hero{position:relative;min-height:100vh;min-height:100svh;box-sizing:border-box;display:grid;grid-template-rows:1fr auto;align-items:end;padding:140px var(--page-margin) clamp(24px,4vh,40px);color:var(--griffner-weiss);background:var(--griffner-schwarz);overflow:hidden}
+.fo2-hero__media{position:absolute;inset:0}
+.fo2-hero__media video{width:100%;height:100%;object-fit:cover;display:block}
+/* Bildschutz: dunkel nach unten links, wo die Schrift steht */
+.fo2-hero::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(0deg,rgba(0,0,0,.78) 0,rgba(0,0,0,.42) 38%,rgba(0,0,0,0) 66%),linear-gradient(90deg,rgba(0,0,0,.5) 0,rgba(0,0,0,0) 58%),linear-gradient(180deg,rgba(0,0,0,.45) 0,rgba(0,0,0,0) 22%)}
+.fo2-hero > *:not(.fo2-hero__media){position:relative;z-index:2}
+.fo2-hero__in{display:grid;gap:clamp(16px,2.4vh,24px);justify-items:start;padding-bottom:clamp(28px,5vh,56px)}
+.fo2-eyebrow{margin:0;font-family:var(--font-text);font-weight:500;font-size:14px;letter-spacing:.14em;text-transform:uppercase}
+.fo2-hero__bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,.35)}
+.fo2-now{margin:0;font-family:var(--font-text);font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+.fo2-now b{font-weight:500;margin-left:.5em}
+
+/* Knopf Film anhalten / abspielen */
+.fo2-play{display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:10px 16px 9px 14px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.7);color:var(--griffner-weiss);font-family:var(--font-text);font-weight:500;font-size:13px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:background-color 200ms ease,color 200ms ease}
+.fo2-play:hover{background:var(--griffner-weiss);color:var(--griffner-schwarz)}
+.fo2-play__i{position:relative;width:12px;height:14px;flex:none}
+.fo2-play__i::before,.fo2-play__i::after{content:'';position:absolute;top:0;bottom:0;width:4px;background:currentColor}
+.fo2-play__i::before{left:0}
+.fo2-play__i::after{right:0}
+.fo2-play.is-paused .fo2-play__i::before{width:0;height:0;background:none;border-style:solid;border-width:7px 0 7px 12px;border-color:transparent transparent transparent currentColor}
+.fo2-play.is-paused .fo2-play__i::after{display:none}
+
+/* 3 DREI FRAGEN, voll und ruhig: links der Text, rechts der Kasten */
+.fo2-quiz{background:var(--griffner-schwarz);color:var(--griffner-weiss);padding:clamp(96px,14vh,168px) 0}
+.fo2-quiz__in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px clamp(32px,6vw,112px);align-items:start}
+.fo2-quiz__head{display:grid;gap:24px;align-content:start}
+.fo2-quiz__head .fo-txt{opacity:.88;max-width:28em}
+.fo2 .fo-panel{width:100%;max-width:620px;justify-self:end}
+.fo2-panel__k{margin:0;font-family:var(--font-display);font-weight:300;font-size:var(--t-hm);line-height:1.05;text-transform:uppercase}
+.fo2 .fo-q legend{font-size:20px;font-weight:500;margin-bottom:20px}
+.fo2 .fo-q legend em{font-size:13px;opacity:.75}
+.fo2 .fo-qnav{min-height:44px}
+.fo2 .fo-qnav button{min-height:44px;padding:8px 2px 6px;font-size:13px}
+.fo2 .fo-qnav > span:first-child{opacity:.75;letter-spacing:.06em}
+.fo2 .fo-qnav [data-fo-back]{opacity:.85}
+.fo2 .fo-qnav button:disabled{opacity:.4}
+.fo2 .fo-res__name{margin:0;font-size:var(--t-m)}
+.fo2 .fo-res__name:focus{outline:none}
+.fo2 .fo-res__why{font-size:17px;opacity:.88}
+
+/* 4 DREI SCHRITTE in drei Spalten */
+.fo2-weg{background:var(--griffner-schwarz);color:var(--griffner-weiss);padding:clamp(72px,10vh,120px) 0 clamp(96px,14vh,168px)}
+.fo2-weg .fo-h2{margin-bottom:clamp(32px,6vh,64px)}
+.fo2-weg .fo-steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 var(--gap-col)}
+.fo2 .fo-step{opacity:1;grid-template-columns:minmax(0,1fr);gap:12px;padding:20px 0 0}
+.fo2 .fo-step p{grid-column:auto;font-size:17px;line-height:1.55;opacity:.88}
+
+/* 5 FILM: Knopf unter dem Satz */
+.fo2 .fo-film .fo2-play{margin-top:8px}
+
+/* Free v2: der Text der Idee ist länger, darum in Textschrift */
+.ff-say--txt{font-family:var(--font-text);font-weight:400;font-size:clamp(19px,1.5vw,23px);line-height:1.55;text-transform:none;max-width:32em;opacity:.92}
+.fo2 .ff-idee .fo-hero__in{gap:28px}
+.fo2 .ff-rooms li{font-size:16px}
+.fo2 .ff-rooms h3{font-size:13px;letter-spacing:.12em}
+.fo2 .ff-next__list a{padding:6px 0}
+
+@media (max-width:1199px){
+  .fo2-quiz__in{grid-template-columns:minmax(0,1fr)}
+  .fo2 .fo-panel{justify-self:start}
+}
+@media (max-width:809px){
+  .fo2{--fs-info-web:12px}
+  .fo2-hero{padding-top:120px}
+  .fo2-hero__bar{flex-wrap:wrap}
+  .fo2-weg .fo-steps{grid-template-columns:minmax(0,1fr)}
+  .fo2 .fo-step{padding:20px 0 24px}
+  .fo2 .fo-panel{padding:22px 18px}
+  .fo2 .chip{font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){
+  .fo2 [data-reveal]{transform:none;transition:none;opacity:1}
+  .fo2-skip{transition:none}
+}
