@@ -10,13 +10,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&display=swap">
 <style>
-/* Ten plan sheets, one screen each, like a set of house drawings: every sheet ends in a title block (project, date, sheet number), the 5:4 GRIFFNER field is the one yellow per sheet, faint plan lines frame the cover. English and German on one page. Figtree stands in for Ofelia. */
+/* A GRIFFNER brief for Hannes, one column to read through: the yellow 5:4 field with its plan lines on top, the short answer in the sand band, then numbered sections like a drawing set: needs, Journey, the four options with what each brings and costs, side by side, cost, set-up time, own build, peers, also checked, recommendation, questions, notes. English and German on one page. Figtree stands in for Ofelia. */
 :root {
   --ground: #FFFFFF;
   --ink: #000000;
-  --muted: #4A4946;
+  --muted: #444442;
   --line: #CACACA;
   --band: #CFC3B3;
+  --band-ink: #000000;
   --band-muted: #3F3B35;
   --gelb: #FFB200;
   --on-gelb: #000000;
@@ -25,624 +26,909 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --ground: #000000; --ink: #FFFFFF; --muted: #CACACA; --line: #444442;
-    --band: #3A3833; --band-muted: #D8D2C8; --gelb: #FFB200; --on-gelb: #000000; color-scheme: dark;
+    --band: #3A3833; --band-ink: #FFFFFF; --band-muted: #D8D2C8;
+    --gelb: #FFB200; --on-gelb: #000000; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --ground: #000000; --ink: #FFFFFF; --muted: #CACACA; --line: #444442;
-  --band: #3A3833; --band-muted: #D8D2C8; --gelb: #FFB200; --on-gelb: #000000; color-scheme: dark;
+  --band: #3A3833; --band-ink: #FFFFFF; --band-muted: #D8D2C8;
+  --gelb: #FFB200; --on-gelb: #000000; color-scheme: dark;
 }
 * { box-sizing: border-box; }
-@media (min-width: 900px) and (min-height: 620px) { html { scroll-snap-type: y proximity; } }
-body { background: var(--ground); color: var(--ink); font-family: var(--font); font-size: 18px; line-height: 1.5; }
-p, h1, h2, h3, ol, ul { margin: 0; }
+body {
+  background: var(--ground); color: var(--ink);
+  font-family: var(--font); font-size: 16px; line-height: 1.55; font-weight: 400;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 56px;
+}
+.wrap { max-width: 940px; margin: 0 auto; display: flex; flex-direction: column; gap: 72px; }
+p, h1, h2, h3, h4, ol, ul, dl, dd { margin: 0; }
 a { color: inherit; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--gelb); outline-offset: 2px; }
 
-/* Sheets */
-.slide {
-  display: flex; scroll-snap-align: start; border-bottom: 1px solid var(--line);
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-  padding-block: 64px 24px;
-}
-@media (min-width: 900px) and (min-height: 620px) { .slide { min-height: 100svh; padding-block: 48px 28px; } }
-.sheet { width: 100%; max-width: 1160px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px; }
-.main { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 32px; min-width: 0; }
-.kicker { font-size: 0.875rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); display: inline-flex; align-items: center; gap: 10px; }
-.kicker.hot::before { content: ""; width: 20px; height: 16px; background: var(--gelb); flex: none; }
-.display { font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; line-height: 1.04; text-wrap: balance; overflow-wrap: break-word; hyphens: manual; }
-h1.display { font-size: clamp(2.25rem, 6.6vw, 5rem); max-width: 15ch; }
-h2.display { font-size: clamp(1.875rem, 4.2vw, 3.375rem); max-width: 22ch; }
-.lede { font-size: clamp(1.125rem, 1.7vw, 1.375rem); max-width: 54ch; }
-.note { color: var(--muted); font-size: 0.9375rem; max-width: 80ch; }
-.head { display: flex; flex-direction: column; gap: 16px; }
+/* Display: always uppercase, medium, tracking 40, ends with a full stop */
+.display { font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; line-height: 1.05; text-wrap: balance; overflow-wrap: break-word; }
+h1.display { font-size: clamp(2.25rem, 6.4vw, 3.75rem); max-width: 16ch; }
+h2.display { font-size: clamp(1.5rem, 3.4vw, 1.875rem); }
 
-/* Drawing title block */
-.tb { display: flex; flex-wrap: wrap; gap: 4px 28px; border-top: 1px solid var(--ink); padding-top: 10px; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-variant-numeric: tabular-nums; }
-.tb b { color: var(--ink); font-weight: 600; }
-
-/* Cover plan */
-.plan { position: relative; padding-top: 24px; overflow: hidden; }
-.mark { position: relative; width: 160px; display: flex; flex-direction: column; gap: 12px; z-index: 1; }
-.field { width: 100%; aspect-ratio: 5 / 4; background: var(--gelb); max-width: 100%; }
-.mark svg { width: 100%; height: auto; display: block; color: var(--ink); }
+/* The plan: the 5:4 field, faint guide lines through its edges, dotted midline */
+.plan { position: relative; padding-top: 24px; display: flex; flex-direction: column; gap: 28px; overflow: hidden; }
+.mark { position: relative; width: 120px; display: flex; flex-direction: column; gap: 9px; z-index: 1; }
+.field { width: 120px; max-width: 100%; aspect-ratio: 5 / 4; background: var(--gelb); }
+.mark svg { width: 120px; height: auto; display: block; color: var(--ink); }
 .g { position: absolute; background: var(--line); pointer-events: none; }
 .g.h { left: 0; right: 0; height: 1px; }
-.g.v { top: 0; width: 1px; height: 236px; }
-.g.t { top: 24px; } .g.b { top: 152px; } .g.l { left: 0; } .g.r { left: 160px; }
-.g.m { top: 88px; left: 160px; right: 0; height: 0; background: none; border-top: 1px dotted var(--line); }
-#s1 .sheet { gap: 20px; }
-#s1 .main { gap: 20px; }
-#s1 h1.display { font-size: clamp(2.25rem, min(6vw, 7vh), 4.5rem); }
-.cover-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--ink); max-width: 860px; }
-.cover-facts > div { padding: 14px 20px 0 0; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.cover-facts > div + div { padding-left: 20px; border-left: 1px solid var(--line); }
-.cover-facts b { font-size: clamp(1.75rem, 3.4vw, 2.5rem); font-weight: 300; line-height: 1.05; font-variant-numeric: tabular-nums; }
-.cover-facts span { color: var(--muted); font-size: 0.9375rem; }
+.g.v { top: 0; width: 1px; height: 176px; }
+.g.t { top: 24px; } .g.b { top: 120px; } .g.l { left: 0; } .g.r { left: 120px; }
+.g.m { top: 72px; left: 120px; right: 0; height: 0; background: none; border-top: 1px dotted var(--line); }
+.eyebrow { font-weight: 600; color: var(--muted); }
+.lede { font-size: 1.1875rem; max-width: 60ch; }
+.prose { max-width: 68ch; }
+.note { color: var(--muted); max-width: 72ch; font-size: 0.9375rem; }
 
-/* Four points */
-.four { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; counter-reset: p; }
-.four li { counter-increment: p; display: grid; align-content: start; grid-template-columns: 52px minmax(0, 1fr); gap: 4px 16px; padding: 20px 0; border-top: 2px solid var(--ink); }
-.four li::before { content: counter(p); font-weight: 300; font-size: 2.5rem; line-height: 1; font-variant-numeric: tabular-nums; grid-row: span 2; }
-.four h3 { font-size: 1.25rem; font-weight: 600; line-height: 1.3; }
-.four p { color: var(--muted); }
+/* Header facts and contents */
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--ink); }
+.facts > div { padding: 14px 20px 0 0; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.facts > div + div { padding-left: 20px; border-left: 1px solid var(--line); }
+.facts b { font-size: clamp(1.75rem, 4.4vw, 2.5rem); font-weight: 300; line-height: 1.05; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.facts span { color: var(--muted); font-size: 0.9375rem; }
+.toc { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 24px; }
+.toc a { display: flex; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+.toc a:hover span:last-child { text-decoration: underline; }
+.toc b { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--muted); min-width: 22px; }
+.toc-h { font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 
-/* Journey */
+section { display: flex; flex-direction: column; gap: 24px; scroll-margin-top: 64px; }
+.sh { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 4px 12px; align-items: baseline; }
+.sn { font-weight: 300; font-size: 1.75rem; line-height: 1; font-variant-numeric: tabular-nums; color: var(--muted); }
+
+/* The short answer: the one coloured band */
+.band { background: var(--band); color: var(--band-ink); padding: 28px; display: flex; flex-direction: column; gap: 24px; }
+.picks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.picks > div { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.picks h3 { font-size: 1.0625rem; font-weight: 600; line-height: 1.3; }
+.picks p { color: var(--band-muted); font-size: 0.9375rem; }
+.picks .c { margin-top: auto; padding-top: 8px; font-variant-numeric: tabular-nums; font-weight: 600; color: var(--band-ink); }
+.role { font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8125rem; display: inline-flex; align-items: center; gap: 8px; min-height: 16px; }
+.role.best::before { content: ""; width: 15px; height: 12px; background: var(--gelb); flex: none; }
+.band .verdict { border-top: 1px solid var(--band-ink); padding-top: 16px; font-weight: 600; }
+
+/* Numbered points */
+.dec { list-style: none; padding: 0; border-top: 2px solid var(--ink); counter-reset: d; }
+.dec li { counter-increment: d; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 4px 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.dec li::before { content: counter(d); font-weight: 300; font-size: 1.75rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.dec h3 { font-size: 1.0625rem; font-weight: 600; line-height: 1.4; }
+.dec p { color: var(--muted); }
+
+/* The Journey as stages */
 .jr { border-top: 2px solid var(--ink); }
-.jr-row { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 10px 20px; padding: 16px 0; border-bottom: 1px solid var(--line); }
-.jr-ph { font-weight: 600; font-size: 1.125rem; }
+.jr-row { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 8px 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.jr-ph { font-weight: 600; }
 .jr-ph small { display: block; color: var(--muted); font-weight: 400; font-size: 0.875rem; }
-.steps { list-style: none; padding: 0; display: flex; flex-wrap: wrap; align-items: flex-start; align-content: flex-start; gap: 8px; }
-.steps li { border: 1px solid var(--line); padding: 6px 12px; display: inline-flex; gap: 8px; align-items: baseline; font-size: 1rem; }
+.steps { list-style: none; display: flex; flex-wrap: wrap; align-items: flex-start; align-content: flex-start; gap: 8px; padding: 0; }
+.steps li { border: 1px solid var(--line); padding: 4px 10px; display: inline-flex; gap: 8px; align-items: baseline; font-size: 0.9375rem; }
 .steps li b { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--muted); }
 .steps li.key { border-color: var(--ink); }
-.steps li.key::before { content: ""; width: 15px; height: 12px; background: var(--gelb); align-self: center; flex: none; }
+.steps li.key::before { content: ""; width: 12.5px; height: 10px; background: var(--gelb); align-self: center; flex: none; }
+.reads { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.reads > div { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.reads h3 { font-size: 1rem; font-weight: 600; }
+.reads p { color: var(--muted); }
 
-/* Four options */
-.opts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
-.opt { border-top: 2px solid var(--ink); padding-top: 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-.opt.own { border-top-style: dashed; }
-.role { font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); display: inline-flex; align-items: center; gap: 8px; min-height: 16px; }
-.role.best { color: var(--ink); }
-.role.best::before { content: ""; width: 15px; height: 12px; background: var(--gelb); flex: none; }
-.opt h3 { font-size: 1.25rem; font-weight: 600; line-height: 1.25; }
-.opt p { color: var(--muted); font-size: 1rem; }
-.opt .cost { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 2px; }
-.opt .cost b { font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 300; line-height: 1.1; font-variant-numeric: tabular-nums; }
-.opt .cost span { color: var(--muted); font-size: 0.875rem; }
+/* The four options */
+.vars { display: flex; flex-direction: column; gap: 48px; }
+.var { border-top: 2px solid var(--ink); padding-top: 20px; display: flex; flex-direction: column; gap: 20px; }
+.var.pick { border: 2px solid var(--ink); padding: 20px; }
+.var.own { border-top-style: dashed; }
+.var-head { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 4px 16px; align-items: baseline; }
+.var-no { font-weight: 300; font-size: 1.75rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.var h3 { font-size: 1.3125rem; font-weight: 600; line-height: 1.3; }
+.var .what { grid-column: 2 / -1; color: var(--muted); }
+.costs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.costs > div { padding: 12px 14px 12px 0; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.costs > div + div { padding-left: 14px; border-left: 1px solid var(--line); }
+.costs b { font-size: 1.1875rem; font-weight: 500; font-variant-numeric: tabular-nums; line-height: 1.25; }
+.costs span { color: var(--muted); font-size: 0.8125rem; line-height: 1.35; }
+.costs .tot b { font-weight: 700; }
+.nw { white-space: nowrap; }
+.get-h { font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; color: var(--muted); margin-bottom: -8px; }
+.req { list-style: none; padding: 0; }
+.req li { display: grid; grid-template-columns: 170px 100px minmax(0, 1fr); gap: 4px 16px; padding: 10px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.req .k { font-weight: 600; }
+.lvl { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 0.875rem; white-space: nowrap; }
+.m { display: inline-flex; gap: 3px; }
+.m i { width: 10px; height: 8px; background: var(--line); display: block; }
+.m3 i, .m2 i:nth-child(-n+2), .m1 i:first-child { background: var(--ink); }
+.pm { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 32px; }
+.pm > div { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.pm h4 { font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; color: var(--muted); }
 
 /* Side by side */
 .scroll { overflow-x: auto; }
-.mx { border-collapse: collapse; width: 100%; min-width: 600px; border-top: 2px solid var(--ink); font-size: 1.0625rem; }
-.mx th, .mx td { padding: 14px 12px; border-bottom: 1px solid var(--line); text-align: center; vertical-align: middle; }
+table { border-collapse: collapse; width: 100%; }
+.mx { min-width: 620px; border-top: 2px solid var(--ink); }
+.mx th, .mx td { padding: 12px 10px; border-bottom: 1px solid var(--line); text-align: center; vertical-align: middle; }
 .mx th:first-child, .mx td:first-child { text-align: left; padding-left: 0; font-weight: 600; }
-.mx thead th { font-weight: 600; vertical-align: bottom; }
+.mx thead th { font-weight: 600; font-size: 0.9375rem; vertical-align: bottom; }
 .mx thead th:first-child { font-weight: 400; color: var(--muted); font-size: 0.875rem; }
-.mx thead th.best::before { content: ""; display: block; width: 20px; height: 16px; background: var(--gelb); margin: 0 auto 8px; }
+.mx thead th.best::before { content: ""; display: block; width: 15px; height: 12px; background: var(--gelb); margin: 0 auto 6px; }
 .mx .own { border-left: 1px dashed var(--line); }
-.m { display: inline-flex; gap: 4px; }
-.m i { width: 15px; height: 12px; background: var(--line); display: block; }
-.m3 i, .m2 i:nth-child(-n+2), .m1 i:first-child { background: var(--ink); }
-.legend { display: flex; flex-wrap: wrap; gap: 8px 28px; color: var(--muted); font-size: 0.9375rem; }
-.legend > span { display: inline-flex; align-items: center; gap: 10px; }
+.mx .m i { width: 13px; height: 10px; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 24px; color: var(--muted); font-size: 0.875rem; }
+.legend > span { display: inline-flex; align-items: center; gap: 8px; }
 
-/* Cost ranges, one scale 0 to 100 thousand euro */
-.bars { display: flex; flex-direction: column; gap: 16px; border-top: 2px solid var(--ink); padding-top: 22px; }
-.bar-row { display: grid; grid-template-columns: 210px minmax(0, 1fr) 150px; gap: 6px 20px; align-items: center; }
-.bar-row .n { font-weight: 600; font-size: 1.0625rem; }
+/* Bars: cost on one scale 0 to 100 thousand euro, time on one scale 0 to 24 weeks */
+.bars { display: flex; flex-direction: column; gap: 14px; border-top: 2px solid var(--ink); padding-top: 20px; }
+.bar-row { display: grid; grid-template-columns: 190px minmax(0, 1fr) 110px; gap: 6px 16px; align-items: center; }
+.bar-row .n { font-weight: 600; }
 .bar-row .n small { display: block; font-weight: 400; color: var(--muted); font-size: 0.875rem; }
-.bar-row .r { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; font-size: 1.125rem; }
-.track { display: flex; height: 26px; border-left: 1px solid var(--ink); min-width: 0; }
+.bar-row .r { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.track { display: flex; height: 22px; border-left: 1px solid var(--ink); min-width: 0; }
 .track i { display: block; height: 100%; }
-.lo { background: var(--ink); }
-.hi { background: repeating-linear-gradient(135deg, var(--muted) 0 1.5px, transparent 1.5px 6px); box-shadow: inset 0 0 0 1px var(--line); }
-.bar-row.ref .lo { background: var(--line); }
+.sa { background: var(--ink); }
+.sb { background: var(--band); }
+.sc { background: repeating-linear-gradient(135deg, var(--muted) 0 1.5px, transparent 1.5px 6px); box-shadow: inset 0 0 0 1px var(--line); }
+.bar-row.ref .sa { background: var(--line); }
 .bar-row.ref .n, .bar-row.ref .r { color: var(--muted); }
-.axis { display: grid; grid-template-columns: 210px minmax(0, 1fr) 150px; gap: 20px; color: var(--muted); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+.axis { display: grid; grid-template-columns: 190px minmax(0, 1fr) 110px; gap: 16px; color: var(--muted); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
 .axis div { grid-column: 2; display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 4px; }
-.sw { width: 24px; height: 12px; display: inline-block; flex: none; }
+.sw { width: 22px; height: 10px; display: inline-block; flex: none; }
 
 /* Own build */
-.split { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 48px; align-items: start; }
-.nums { display: flex; flex-direction: column; border-top: 2px solid var(--ink); }
-.nums > div { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 4px 20px; padding: 16px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
-.nums b { font-size: clamp(2rem, 3.6vw, 2.75rem); font-weight: 300; line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--ink); }
+.nums > div { padding: 16px 20px 0 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.nums > div + div { padding-left: 20px; border-left: 1px solid var(--line); }
+.nums b { font-size: clamp(1.75rem, 5vw, 2.75rem); font-weight: 300; line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .nums span { color: var(--muted); }
-.cond { background: var(--band); padding: 24px; display: flex; flex-direction: column; gap: 14px; }
-.cond h3 { font-size: 1.125rem; font-weight: 600; }
-.cond ol { padding-left: 22px; display: flex; flex-direction: column; gap: 10px; }
+.cond { background: var(--band); color: var(--band-ink); padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+.cond h3 { font-size: 1.0625rem; font-weight: 600; }
+.cond ol { padding-left: 22px; display: flex; flex-direction: column; gap: 8px; }
 .cond li { padding-left: 4px; }
 .cond p { color: var(--band-muted); font-size: 0.9375rem; }
 
+/* Peers and the rest */
+.tb { min-width: 600px; border-top: 2px solid var(--ink); }
+.tb th, .tb td { text-align: left; padding: 12px 16px 12px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.tb th { font-weight: 600; font-size: 0.875rem; color: var(--muted); }
+.tb td:first-child { font-weight: 600; white-space: nowrap; }
+.tb td:last-child { color: var(--muted); }
+.also { border-top: 2px solid var(--ink); }
+.also div { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 4px 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.also dt { font-weight: 600; }
+.also dt small { display: block; font-weight: 400; color: var(--muted); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+.also dd { color: var(--muted); }
+
 /* Recommendation */
-.recs { border-top: 2px solid var(--ink); margin: 0; }
-.recs > div { display: grid; grid-template-columns: 210px minmax(0, 1fr) 140px; gap: 6px 20px; padding: 18px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
-.recs dt { font-weight: 600; font-size: 0.875rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-.recs dd { margin: 0; font-size: 1.125rem; }
-.recs dd.c { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); font-size: 1rem; white-space: nowrap; }
+.recs { border-top: 2px solid var(--ink); }
+.recs > div { display: grid; grid-template-columns: 170px minmax(0, 1fr) 110px; gap: 6px 20px; padding: 16px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.recs dt { font-weight: 600; font-size: 0.8125rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.recs dd { font-size: 1.0625rem; }
+.recs dd.c { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); font-size: 0.9375rem; white-space: nowrap; }
 .recs dd strong { font-weight: 600; }
 
-/* Dates */
-.dates { list-style: none; padding: 0; border-top: 2px solid var(--ink); }
-.dates li { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 6px 20px; padding: 16px 0; border-bottom: 1px solid var(--line); }
-.dates .d { font-weight: 600; font-variant-numeric: tabular-nums; display: flex; align-items: baseline; gap: 10px; }
-.dates li.key .d::before { content: ""; width: 15px; height: 12px; background: var(--gelb); flex: none; align-self: center; }
-.dates li.key span:last-child { font-weight: 600; }
+/* Notes and footer */
+.src { padding-left: 18px; display: flex; flex-direction: column; gap: 8px; color: var(--muted); font-size: 0.9375rem; max-width: 80ch; overflow-wrap: anywhere; }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; padding-top: 20px; border-top: 1px solid var(--ink); }
+footer p { color: var(--muted); }
+footer p b { color: var(--ink); font-weight: 600; }
+footer .geo { display: block; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.8125rem; }
 
-/* Questions */
-.asks { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; counter-reset: a; }
-.asks li { counter-increment: a; display: grid; align-content: start; grid-template-columns: 52px minmax(0, 1fr); gap: 4px 16px; padding: 20px 0; border-top: 2px solid var(--ink); }
-.asks li::before { content: counter(a); font-weight: 300; font-size: 2.5rem; line-height: 1; font-variant-numeric: tabular-nums; grid-row: span 2; }
-.asks h3 { font-size: 1.25rem; font-weight: 600; line-height: 1.3; }
-.asks p { color: var(--muted); }
-.close { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; }
-.close .mark { width: 120px; }
-.more { font-size: 1rem; max-width: 60ch; }
-.more a { font-weight: 600; }
+/* Language switch */
+.langs { position: fixed; z-index: 5; right: calc(16px + env(safe-area-inset-right, 0px)); top: calc(12px + env(safe-area-inset-top, 0px)); display: flex; background: var(--ground); border: 1px solid var(--ink); }
+.langs button { font: inherit; font-size: 0.875rem; font-weight: 600; letter-spacing: 0.08em; color: var(--ink); background: transparent; border: 0; padding: 8px 12px; min-width: 44px; cursor: pointer; }
+.langs button + button { border-left: 1px solid var(--ink); }
+.langs button:hover { background: var(--band); }
+.langs button[aria-pressed="true"] { background: var(--ink); color: var(--ground); }
 
-/* Language and presenter controls */
-.deck { position: fixed; z-index: 5; right: calc(16px + env(safe-area-inset-right, 0px)); top: calc(12px + env(safe-area-inset-top, 0px)); display: flex; align-items: stretch; background: var(--ground); border: 1px solid var(--ink); }
-.deck button { font: inherit; font-size: 0.875rem; font-weight: 600; color: var(--ink); background: transparent; border: 0; padding: 8px 12px; cursor: pointer; }
-.deck button:hover { background: var(--band); }
-.deck button[aria-pressed="true"] { background: var(--ink); color: var(--ground); }
-.langs, .pager { display: flex; align-items: stretch; }
-.langs button { letter-spacing: 0.08em; min-width: 44px; }
-.pager { display: none; border-left: 1px solid var(--ink); }
-.pager button + button, .pager output { border-left: 1px solid var(--line); }
-.pager output { padding: 8px 12px; font-size: 0.875rem; font-variant-numeric: tabular-nums; min-width: 72px; text-align: center; }
-@media (min-width: 900px) { .pager { display: flex; } .deck { right: calc(20px + env(safe-area-inset-right, 0px)); } }
-
-@media (max-width: 1000px) {
-  .opts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; }
+@media (max-width: 900px) {
+  .picks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .costs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .costs > div:nth-child(4) { padding-left: 0; border-left: 0; }
+  .costs > div:nth-child(n+4) { border-top: 1px solid var(--line); }
 }
 @media (max-width: 720px) {
-  body { font-size: 17px; }
-  .sheet { gap: 28px; }
-  .main { gap: 24px; }
-  .four, .asks { grid-template-columns: 1fr; }
+  body { padding-top: 64px; }
+  .wrap { gap: 56px; }
+  .facts, .nums { grid-template-columns: 1fr; }
+  .facts > div, .nums > div { padding: 14px 0; }
+  .facts > div + div, .nums > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+  .toc { grid-template-columns: 1fr; }
+  .picks, .reads, .pm { grid-template-columns: 1fr; }
+  .band { padding: 24px 20px; }
   .jr-row { grid-template-columns: 1fr; }
-  .opts { grid-template-columns: 1fr; }
-  .cover-facts { grid-template-columns: 1fr; }
-  .cover-facts > div { padding: 14px 0; }
-  .cover-facts > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+  .var.pick { padding: 16px; }
+  .var-head { grid-template-columns: 32px minmax(0, 1fr); }
+  .var-head .role { grid-column: 2; }
+  .costs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .costs > div:nth-child(n) { padding-left: 14px; border-left: 1px solid var(--line); border-top: 0; }
+  .costs > div:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .costs > div:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .req li { grid-template-columns: minmax(0, 1fr) auto; }
+  .req li p { grid-column: 1 / -1; }
   .bar-row { grid-template-columns: minmax(0, 1fr) auto; }
   .bar-row .track { grid-column: 1 / -1; grid-row: 2; }
   .axis { grid-template-columns: 1fr; }
   .axis div { grid-column: 1; }
-  .split { grid-template-columns: 1fr; gap: 28px; }
-  .nums > div { grid-template-columns: 1fr; }
+  .also div { grid-template-columns: 1fr; }
   .recs > div { grid-template-columns: 1fr; gap: 4px; }
   .recs dd.c { text-align: left; }
-  .dates li { grid-template-columns: 1fr; gap: 2px; }
 }
 @media print {
-  .deck { display: none; }
-  .slide { min-height: auto; break-after: page; border-bottom: 0; }
+  .langs { display: none; }
+  section { break-inside: avoid-page; }
 }
 </style>
 </head>
 <body>
-<!-- 01 Cover -->
-<section class="slide" id="s1" aria-labelledby="t1">
-  <div class="sheet">
-    <div class="plan">
-      <span class="g h t" aria-hidden="true"></span>
-      <span class="g h b" aria-hidden="true"></span>
-      <span class="g v l" aria-hidden="true"></span>
-      <span class="g v r" aria-hidden="true"></span>
-      <span class="g m" aria-hidden="true"></span>
-      <div class="mark" role="img" aria-label="GRIFFNER">
-        <span class="field"></span>
-        <svg viewBox="0 878.45 1000 127.11" aria-hidden="true" focusable="false"><path fill="currentColor" d="M25.6175,943.7201c0,11.20975 3.53369,20.21351 10.65137,27.03844c7.15581,6.86148 17.16066,10.74236 30.87103,10.74236c4.96815,0 8.50697,-0.8061 12.3691,-1.96933l0,-42.46217h24.9939l0,57.77744l-1.226,0.90146c-6.02352,4.42902 -21.12992,9.8111 -36.9165,9.8111c-20.21738,0 -37.18365,-6.8534 -48.50981,-17.79528c-11.35724,-10.9719 -17.85059,-26.86115 -17.85059,-44.04402c0,-18.28634 7.01257,-35.0372 19.08935,-46.58802c12.04754,-11.52285 29.94264,-18.68108 51.01265,-18.68108c13.2843,0 26.20787,3.04911 33.95395,7.42282l1.53825,0.86855l0,25.04651l-4.45708,-2.28646c-7.71088,-3.95564 -19.01914,-7.46063 -30.09972,-7.46063c-14.73455,0 -25.71753,4.16415 -33.58926,11.64783c-7.83912,7.45268 -11.83064,17.42693 -11.83064,30.03047z M205.21355,966.00257c-3.38938,0.35155 -6.23481,0.58183 -10.71755,0.58183c-7.65244,0 -10.69508,-0.3876 -14.8635,-0.99759v37.47819h-25.3057l0,-123.055h46.717c15.87667,0.06529 28.81055,3.90787 37.29433,10.86786c8.5691,7.02999 13.32017,17.93298 13.32017,30.54854c0,9.38225 -2.39398,17.82267 -6.66033,24.32575c-4.27781,6.52054 -9.10355,10.24684 -15.53701,13.6009l27.13716,43.71195h-28.74392zM218.55349,937.7964c4.91627,-3.75645 6.8637,-8.60615 6.8637,-16.0582c0,-5.99161 -1.27187,-9.96813 -5.14359,-13.16941c-4.03263,-3.33434 -10.22514,-5.18466 -20.78881,-5.12389h-19.8523v39.26481c4.00979,0.61469 7.50415,0.90749 14.7076,0.90749c11.61829,0 19.15071,-1.95248 24.2134,-5.8208z M324.29349,880.01l0,123.055h-24.9939v-123.055z M402.85289,903.7567v22.2438l41.1576,0l0,23.7467l-41.1576,0v53.3178h-25.3057l0,-123.055l68.3341,0l0,23.7467z M516.80159,903.7567v22.2438l41.1576,0l0,23.7467l-41.1576,0v53.3178h-25.3057l0,-123.055l68.3341,0l0,23.7467z M715.09218,1003.6886h-7.41239l-77.24131,-73.84446l0,73.22086h-24.9939l0,-123.8345h7.08819l77.40961,72.97777l0,-72.19827l25.1498,0z M849.77558,1003.065h-82.0533l0,-123.055l80.4943,0l0,23.7467l-56.124,0v22.2438l53.3178,0v23.7467l-53.3178,0v29.5711l57.683,0z M948.61543,966.00257c-3.38938,0.35155 -6.23481,0.58183 -10.71755,0.58183c-7.65244,0 -10.69508,-0.3876 -14.8635,-0.99759v37.47819h-25.3057l0,-123.055h46.717c15.87667,0.06529 28.81055,3.90787 37.29433,10.86786c8.5691,7.02999 13.32017,17.93298 13.32017,30.54854c0,9.38225 -2.39398,17.82267 -6.66033,24.32575c-4.27781,6.52054 -9.10355,10.24684 -15.53701,13.6009l27.13716,43.71195h-28.74392zM961.95537,937.7964c4.91627,-3.75645 6.8637,-8.60615 6.8637,-16.0582c0,-5.99161 -1.27187,-9.96813 -5.14359,-13.16941c-4.03263,-3.33434 -10.22514,-5.18466 -20.78881,-5.12389h-19.8523v39.26481c4.00979,0.61469 7.50415,0.90749 14.7076,0.90749c11.61829,0 19.15071,-1.95248 24.2134,-5.8208z"/></svg>
-      </div>
-    </div>
-    <div class="main">
-      <p class="kicker" data-t="k1">For Hannes · New CRM</p>
-      <h1 class="display" id="t1" data-t="h1">One system from first call to handover.</h1>
-      <p class="lede" data-t="lede">Sellsation is no longer in use. I checked more than 150 products and the option to build our own. Four are left, and I need four answers from you before we decide on 18 December.</p>
-      <div class="cover-facts">
-        <div><b>4</b><span data-t="f1">options left: HubSpot, CAS, monday, our own build</span></div>
-        <div><b>€5–91k</b><span data-t="f2">over three years for 20 users, from cheapest to dearest</span></div>
-        <div><b data-t="f3b">18 Dec</b><span data-t="f3">decision day, after the demos</span></div>
-      </div>
-    </div>
-    <p class="tb"><b>GRIFFNER</b><span data-t="crm">New CRM</span><span>Paul Borlovan</span><span data-t="date">1 December 2026</span><span><span data-t="sheet">Sheet</span> 01 / 10</span></p>
-  </div>
-</section>
+<div class="langs" role="group" data-ta="langs" aria-label="Language">
+  <button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
+  <button type="button" data-lang="de" aria-pressed="false" lang="de">DE</button>
+</div>
 
-<!-- 02 Requirements -->
-<section class="slide" id="s2" aria-labelledby="t2">
-  <div class="sheet">
-    <div class="main">
-      <div class="head">
-        <p class="kicker" data-t="k2">What we need</p>
-        <h2 class="display" id="t2" data-t="h2">Four things it must do.</h2>
-      </div>
-      <ol class="four">
-        <li><h3 data-t="r1h">Follow the Journey</h3><p data-t="r1p">Our 14 steps are the standard. Some clients skip a step, some need extra ones.</p></li>
-        <li><h3 data-t="r2h">Show where every client stands</h3><p data-t="r2p">One overview to plan production, money and sales ahead.</p></li>
-        <li><h3 data-t="r3h">Work for 17 people</h3><p data-t="r3p">Inside sales (2) plus 15 salespeople on phone or laptop. Each reads their leads and reports the status.</p></li>
-        <li><h3 data-t="r4h">Come with help</h3><p data-t="r4p">Onboarding, set-up and support from the vendor. We shape the flow and the views ourselves.</p></li>
+<div class="wrap">
+  <header class="plan">
+    <span class="g h t" aria-hidden="true"></span>
+    <span class="g h b" aria-hidden="true"></span>
+    <span class="g v l" aria-hidden="true"></span>
+    <span class="g v r" aria-hidden="true"></span>
+    <span class="g m" aria-hidden="true"></span>
+    <div class="mark" role="img" aria-label="GRIFFNER">
+      <span class="field"></span>
+      <svg viewBox="0 878.45 1000 127.11" aria-hidden="true" focusable="false"><path fill="currentColor" d="M25.6175,943.7201c0,11.20975 3.53369,20.21351 10.65137,27.03844c7.15581,6.86148 17.16066,10.74236 30.87103,10.74236c4.96815,0 8.50697,-0.8061 12.3691,-1.96933l0,-42.46217h24.9939l0,57.77744l-1.226,0.90146c-6.02352,4.42902 -21.12992,9.8111 -36.9165,9.8111c-20.21738,0 -37.18365,-6.8534 -48.50981,-17.79528c-11.35724,-10.9719 -17.85059,-26.86115 -17.85059,-44.04402c0,-18.28634 7.01257,-35.0372 19.08935,-46.58802c12.04754,-11.52285 29.94264,-18.68108 51.01265,-18.68108c13.2843,0 26.20787,3.04911 33.95395,7.42282l1.53825,0.86855l0,25.04651l-4.45708,-2.28646c-7.71088,-3.95564 -19.01914,-7.46063 -30.09972,-7.46063c-14.73455,0 -25.71753,4.16415 -33.58926,11.64783c-7.83912,7.45268 -11.83064,17.42693 -11.83064,30.03047z M205.21355,966.00257c-3.38938,0.35155 -6.23481,0.58183 -10.71755,0.58183c-7.65244,0 -10.69508,-0.3876 -14.8635,-0.99759v37.47819h-25.3057l0,-123.055h46.717c15.87667,0.06529 28.81055,3.90787 37.29433,10.86786c8.5691,7.02999 13.32017,17.93298 13.32017,30.54854c0,9.38225 -2.39398,17.82267 -6.66033,24.32575c-4.27781,6.52054 -9.10355,10.24684 -15.53701,13.6009l27.13716,43.71195h-28.74392zM218.55349,937.7964c4.91627,-3.75645 6.8637,-8.60615 6.8637,-16.0582c0,-5.99161 -1.27187,-9.96813 -5.14359,-13.16941c-4.03263,-3.33434 -10.22514,-5.18466 -20.78881,-5.12389h-19.8523v39.26481c4.00979,0.61469 7.50415,0.90749 14.7076,0.90749c11.61829,0 19.15071,-1.95248 24.2134,-5.8208z M324.29349,880.01l0,123.055h-24.9939v-123.055z M402.85289,903.7567v22.2438l41.1576,0l0,23.7467l-41.1576,0v53.3178h-25.3057l0,-123.055l68.3341,0l0,23.7467z M516.80159,903.7567v22.2438l41.1576,0l0,23.7467l-41.1576,0v53.3178h-25.3057l0,-123.055l68.3341,0l0,23.7467z M715.09218,1003.6886h-7.41239l-77.24131,-73.84446l0,73.22086h-24.9939l0,-123.8345h7.08819l77.40961,72.97777l0,-72.19827l25.1498,0z M849.77558,1003.065h-82.0533l0,-123.055l80.4943,0l0,23.7467l-56.124,0v22.2438l53.3178,0v23.7467l-53.3178,0v29.5711l57.683,0z M948.61543,966.00257c-3.38938,0.35155 -6.23481,0.58183 -10.71755,0.58183c-7.65244,0 -10.69508,-0.3876 -14.8635,-0.99759v37.47819h-25.3057l0,-123.055h46.717c15.87667,0.06529 28.81055,3.90787 37.29433,10.86786c8.5691,7.02999 13.32017,17.93298 13.32017,30.54854c0,9.38225 -2.39398,17.82267 -6.66033,24.32575c-4.27781,6.52054 -9.10355,10.24684 -15.53701,13.6009l27.13716,43.71195h-28.74392zM961.95537,937.7964c4.91627,-3.75645 6.8637,-8.60615 6.8637,-16.0582c0,-5.99161 -1.27187,-9.96813 -5.14359,-13.16941c-4.03263,-3.33434 -10.22514,-5.18466 -20.78881,-5.12389h-19.8523v39.26481c4.00979,0.61469 7.50415,0.90749 14.7076,0.90749c11.61829,0 19.15071,-1.95248 24.2134,-5.8208z"/></svg>
+    </div>
+    <p class="eyebrow" data-t="eye">For Hannes · New CRM · Paul Borlovan · 1 December 2026</p>
+    <h1 class="display" data-t="h1">One system, from first call to handover.</h1>
+    <p class="lede" data-t="lede">Sellsation is no longer in use, so GRIFFNER needs a new CRM. More than 150 products were checked, plus the option to build our own. Four options are left. This page shows what each one gives us, what it costs, how long it takes to set up, and the four questions only you can answer.</p>
+    <div class="facts">
+      <div><b>4</b><span data-t="f1">options left: HubSpot, CAS, monday, our own build</span></div>
+      <div><b>€5–91k</b><span data-t="f2">over three years for 20 users, from cheapest to dearest</span></div>
+      <div><b>2–22</b><span data-t="f3">weeks to set up, from fastest to slowest</span></div>
+    </div>
+    <nav aria-labelledby="toc-h" data-ta="toc">
+      <p class="toc-h" id="toc-h" data-t="toch">Contents</p>
+      <ol class="toc">
+        <li><a href="#short"><b>–</b><span data-t="c0">The short answer</span></a></li>
+        <li><a href="#needs"><b>01</b><span data-t="c1">What it must do</span></a></li>
+        <li><a href="#journey"><b>02</b><span data-t="c2">The Journey as pipeline</span></a></li>
+        <li><a href="#options"><b>03</b><span data-t="c3">The four options</span></a></li>
+        <li><a href="#side"><b>04</b><span data-t="c4">Side by side</span></a></li>
+        <li><a href="#cost"><b>05</b><span data-t="c5">Cost over three years</span></a></li>
+        <li><a href="#time"><b>06</b><span data-t="c6">Time to set up</span></a></li>
+        <li><a href="#own"><b>07</b><span data-t="c7">Building our own</span></a></li>
+        <li><a href="#peers"><b>08</b><span data-t="c8">What peers run</span></a></li>
+        <li><a href="#also"><b>09</b><span data-t="c9">Also checked</span></a></li>
+        <li><a href="#rec"><b>10</b><span data-t="c10">Recommendation</span></a></li>
+        <li><a href="#ask"><b>11</b><span data-t="c11">Questions for you</span></a></li>
       </ol>
-    </div>
-    <p class="tb"><b>GRIFFNER</b><span data-t="crm">New CRM</span><span data-t="tb2">Requirements</span><span><span data-t="sheet">Sheet</span> 02 / 10</span></p>
-  </div>
-</section>
+    </nav>
+  </header>
 
-<!-- 03 Journey -->
-<section class="slide" id="s3" aria-labelledby="t3">
-  <div class="sheet">
-    <div class="main">
-      <div class="head">
-        <p class="kicker" data-t="k3">The process</p>
-        <h2 class="display" id="t3" data-t="h3">The Journey becomes the pipeline.</h2>
+  <!-- The short answer -->
+  <section class="band" id="short" aria-labelledby="h-short">
+    <h2 class="display" id="h-short" data-t="hs">The short answer.</h2>
+    <div class="picks">
+      <div>
+        <span class="role best" data-t="r1">Best fit to buy</span>
+        <h3>HubSpot Sales Hub Professional</h3>
+        <p data-t="p1">The easiest capable tool for 15 salespeople. Onboarding and German support from HubSpot, Meta and Google built in.</p>
+        <span class="c" data-t="p1c">€74–91k · 6–10 weeks</span>
       </div>
-      <div class="jr">
-        <div class="jr-row">
-          <div class="jr-ph"><span data-t="lead">Lead</span><small data-t="leadsub">before the Journey</small></div>
-          <ul class="steps"><li data-t="new">New enquiry</li><li data-t="qual">Qualified</li></ul>
-        </div>
-        <div class="jr-row">
-          <div class="jr-ph">Besser planen.<small>Tag 01 bis 07</small></div>
-          <ul class="steps"><li><b>01</b>Architekturkonzept</li><li><b>02</b>Machbarkeitsanalyse</li><li><b>03</b>Budgetanalyse</li><li><b>04</b>Varianten</li><li><b>05</b>Entwurfsplanung</li><li><b>06</b>Innenarchitektur</li><li class="key"><b>07</b>Beauftragung</li></ul>
-        </div>
-        <div class="jr-row">
-          <div class="jr-ph">Besser bauen.<small>Tag 08 bis 14</small></div>
-          <ul class="steps"><li><b>08</b>Projektstart</li><li><b>09</b>Einreichung</li><li><b>10</b>Detailplanung</li><li><b>11</b>Design Day</li><li class="key"><b>12</b>Freigabe</li><li class="key"><b>13</b>Montage</li><li class="key"><b>14</b>Übergabe</li></ul>
-        </div>
+      <div>
+        <span class="role" data-t="r2">What our peers run</span>
+        <h3>CAS genesisWorld</h3>
+        <p data-t="p2">Genböck Haus and Baufritz run it. SOL4 in Vienna builds the Journey for us. The slowest start.</p>
+        <span class="c" data-t="p2c">€44–83k · 3–5 months</span>
       </div>
-      <p class="note" data-t="jnote">Each step is one stage. A step can be skipped with a reason, an extra step is a task inside a stage. The yellow steps carry the dates we plan with: contract, production release, assembly, handover.</p>
+      <div>
+        <span class="role" data-t="r3">Cheapest to buy</span>
+        <h3>monday CRM Pro</h3>
+        <p data-t="p3">The Journey fits it naturally. On this plan every salesperson sees all leads, and support is in English.</p>
+        <span class="c" data-t="p3c">€25–35k · 2–6 weeks</span>
+      </div>
+      <div>
+        <span class="role" data-t="r4">Cheapest of all</span>
+        <h3 data-t="p4h">Our own, built by Paul Borlovan</h3>
+        <p data-t="p4">A sales part of the Marketing Cockpit, which Paul built with Claude. The exact fit, but no vendor behind it.</p>
+        <span class="c" data-t="p4c">€5–20k · 3–4 weeks</span>
+      </div>
     </div>
-    <p class="tb"><b>GRIFFNER</b><span data-t="crm">New CRM</span><span data-t="tb3">Journey as pipeline</span><span><span data-t="sheet">Sheet</span> 03 / 10</span></p>
-  </div>
-</section>
+    <p class="verdict" data-t="verdict">Recommendation: HubSpot, unless our own build passes the same test and the three conditions in point 07 hold.</p>
+  </section>
 
-<!-- 04 Options -->
-<section class="slide" id="s4" aria-labelledby="t4">
-  <div class="sheet">
-    <div class="main">
-      <div class="head">
-        <p class="kicker" data-t="k4">The shortlist</p>
-        <h2 class="display" id="t4" data-t="h4">150 checked. Four left.</h2>
+  <!-- 01 -->
+  <section id="needs" aria-labelledby="h-needs">
+    <div class="sh"><span class="sn">01</span><h2 class="display" id="h-needs" data-t="h01">What it must do.</h2></div>
+    <ol class="dec">
+      <li><div><h3 data-t="n1h">Follow the Journey</h3><p data-t="n1p">Our 14 steps are the standard. Some clients skip a step, some need extra ones.</p></div></li>
+      <li><div><h3 data-t="n2h">Show where every client stands</h3><p data-t="n2p">One overview to plan production, money and sales ahead.</p></div></li>
+      <li><div><h3 data-t="n3h">Work for 17 people</h3><p data-t="n3p">Inside sales (2) plus 15 salespeople on phone or laptop, who read their leads and report the status. All prices here are for 20 users, so management and marketing can look in too.</p></div></li>
+      <li><div><h3 data-t="n4h">Come with help</h3><p data-t="n4p">We shape the flow and the views ourselves, with onboarding, set-up and support from the vendor.</p></div></li>
+    </ol>
+    <p class="note" data-t="n5">Also checked for each product: data kept in the EU, German screens, our website forms, Meta lead forms, feedback to Google Ads, Outlook.</p>
+  </section>
+
+  <!-- 02 -->
+  <section id="journey" aria-labelledby="h-jr">
+    <div class="sh"><span class="sn">02</span><h2 class="display" id="h-jr" data-t="h02">The Journey becomes the pipeline.</h2></div>
+    <p class="prose" data-t="j0">Each Journey step is one stage. A step can be skipped with a reason, an extra step is a task inside a stage, and a field is only required when its step is taken. Two lead stages sit in front, Besser leben follows after.</p>
+    <div class="jr">
+      <div class="jr-row">
+        <div class="jr-ph"><span data-t="jl">Before the Journey</span><small data-t="jls">Lead</small></div>
+        <ul class="steps"><li data-t="jn">New enquiry</li><li data-t="jq">Qualified</li></ul>
       </div>
-      <div class="opts">
-        <article class="opt">
-          <span class="role best" data-t="o1r">Best fit to buy</span>
-          <h3>HubSpot Sales Hub Pro</h3>
-          <p data-t="o1p">Easiest for 15 salespeople. Each sees only their own leads. Onboarding and support in German, Meta and Google built in.</p>
-          <div class="cost"><b>€74–91k</b><span data-t="y20">three years, 20 users</span></div>
-        </article>
-        <article class="opt">
-          <span class="role" data-t="o2r">What our peers run</span>
-          <h3>CAS genesisWorld</h3>
-          <p data-t="o2p">Genböck Haus and Baufritz use it. SOL4 in Vienna builds the Journey for us. Slowest start, 3 to 5 months.</p>
-          <div class="cost"><b>€44–83k</b><span data-t="o2c">three years, modules and set-up open</span></div>
-        </article>
-        <article class="opt">
-          <span class="role" data-t="o3r">Cheapest to buy</span>
+      <div class="jr-row">
+        <div class="jr-ph">Besser planen.<small>Tag 01 bis 07</small></div>
+        <ul class="steps"><li><b>01</b>Architekturkonzept</li><li><b>02</b>Machbarkeitsanalyse</li><li><b>03</b>Budgetanalyse</li><li><b>04</b>Varianten</li><li><b>05</b>Entwurfsplanung</li><li><b>06</b>Innenarchitektur</li><li class="key"><b>07</b>Beauftragung</li></ul>
+      </div>
+      <div class="jr-row">
+        <div class="jr-ph">Besser bauen.<small>Tag 08 bis 14</small></div>
+        <ul class="steps"><li><b>08</b>Projektstart</li><li><b>09</b>Einreichung</li><li><b>10</b>Detailplanung</li><li><b>11</b>Design Day</li><li class="key"><b>12</b>Freigabe</li><li class="key"><b>13</b>Montage</li><li class="key"><b>14</b>Übergabe</li></ul>
+      </div>
+      <div class="jr-row">
+        <div class="jr-ph">Besser leben.<small>Ab Tag 15</small></div>
+        <ul class="steps"><li>Jahrescheck</li><li>GRIFFNER Care</li><li>Open House</li><li>GRIFFNER Club</li></ul>
+      </div>
+    </div>
+    <p class="note" data-t="j1">The yellow steps carry the dates we plan with: contract (07), production release (12), assembly (13), handover (14).</p>
+    <div class="reads">
+      <div><h3 data-t="ja">Sales</h3><p data-t="jap">Clients per step from 01 to 07, and which contracts are due in which month.</p></div>
+      <div><h3 data-t="jb">Money</h3><p data-t="jbp">The contract value at step 07 and payment dates tied to the later steps.</p></div>
+      <div><h3 data-t="jc">Production</h3><p data-t="jcp">Release dates at step 12 fill the factory weeks, step 13 the assembly weeks.</p></div>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section id="options" aria-labelledby="h-opts">
+    <div class="sh"><span class="sn">03</span><h2 class="display" id="h-opts" data-t="h03">The four options: what we get, what it costs.</h2></div>
+    <p class="note" data-t="o0">Per user and month, yearly billing, without VAT, 20 users. Set-up costs and set-up times are estimates until the quotes come in.</p>
+    <div class="vars">
+
+      <article class="var pick">
+        <div class="var-head">
+          <span class="var-no">A</span>
+          <h3>HubSpot Sales Hub Professional</h3>
+          <span class="role best" data-t="r1">Best fit to buy</span>
+          <p class="what" data-t="aw">The best-known all-round CRM, with marketing and sales in one place.</p>
+        </div>
+        <div class="costs">
+          <div><b>€90</b><span data-t="pum">per user, month</span></div>
+          <div><b data-t="ay">€21,600</b><span data-t="py">per year</span></div>
+          <div><b data-t="as">€1,470 + <span class="nw">€8–25k</span></b><span data-t="ass">set-up: HubSpot onboarding, fixed, plus a partner</span></div>
+          <div class="tot"><b>€74–91k</b><span data-t="p3y">three years</span></div>
+          <div><b data-t="at">6–10 weeks</b><span data-t="pst">to set up</span></div>
+        </div>
+        <p class="get-h" data-t="get">What we get</p>
+        <ul class="req">
+          <li><span class="k" data-t="kj">Journey flow</span><span class="lvl"><span class="m m2" aria-hidden="true"><i></i><i></i><i></i></span><span data-t="fair">Fair</span></span><p data-t="a1">Two pipelines, Besser planen and Besser bauen, with rules for which steps may be skipped and which fields are required at which step. No checklist per step.</p></li>
+          <li><span class="k" data-t="ko">Overview</span><span class="lvl"><span class="m m3" aria-hidden="true"><i></i><i></i><i></i></span><span data-t="strong">Strong</span></span><p data-t="a2">Dashboards and forecast. Any date or amount can be a field, so factory weeks and payments show in one report.</p></li>
+          <li><span class="k" data-t="kp">On the phone</span><span class="lvl"><span class="m m3" aria-hidden="true"><i></i><i></i><i></i></span><span data-t="strong">Strong</span></span><p data-t="a3">The best-rated app of the four. Each salesperson sees only their own leads. Offline use is limited.</p></li>
+          <li><span class="k" data-t="kh">Vendor help</span><span class="lvl"><span class="m m3" aria-hidden="true"><i></i><i></i><i></i></span><span data-t="strong">Strong</span></span><p data-t="a4">Onboarding by HubSpot is part of the contract. Support by e-mail and phone, also in German. 28 partners in Austria.</p></li>
+          <li><span class="k">Website, Meta, Google</span><span class="lvl"><span class="m m3" aria-hidden="true"><i></i><i></i><i></i></span><span data-t="strong">Strong</span></span><p data-t="a5">Meta lead forms and feedback to Google Ads are built in. Data hosted in Germany.</p></li>
+        </ul>
+        <div class="pm">
+          <div><h4 data-t="good">Good</h4><p data-t="ag">The team can work in it from the first day, and marketing plugs in without extra work.</p></div>
+          <div><h4 data-t="watch">Watch out</h4><p data-t="ab">The highest licence price. No cancelling or shrinking during the term, and renewals can rise to list price. Cheaper Core seats for the salespeople may bring the year to about €13,500–14,400; the quote has to confirm the euro price.</p></div>
+        </div>
+      </article>
+
+      <article class="var">
+        <div class="var-head">
+          <span class="var-no">B</span>
+          <h3 data-t="bh">CAS genesisWorld, with SOL4 Vienna</h3>
+          <span class="role" data-t="r2">What our peers run</span>
+          <p class="what" data-t="bw">A German CRM for mid-sized firms, built to order by a partner. Genböck Haus, Baufritz and Regnauer use it.</p>
+        </div>
+        <div class="costs">
+          <div><b data-t="bu">€39.90–66.90</b><span data-t="bus">per user, month, modules extra</span></div>
+          <div><b data-t="by">€9,600–16,100</b><span data-t="py">per year</span></div>
+          <div><b>€15–35k</b><span data-t="bss">set-up by SOL4</span></div>
+          <div class="tot"><b>€44–83k</b><span data-t="p3y">three years</span></div>
+          <div><b data-t="bt">3–5 months</b><span data-t="pst">to set up</span></div>
+        </div>
+        <p class="get-h" data-t="get">What we get</p>
+        <ul class="req">
+          <li><span class="k" data-t="kj">Journey flow</span><span class="lvl"><span class="m m3" aria-hidden="true"><i></i><i></i><i></i></span><span data-t="strong">Strong</span></span><p data-t="b1">Own fields, forms and automated steps from the first contact to the building project. Genböck Haus keeps all its building projects in it.</p></li>
+          <li><span class="k" data-t="ko">Overview</span><span class="lvl"><span class="m m3" aria-hidden="true"><i></i><i></i><i></i></span><span data-t="strong">Strong</span></span><p data-t="b2">Report cockpits and forecasts for management, as used at Baufritz.</p></li>
+          <li><span class="k" data-t="kp">On the phone</span><span class="lvl"><span class="m m2" aria-hidden="true"><i></i><i></i><i></i></span><span data-t="fair">Fair</span></span><p data-t="b3">The app works offline and respects who may see what. Reviews call the system complex to learn.</p></li>
+          <li><span class="k" data-t="kh">Vendor help</span><span class="lvl"><span class="m m3" aria-hidden="true"><i></i><i></i><i></i></span><span data-t="strong">Strong</span></span><p data-t="b4">SOL4 in Vienna sets it up, trains and supports in German. They did the same for Genböck Haus.</p></li>
+          <li><span class="k">Website, Meta, Google</span><span class="lvl"><span class="m m1" aria-hidden="true"><i></i><i></i><i></i></span><span data-t="weak">Weak</span></span><p data-t="b5">Meta and Google need custom links, built by the partner.</p></li>
+        </ul>
+        <div class="pm">
+          <div><h4 data-t="good">Good</h4><p data-t="bg">What our direct peers run, with a partner who builds it for us. Hosted in Germany or on our own server.</p></div>
+          <div><h4 data-t="watch">Watch out</h4><p data-t="bb">Module prices are not public. The slowest start of the four.</p></div>
+        </div>
+      </article>
+
+      <article class="var">
+        <div class="var-head">
+          <span class="var-no">C</span>
           <h3>monday CRM Pro</h3>
-          <p data-t="o3p">The Journey fits it naturally. On this plan every salesperson sees all leads, and support is in English.</p>
-          <div class="cost"><b>€25–35k</b><span data-t="y20">three years, 20 users</span></div>
-        </article>
-        <article class="opt own">
-          <span class="role" data-t="o4r">Cheapest of all</span>
-          <h3 data-t="o4h">Our own, built with Claude</h3>
-          <p data-t="o4p">A sales part inside our Marketing Cockpit. The exact fit, but it runs on me.</p>
-          <div class="cost"><b>€5–20k</b><span data-t="o4c">three years, plus my time</span></div>
-        </article>
-      </div>
-      <p class="note" data-t="o5">Zoho and Pipedrive dropped out after the first round: weaker help and a weaker planning overview.</p>
-    </div>
-    <p class="tb"><b>GRIFFNER</b><span data-t="crm">New CRM</span><span data-t="tb4">Shortlist</span><span><span data-t="sheet">Sheet</span> 04 / 10</span></p>
-  </div>
-</section>
-
-<!-- 05 Side by side -->
-<section class="slide" id="s5" aria-labelledby="t5">
-  <div class="sheet">
-    <div class="main">
-      <div class="head">
-        <p class="kicker" data-t="k5">Against the four points</p>
-        <h2 class="display" id="t5" data-t="h5">Side by side.</h2>
-      </div>
-      <div class="scroll">
-        <table class="mx">
-          <thead>
-            <tr><th scope="col" data-t="mx0">How well it does</th><th scope="col" class="best">HubSpot</th><th scope="col">CAS</th><th scope="col">monday</th><th scope="col" class="own" data-t="own">Own build</th></tr>
-          </thead>
-          <tbody>
-            <tr><td data-t="mx1">Journey flow</td><td><span class="m m2" role="img" aria-label="fair"><i></i><i></i><i></i></span></td><td><span class="m m3" role="img" aria-label="strong"><i></i><i></i><i></i></span></td><td><span class="m m3" role="img" aria-label="strong"><i></i><i></i><i></i></span></td><td class="own"><span class="m m3" role="img" aria-label="strong"><i></i><i></i><i></i></span></td></tr>
-            <tr><td data-t="mx2">Overview for planning</td><td><span class="m m3" role="img" aria-label="strong"><i></i><i></i><i></i></span></td><td><span class="m m3" role="img" aria-label="strong"><i></i><i></i><i></i></span></td><td><span class="m m3" role="img" aria-label="strong"><i></i><i></i><i></i></span></td><td class="own"><span class="m m3" role="img" aria-label="strong"><i></i><i></i><i></i></span></td></tr>
-            <tr><td data-t="mx3">Salespeople on the phone</td><td><span class="m m3" role="img" aria-label="strong"><i></i><i></i><i></i></span></td><td><span class="m m2" role="img" aria-label="fair"><i></i><i></i><i></i></span></td><td><span class="m m2" role="img" aria-label="fair"><i></i><i></i><i></i></span></td><td class="own"><span class="m m2" role="img" aria-label="fair"><i></i><i></i><i></i></span></td></tr>
-            <tr><td data-t="mx4">Onboarding and support</td><td><span class="m m3" role="img" aria-label="strong"><i></i><i></i><i></i></span></td><td><span class="m m3" role="img" aria-label="strong"><i></i><i></i><i></i></span></td><td><span class="m m2" role="img" aria-label="fair"><i></i><i></i><i></i></span></td><td class="own"><span class="m m1" role="img" aria-label="weak"><i></i><i></i><i></i></span></td></tr>
-            <tr><td>Website, Meta, Google</td><td><span class="m m3" role="img" aria-label="strong"><i></i><i></i><i></i></span></td><td><span class="m m1" role="img" aria-label="weak"><i></i><i></i><i></i></span></td><td><span class="m m2" role="img" aria-label="fair"><i></i><i></i><i></i></span></td><td class="own"><span class="m m3" role="img" aria-label="strong"><i></i><i></i><i></i></span></td></tr>
-            <tr><td data-t="mx6">Runs when I am away</td><td><span class="m m3" role="img" aria-label="strong"><i></i><i></i><i></i></span></td><td><span class="m m3" role="img" aria-label="strong"><i></i><i></i><i></i></span></td><td><span class="m m3" role="img" aria-label="strong"><i></i><i></i><i></i></span></td><td class="own"><span class="m m1" role="img" aria-label="weak"><i></i><i></i><i></i></span></td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="legend">
-        <span><span class="m m3" aria-hidden="true"><i></i><i></i><i></i></span><span data-t="strong">Strong</span></span>
-        <span><span class="m m2" aria-hidden="true"><i></i><i></i><i></i></span><span data-t="fair">Fair</span></span>
-        <span><span class="m m1" aria-hidden="true"><i></i><i></i><i></i></span><span data-t="weak">Weak</span></span>
-        <span data-t="mxnote">From vendor pages, reviews and references. The demos confirm or correct it.</span>
-      </div>
-    </div>
-    <p class="tb"><b>GRIFFNER</b><span data-t="crm">New CRM</span><span data-t="tb5">Comparison</span><span><span data-t="sheet">Sheet</span> 05 / 10</span></p>
-  </div>
-</section>
-
-<!-- 06 Cost -->
-<section class="slide" id="s6" aria-labelledby="t6">
-  <div class="sheet">
-    <div class="main">
-      <div class="head">
-        <p class="kicker" data-t="k6">Cost</p>
-        <h2 class="display" id="t6" data-t="h6">Three years, 20 users.</h2>
-      </div>
-      <div class="bars" role="img" data-ta="bars" aria-label="Cost over three years for 20 users, in thousand euro. Our own build 5 to 20 plus Paul's time, monday 25 to 35, CAS 44 to 83, HubSpot 74 to 91. Sellsation at list price 65 to 72.">
-        <div class="bar-row"><span class="n"><span data-t="own2">Our own build</span><small data-t="mytime">plus my time</small></span><span class="track"><i class="lo" style="width:5%"></i><i class="hi" style="width:15%"></i></span><span class="r">€5–20k</span></div>
-        <div class="bar-row"><span class="n">monday CRM Pro</span><span class="track"><i class="lo" style="width:25%"></i><i class="hi" style="width:10%"></i></span><span class="r">€25–35k</span></div>
-        <div class="bar-row"><span class="n">CAS genesisWorld</span><span class="track"><i class="lo" style="width:44%"></i><i class="hi" style="width:39%"></i></span><span class="r">€44–83k</span></div>
-        <div class="bar-row"><span class="n">HubSpot</span><span class="track"><i class="lo" style="width:74%"></i><i class="hi" style="width:17%"></i></span><span class="r">€74–91k</span></div>
-        <div class="bar-row ref"><span class="n">Sellsation<small data-t="ssub">for comparison, list price</small></span><span class="track"><i class="lo" style="width:65%"></i><i class="hi" style="width:7%"></i></span><span class="r">€65–72k</span></div>
-        <div class="axis" aria-hidden="true"><div><span>0</span><span>€25k</span><span>€50k</span><span>€75k</span><span>€100k</span></div></div>
-      </div>
-      <div class="legend">
-        <span><i class="sw lo"></i><span data-t="from">From</span></span>
-        <span><i class="sw hi"></i><span data-t="upto">Up to, with the bigger plan and the higher set-up</span></span>
-      </div>
-      <p class="note" data-t="cnote">Licences from the vendors’ own price pages on 1 December, without VAT. Set-up costs are estimates until the quotes come in.</p>
-    </div>
-    <p class="tb"><b>GRIFFNER</b><span data-t="crm">New CRM</span><span data-t="k6">Cost</span><span><span data-t="sheet">Sheet</span> 06 / 10</span></p>
-  </div>
-</section>
-
-<!-- 07 Own build -->
-<section class="slide" id="s7" aria-labelledby="t7">
-  <div class="sheet">
-    <div class="main">
-      <div class="head">
-        <p class="kicker" data-t="k7">The fourth option</p>
-        <h2 class="display" id="t7" data-t="h7">We could build it ourselves.</h2>
-      </div>
-      <div class="split">
-        <div class="nums">
-          <div><b data-t="n1b">12 days</b><span data-t="n1">to build our Marketing Cockpit with Claude, without a programmer. Login, people list, EU database, daily mail reports and a phone view already run.</span></div>
-          <div><b>€0</b><span data-t="n2">in licences. The free plans carry it, the login is free for up to 50 people.</span></div>
-          <div><b>1</b><span data-t="n3">person it depends on: me. No vendor answers the phone when 15 salespeople can’t work.</span></div>
+          <span class="role" data-t="r3">Cheapest to buy</span>
+          <p class="what" data-t="cw">The sales version of monday.com: boards, statuses and timelines that we build ourselves.</p>
         </div>
-        <div class="cond">
-          <h3 data-t="c0">It only works if</h3>
-          <ol>
-            <li data-t="c1">You agree that the sales team’s daily tool runs on me.</li>
-            <li data-t="c2">A second person or an IT partner can take over.</li>
-            <li data-t="c3">An outside security check passes before real client data goes in.</li>
-          </ol>
-          <p data-t="c4">Lead part in about 3 to 4 weeks, the whole Journey in 2 to 3 months. My estimate.</p>
+        <div class="costs">
+          <div><b>€28</b><span data-t="pum">per user, month</span></div>
+          <div><b data-t="cy">€6,720</b><span data-t="py">per year</span></div>
+          <div><b>€5–15k</b><span data-t="css">set-up by a partner</span></div>
+          <div class="tot"><b>€25–35k</b><span data-t="p3y">three years</span></div>
+          <div><b data-t="ct">2–6 weeks</b><span data-t="pst">to set up</span></div>
         </div>
-      </div>
-    </div>
-    <p class="tb"><b>GRIFFNER</b><span data-t="crm">New CRM</span><span data-t="own">Own build</span><span><span data-t="sheet">Sheet</span> 07 / 10</span></p>
-  </div>
-</section>
+        <p class="get-h" data-t="get">What we get</p>
+        <ul class="req">
+          <li><span class="k" data-t="kj">Journey flow</span><span class="lvl"><span class="m m3" aria-hidden="true"><i></i><i></i><i></i></span><span data-t="strong">Strong</span></span><p data-t="c1x">The 14 steps as statuses, extra steps as sub-items, and a field can be required only at its step. After the contract each house moves to a project board with a timeline.</p></li>
+          <li><span class="k" data-t="ko">Overview</span><span class="lvl"><span class="m m3" aria-hidden="true"><i></i><i></i><i></i></span><span data-t="strong">Strong</span></span><p data-t="c2x">Boards, timeline and Gantt views, forecast, and dashboards across up to 20 boards.</p></li>
+          <li><span class="k" data-t="kp">On the phone</span><span class="lvl"><span class="m m2" aria-hidden="true"><i></i><i></i><i></i></span><span data-t="fair">Fair</span></span><p data-t="c3x">A well-rated app that works offline. On this plan every salesperson can see all leads, not only their own.</p></li>
+          <li><span class="k" data-t="kh">Vendor help</span><span class="lvl"><span class="m m2" aria-hidden="true"><i></i><i></i><i></i></span><span data-t="fair">Fair</span></span><p data-t="c4x">Support day and night, in English. monday’s own set-up package costs €10,500. Partners in Germany and Switzerland, none in Austria.</p></li>
+          <li><span class="k">Website, Meta, Google</span><span class="lvl"><span class="m m2" aria-hidden="true"><i></i><i></i><i></i></span><span data-t="fair">Fair</span></span><p data-t="c5x">Meta lead forms connect directly. Website forms and Google Ads need links we set up.</p></li>
+        </ul>
+        <div class="pm">
+          <div><h4 data-t="good">Good</h4><p data-t="cg">The cheapest to buy and the quickest to set up.</p></div>
+          <div><h4 data-t="watch">Watch out</h4><p data-t="cb">Each salesperson seeing only their own leads, and data kept only in the EU, need the top plan. Its price is on request; our estimate is €13,000–18,000 a year.</p></div>
+        </div>
+      </article>
 
-<!-- 08 Recommendation -->
-<section class="slide" id="s8" aria-labelledby="t8">
-  <div class="sheet">
-    <div class="main">
-      <div class="head">
-        <p class="kicker hot" data-t="k8">My recommendation</p>
-        <h2 class="display" id="t8" data-t="h8">HubSpot, unless our own build passes.</h2>
-      </div>
-      <dl class="recs">
-        <div><dt data-t="e1t">Safe choice</dt><dd data-t="e1"><strong>HubSpot.</strong> The team can use it from the first day, each salesperson sees only their own leads, help comes in German.</dd><dd class="c">€74–91k</dd></div>
-        <div><dt data-t="e2t">Cheapest</dt><dd data-t="e2"><strong>Our own build</strong>, if the prototype passes the same test and the three conditions hold.</dd><dd class="c">€5–20k</dd></div>
-        <div><dt data-t="e3t">Also possible</dt><dd data-t="e3"><strong>CAS</strong> if we want what Genböck and Baufritz run. <strong>monday</strong> only if salespeople may see each other’s leads.</dd><dd class="c">€25–83k</dd></div>
-      </dl>
-    </div>
-    <p class="tb"><b>GRIFFNER</b><span data-t="crm">New CRM</span><span data-t="tb8">Recommendation</span><span><span data-t="sheet">Sheet</span> 08 / 10</span></p>
-  </div>
-</section>
+      <article class="var own">
+        <div class="var-head">
+          <span class="var-no">D</span>
+          <h3 data-t="dh">Our own CRM, built by Paul Borlovan with Claude</h3>
+          <span class="role" data-t="r4">Cheapest of all</span>
+          <p class="what" data-t="dw">A sales part inside the Marketing Cockpit, built the way Paul built the Cockpit: about 100 changes, 15,400 lines of code and about 170 automatic tests so far.</p>
+        </div>
+        <div class="costs">
+          <div><b>€0</b><span data-t="pum">per user, month</span></div>
+          <div><b>€0–60</b><span data-t="dys">hosting per year</span></div>
+          <div><b data-t="ds">Paul</b><span data-t="dss">builds it, plus an outside security check</span></div>
+          <div class="tot"><b>€5–20k</b><span data-t="p3y">three years</span></div>
+          <div><b data-t="dt">3–4 weeks</b><span data-t="dts">to the lead part, whole Journey 2–3 months</span></div>
+        </div>
+        <p class="get-h" data-t="get">What we get</p>
+        <ul class="req">
+          <li><span class="k" data-t="kj">Journey flow</span><span class="lvl"><span class="m m3" aria-hidden="true"><i></i><i></i><i></i></span><span data-t="strong">Strong</span></span><p data-t="d1">Exactly our 14 steps. Skipping a step or adding one is a rule we write, and a change is live the same day.</p></li>
+          <li><span class="k" data-t="ko">Overview</span><span class="lvl"><span class="m m3" aria-hidden="true"><i></i><i></i><i></i></span><span data-t="strong">Strong</span></span><p data-t="d2">The planning view sits in the Cockpit next to leads, ads and budget. Factory weeks and payments need data from where contracts live today, as with any CRM.</p></li>
+          <li><span class="k" data-t="kp">On the phone</span><span class="lvl"><span class="m m2" aria-hidden="true"><i></i><i></i><i></i></span><span data-t="fair">Fair</span></span><p data-t="d3">The Cockpit already works on the phone from the home screen. No app from a store and no offline use. Own leads only is a rule we write and must test well.</p></li>
+          <li><span class="k" data-t="kh">Vendor help</span><span class="lvl"><span class="m m1" aria-hidden="true"><i></i><i></i><i></i></span><span data-t="weak">Weak</span></span><p data-t="d4">There is no vendor. Onboarding, training and support come from Paul, with Claude.</p></li>
+          <li><span class="k">Website, Meta, Google</span><span class="lvl"><span class="m m3" aria-hidden="true"><i></i><i></i><i></i></span><span data-t="strong">Strong</span></span><p data-t="d5">Website forms and feedback to Google Ads and Meta are already built and waiting for a CRM.</p></li>
+        </ul>
+        <div class="pm">
+          <div><h4 data-t="good">Good</h4><p data-t="dg">The cheapest by far and the exact fit. The data stays in our own EU database.</p></div>
+          <div><h4 data-t="watch">Watch out</h4><p data-t="db">It runs on Paul, who leads marketing, not IT. With names, contact details and contract values in it, backups, an access log, deletion rules and an outside security check become our job. Outlook is not connected.</p></div>
+        </div>
+      </article>
 
-<!-- 09 Dates -->
-<section class="slide" id="s9" aria-labelledby="t9">
-  <div class="sheet">
-    <div class="main">
-      <div class="head">
-        <p class="kicker" data-t="k9">Timing</p>
-        <h2 class="display" id="t9" data-t="h9">Three weeks to a decision.</h2>
-      </div>
-      <ol class="dates">
-        <li><span class="d" data-t="d1">This week</span><span data-t="d1t">Demo requests go to HubSpot, SOL4 for CAS, and monday.</span></li>
-        <li><span class="d" data-t="d2">7 – 17 Dec</span><span data-t="d2t">Demos with three test clients: a standard one, one who brings their own architect (04 and 05 skipped), one on a slope with cellar and pool (extra steps). Our own prototype takes the same test, with made-up data.</span></li>
-        <li class="key"><span class="d" data-t="d3">Fri 18 Dec</span><span data-t="d3t">Decision. The CAS price offer ends the same day.</span></li>
-        <li><span class="d" data-t="d4">January</span><span data-t="d4t">Contract and set-up, or our own build starts.</span></li>
-        <li><span class="d">Live</span><span data-t="d5t">HubSpot or monday after 2 to 10 weeks, CAS after 3 to 5 months, our own lead part after 3 to 4 weeks. Estimates.</span></li>
+    </div>
+  </section>
+
+  <!-- 04 -->
+  <section id="side" aria-labelledby="h-side">
+    <div class="sh"><span class="sn">04</span><h2 class="display" id="h-side" data-t="h04">Side by side.</h2></div>
+    <div class="scroll">
+      <table class="mx">
+        <thead>
+          <tr><th scope="col" data-t="mx0">How well it does</th><th scope="col" class="best">HubSpot</th><th scope="col">CAS</th><th scope="col">monday</th><th scope="col" class="own" data-t="own">Own build</th></tr>
+        </thead>
+        <tbody>
+          <tr><td data-t="mx1">Journey flow</td><td><span class="m m2" role="img" aria-label="fair"><i></i><i></i><i></i></span></td><td><span class="m m3" role="img" aria-label="strong"><i></i><i></i><i></i></span></td><td><span class="m m3" role="img" aria-label="strong"><i></i><i></i><i></i></span></td><td class="own"><span class="m m3" role="img" aria-label="strong"><i></i><i></i><i></i></span></td></tr>
+          <tr><td data-t="mx2">Overview for planning</td><td><span class="m m3" role="img" aria-label="strong"><i></i><i></i><i></i></span></td><td><span class="m m3" role="img" aria-label="strong"><i></i><i></i><i></i></span></td><td><span class="m m3" role="img" aria-label="strong"><i></i><i></i><i></i></span></td><td class="own"><span class="m m3" role="img" aria-label="strong"><i></i><i></i><i></i></span></td></tr>
+          <tr><td data-t="mx3">Salespeople on the phone</td><td><span class="m m3" role="img" aria-label="strong"><i></i><i></i><i></i></span></td><td><span class="m m2" role="img" aria-label="fair"><i></i><i></i><i></i></span></td><td><span class="m m2" role="img" aria-label="fair"><i></i><i></i><i></i></span></td><td class="own"><span class="m m2" role="img" aria-label="fair"><i></i><i></i><i></i></span></td></tr>
+          <tr><td data-t="mx4">Onboarding and support</td><td><span class="m m3" role="img" aria-label="strong"><i></i><i></i><i></i></span></td><td><span class="m m3" role="img" aria-label="strong"><i></i><i></i><i></i></span></td><td><span class="m m2" role="img" aria-label="fair"><i></i><i></i><i></i></span></td><td class="own"><span class="m m1" role="img" aria-label="weak"><i></i><i></i><i></i></span></td></tr>
+          <tr><td>Website, Meta, Google</td><td><span class="m m3" role="img" aria-label="strong"><i></i><i></i><i></i></span></td><td><span class="m m1" role="img" aria-label="weak"><i></i><i></i><i></i></span></td><td><span class="m m2" role="img" aria-label="fair"><i></i><i></i><i></i></span></td><td class="own"><span class="m m3" role="img" aria-label="strong"><i></i><i></i><i></i></span></td></tr>
+          <tr><td data-t="mx5">Price</td><td><span class="m m1" role="img" aria-label="weak"><i></i><i></i><i></i></span></td><td><span class="m m2" role="img" aria-label="fair"><i></i><i></i><i></i></span></td><td><span class="m m3" role="img" aria-label="strong"><i></i><i></i><i></i></span></td><td class="own"><span class="m m3" role="img" aria-label="strong"><i></i><i></i><i></i></span></td></tr>
+          <tr><td data-t="mx6">Speed of set-up</td><td><span class="m m2" role="img" aria-label="fair"><i></i><i></i><i></i></span></td><td><span class="m m1" role="img" aria-label="weak"><i></i><i></i><i></i></span></td><td><span class="m m3" role="img" aria-label="strong"><i></i><i></i><i></i></span></td><td class="own"><span class="m m2" role="img" aria-label="fair"><i></i><i></i><i></i></span></td></tr>
+          <tr><td data-t="mx7">Runs when Paul is away</td><td><span class="m m3" role="img" aria-label="strong"><i></i><i></i><i></i></span></td><td><span class="m m3" role="img" aria-label="strong"><i></i><i></i><i></i></span></td><td><span class="m m3" role="img" aria-label="strong"><i></i><i></i><i></i></span></td><td class="own"><span class="m m1" role="img" aria-label="weak"><i></i><i></i><i></i></span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="legend">
+      <span><span class="m m3" aria-hidden="true"><i></i><i></i><i></i></span><span data-t="strong">Strong</span></span>
+      <span><span class="m m2" aria-hidden="true"><i></i><i></i><i></i></span><span data-t="fair">Fair</span></span>
+      <span><span class="m m1" aria-hidden="true"><i></i><i></i><i></i></span><span data-t="weak">Weak</span></span>
+      <span data-t="mxn">From vendor pages, reviews and references. The demos confirm or correct it.</span>
+    </div>
+    <p class="prose" data-t="mxs">On the four points HubSpot and CAS come out ahead, with monday one step behind at a third of the price. Our own build fits best and costs least, but it is weakest where a vendor normally carries the load: help, and keeping it running when Paul is away.</p>
+  </section>
+
+  <!-- 05 -->
+  <section id="cost" aria-labelledby="h-cost">
+    <div class="sh"><span class="sn">05</span><h2 class="display" id="h-cost" data-t="h05">Cost over three years, 20 users.</h2></div>
+    <div class="bars" role="img" data-ta="cbars" aria-label="Cost over three years for 20 users, in thousand euro. Our own build 5 to 20, built in-house by Paul. monday 25 to 35, CAS 44 to 83, HubSpot 74 to 91. Sellsation at list price 65 to 72.">
+      <div class="bar-row"><span class="n"><span data-t="own2">Our own build</span><small data-t="inh">built in-house by Paul</small></span><span class="track"><i class="sb" style="width:5%"></i><i class="sc" style="width:15%"></i></span><span class="r">€5–20k</span></div>
+      <div class="bar-row"><span class="n">monday CRM Pro</span><span class="track"><i class="sa" style="width:20.16%"></i><i class="sb" style="width:5%"></i><i class="sc" style="width:10%"></i></span><span class="r">€25–35k</span></div>
+      <div class="bar-row"><span class="n">CAS genesisWorld</span><span class="track"><i class="sa" style="width:28.73%"></i><i class="sb" style="width:15%"></i><i class="sc" style="width:39.44%"></i></span><span class="r">€44–83k</span></div>
+      <div class="bar-row"><span class="n">HubSpot</span><span class="track"><i class="sa" style="width:64.8%"></i><i class="sb" style="width:9.47%"></i><i class="sc" style="width:17%"></i></span><span class="r">€74–91k</span></div>
+      <div class="bar-row ref"><span class="n">Sellsation<small data-t="ssub">for comparison, list price</small></span><span class="track"><i class="sa" style="width:64.8%"></i><i class="sc" style="width:7.2%"></i></span><span class="r">€65–72k</span></div>
+      <div class="axis" aria-hidden="true"><div><span>0</span><span>€25k</span><span>€50k</span><span>€75k</span><span>€100k</span></div></div>
+    </div>
+    <div class="legend">
+      <span><i class="sw sa"></i><span data-t="lga">Licences, lowest case</span></span>
+      <span><i class="sw sb"></i><span data-t="lgb">Set-up, lowest estimate</span></span>
+      <span><i class="sw sc"></i><span data-t="lgc">Up to, with the bigger plan and the higher set-up</span></span>
+    </div>
+    <p class="note" data-t="cn">Licences from the vendors’ own price pages on 1 December 2026, without VAT. Set-up costs are estimates until the quotes come in. For our own build the three years cover an outside security check, a developer on call and hosting. Sellsation’s public list price is €90–100 per user and month; our real contract may differ.</p>
+  </section>
+
+  <!-- 06 -->
+  <section id="time" aria-labelledby="h-time">
+    <div class="sh"><span class="sn">06</span><h2 class="display" id="h-time" data-t="h06">Time to set up.</h2></div>
+    <p class="prose" data-t="t0">From the start of set-up until the sales team works in it.</p>
+    <div class="bars" role="img" data-ta="tbars" aria-label="Time to set up, in weeks. monday 2 to 6, our own build 3 to 4 for the lead part, HubSpot 6 to 10, our own build 9 to 13 for the whole Journey, CAS 13 to 22.">
+      <div class="bar-row"><span class="n">monday CRM Pro</span><span class="track"><i class="sa" style="width:8.33%"></i><i class="sc" style="width:16.67%"></i></span><span class="r" data-t="ct">2–6 weeks</span></div>
+      <div class="bar-row"><span class="n"><span data-t="own2">Our own build</span><small data-t="tl">the lead part</small></span><span class="track"><i class="sa" style="width:12.5%"></i><i class="sc" style="width:4.17%"></i></span><span class="r" data-t="dt">3–4 weeks</span></div>
+      <div class="bar-row"><span class="n">HubSpot</span><span class="track"><i class="sa" style="width:25%"></i><i class="sc" style="width:16.67%"></i></span><span class="r" data-t="at">6–10 weeks</span></div>
+      <div class="bar-row"><span class="n"><span data-t="own2">Our own build</span><small data-t="tw">the whole Journey</small></span><span class="track"><i class="sa" style="width:37.5%"></i><i class="sc" style="width:16.67%"></i></span><span class="r" data-t="tm">2–3 months</span></div>
+      <div class="bar-row"><span class="n">CAS genesisWorld<small data-t="tc">with SOL4</small></span><span class="track"><i class="sa" style="width:54.17%"></i><i class="sc" style="width:37.5%"></i></span><span class="r" data-t="bt">3–5 months</span></div>
+      <div class="axis" aria-hidden="true"><div><span>0</span><span>6</span><span>12</span><span>18</span><span data-t="wk24">24 weeks</span></div></div>
+    </div>
+    <div class="legend">
+      <span><i class="sw sa"></i><span data-t="lfr">At the earliest</span></span>
+      <span><i class="sw sc"></i><span data-t="lup">At the latest</span></span>
+    </div>
+    <p class="note" data-t="tn">Estimates from vendor pages and partner references. The demos and quotes confirm them. Who keeps steps 08 to 14 up to date can change the time for every option.</p>
+  </section>
+
+  <!-- 07 -->
+  <section id="own" aria-labelledby="h-own">
+    <div class="sh"><span class="sn">07</span><h2 class="display" id="h-own" data-t="h07">Building our own.</h2></div>
+    <p class="prose" data-t="w0">Paul Borlovan built our Marketing Cockpit with Claude, without a programmer. The CRM would be built the same way, as a sales part inside the Cockpit.</p>
+    <div class="nums">
+      <div><b data-t="w1b">12 days</b><span data-t="w1">from the Cockpit’s first line to what runs today: login by e-mail code, a people list with three levels, a database in the EU, daily mail reports, a phone view.</span></div>
+      <div><b>€0</b><span data-t="w2">in licences. Cloudflare’s free plans carry the Cockpit, its login is free for up to 50 people, and the paid plan starts at $5 a month.</span></div>
+      <div><b>1</b><span data-t="w3">person it depends on: Paul. No vendor answers the phone when 15 salespeople can’t work.</span></div>
+    </div>
+    <div class="cond">
+      <h3 data-t="k0">It is the right pick only if</h3>
+      <ol>
+        <li data-t="k1">management agrees that the sales team’s daily tool runs on Paul,</li>
+        <li data-t="k2">a second person or an IT partner can take over,</li>
+        <li data-t="k3">an outside security check passes before real client data goes in.</li>
       </ol>
+      <p data-t="k4">An agency would charge about €70,000 to €165,000 over three years for a CRM like this. If the conditions don’t hold, we buy, and the Cockpit still gets a planning page that reads the CRM.</p>
     </div>
-    <p class="tb"><b>GRIFFNER</b><span data-t="crm">New CRM</span><span data-t="k9">Timing</span><span><span data-t="sheet">Sheet</span> 09 / 10</span></p>
-  </div>
-</section>
+  </section>
 
-<!-- 10 Asks -->
-<section class="slide" id="s10" aria-labelledby="t10">
-  <div class="sheet">
-    <div class="main">
-      <div class="head">
-        <p class="kicker" data-t="k10">Before 18 December</p>
-        <h2 class="display" id="t10" data-t="h10">What I need from you.</h2>
-      </div>
-      <ol class="asks">
-        <li><h3 data-t="a1h">May the salespeople see each other’s leads?</h3><p data-t="a1p">If yes, monday’s cheap plan is enough. If no, monday needs its top plan.</p></li>
-        <li><h3 data-t="a2h">Who keeps steps 08 to 14 up to date?</h3><p data-t="a2p">Sales or the project managers. Every extra person needs a seat.</p></li>
-        <li><h3 data-t="a3h">Where do contracts, factory weeks and invoices live today?</h3><p data-t="a3p">The CRM should read from there, so nobody types things twice.</p></li>
-        <li><h3 data-t="a4h">May the sales tool run on me?</h3><p data-t="a4p">Only for our own build, and only with a second person who can take over.</p></li>
-      </ol>
-      <div class="close">
-        <p class="more" data-t="more">All six variants, the sources and what is still unconfirmed: <a href="/griffner-concepts-preview/crm/comparison/">full comparison</a>.</p>
-        <div class="mark" role="img" aria-label="GRIFFNER">
-          <span class="field"></span>
-          <svg viewBox="0 878.45 1000 127.11" aria-hidden="true" focusable="false"><path fill="currentColor" d="M25.6175,943.7201c0,11.20975 3.53369,20.21351 10.65137,27.03844c7.15581,6.86148 17.16066,10.74236 30.87103,10.74236c4.96815,0 8.50697,-0.8061 12.3691,-1.96933l0,-42.46217h24.9939l0,57.77744l-1.226,0.90146c-6.02352,4.42902 -21.12992,9.8111 -36.9165,9.8111c-20.21738,0 -37.18365,-6.8534 -48.50981,-17.79528c-11.35724,-10.9719 -17.85059,-26.86115 -17.85059,-44.04402c0,-18.28634 7.01257,-35.0372 19.08935,-46.58802c12.04754,-11.52285 29.94264,-18.68108 51.01265,-18.68108c13.2843,0 26.20787,3.04911 33.95395,7.42282l1.53825,0.86855l0,25.04651l-4.45708,-2.28646c-7.71088,-3.95564 -19.01914,-7.46063 -30.09972,-7.46063c-14.73455,0 -25.71753,4.16415 -33.58926,11.64783c-7.83912,7.45268 -11.83064,17.42693 -11.83064,30.03047z M205.21355,966.00257c-3.38938,0.35155 -6.23481,0.58183 -10.71755,0.58183c-7.65244,0 -10.69508,-0.3876 -14.8635,-0.99759v37.47819h-25.3057l0,-123.055h46.717c15.87667,0.06529 28.81055,3.90787 37.29433,10.86786c8.5691,7.02999 13.32017,17.93298 13.32017,30.54854c0,9.38225 -2.39398,17.82267 -6.66033,24.32575c-4.27781,6.52054 -9.10355,10.24684 -15.53701,13.6009l27.13716,43.71195h-28.74392zM218.55349,937.7964c4.91627,-3.75645 6.8637,-8.60615 6.8637,-16.0582c0,-5.99161 -1.27187,-9.96813 -5.14359,-13.16941c-4.03263,-3.33434 -10.22514,-5.18466 -20.78881,-5.12389h-19.8523v39.26481c4.00979,0.61469 7.50415,0.90749 14.7076,0.90749c11.61829,0 19.15071,-1.95248 24.2134,-5.8208z M324.29349,880.01l0,123.055h-24.9939v-123.055z M402.85289,903.7567v22.2438l41.1576,0l0,23.7467l-41.1576,0v53.3178h-25.3057l0,-123.055l68.3341,0l0,23.7467z M516.80159,903.7567v22.2438l41.1576,0l0,23.7467l-41.1576,0v53.3178h-25.3057l0,-123.055l68.3341,0l0,23.7467z M715.09218,1003.6886h-7.41239l-77.24131,-73.84446l0,73.22086h-24.9939l0,-123.8345h7.08819l77.40961,72.97777l0,-72.19827l25.1498,0z M849.77558,1003.065h-82.0533l0,-123.055l80.4943,0l0,23.7467l-56.124,0v22.2438l53.3178,0v23.7467l-53.3178,0v29.5711l57.683,0z M948.61543,966.00257c-3.38938,0.35155 -6.23481,0.58183 -10.71755,0.58183c-7.65244,0 -10.69508,-0.3876 -14.8635,-0.99759v37.47819h-25.3057l0,-123.055h46.717c15.87667,0.06529 28.81055,3.90787 37.29433,10.86786c8.5691,7.02999 13.32017,17.93298 13.32017,30.54854c0,9.38225 -2.39398,17.82267 -6.66033,24.32575c-4.27781,6.52054 -9.10355,10.24684 -15.53701,13.6009l27.13716,43.71195h-28.74392zM961.95537,937.7964c4.91627,-3.75645 6.8637,-8.60615 6.8637,-16.0582c0,-5.99161 -1.27187,-9.96813 -5.14359,-13.16941c-4.03263,-3.33434 -10.22514,-5.18466 -20.78881,-5.12389h-19.8523v39.26481c4.00979,0.61469 7.50415,0.90749 14.7076,0.90749c11.61829,0 19.15071,-1.95248 24.2134,-5.8208z"/></svg>
-        </div>
-      </div>
+  <!-- 08 -->
+  <section id="peers" aria-labelledby="h-peers">
+    <div class="sh"><span class="sn">08</span><h2 class="display" id="h-peers" data-t="h08">What other house builders run.</h2></div>
+    <div class="scroll">
+      <table class="tb">
+        <thead><tr><th scope="col" data-t="tco">Company</th><th scope="col">System</th><th scope="col" data-t="tno">Note</th></tr></thead>
+        <tbody>
+          <tr><td>Genböck Haus, AT</td><td data-t="q1">CAS genesisWorld, with all building projects in it</td><td data-t="q1n">Set up by SOL4, Vienna</td></tr>
+          <tr><td>Baufritz, DE</td><td data-t="q2">CAS genesisWorld from lead to contract, on the phones of the sales agents</td><td data-t="q2n">The building side runs in an industry ERP</td></tr>
+          <tr><td>Town &amp; Country Haus, DE</td><td data-t="q3">Microsoft Dynamics for sales, a Power Apps tool for building projects, Power BI</td><td data-t="q3n">One platform, several apps</td></tr>
+          <tr><td>HusCompagniet, DK</td><td data-t="q4">Microsoft Dynamics as a guided process, from the brochure download to ten years after handover</td><td data-t="q4n">Own client portal on top</td></tr>
+          <tr><td>Newett Homes, UK</td><td data-t="q5">HubSpot, linked to the building software</td><td data-t="q5n">Sales, site and aftercare share the data</td></tr>
+          <tr><td>FingerHaus, DE</td><td>SAP Sales Cloud</td><td data-t="q6n">Hardest parts: acceptance in the field and moving the data</td></tr>
+          <tr><td>SchwörerHaus, DE</td><td data-t="q7">Evalanche for marketing, leadtributor to pass leads to about 100 advisers</td><td data-t="q7n">No classic CRM named</td></tr>
+          <tr><td>GLORIT, AT</td><td>Sellsation</td><td data-t="q8n">Lead distribution and pipeline</td></tr>
+        </tbody>
+      </table>
     </div>
-    <p class="tb"><b>GRIFFNER</b><span data-t="crm">New CRM</span><span data-t="tb10">Decisions</span><span><span data-t="sheet">Sheet</span> 10 / 10</span></p>
-  </div>
-</section>
+    <p class="prose" data-t="q9">Nobody we found, in any country, runs one standard CRM alone from the first call to aftercare. Most use a CRM until the contract and a project or ERP system after it. So who keeps steps 08 to 14 up to date matters as much as the tool.</p>
+  </section>
 
-<nav class="deck" data-ta="nav" aria-label="Slides">
-  <div class="langs" role="group" data-ta="langs" aria-label="Language">
-    <button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
-    <button type="button" data-lang="de" aria-pressed="false" lang="de">DE</button>
-  </div>
-  <div class="pager">
-    <button type="button" id="prev" data-ta="prev" aria-label="Previous slide">←</button>
-    <output id="count" aria-live="polite">01 / 10</output>
-    <button type="button" id="next" data-ta="next" aria-label="Next slide">→</button>
-    <button type="button" id="full" hidden>Full screen</button>
-  </div>
-</nav>
+  <!-- 09 -->
+  <section id="also" aria-labelledby="h-also">
+    <div class="sh"><span class="sn">09</span><h2 class="display" id="h-also" data-t="h09">Also checked, and why not.</h2></div>
+    <dl class="also">
+      <div><dt>Zoho CRM Enterprise<small data-t="x1s">€9,600 a year · €37–49k over three years</small></dt><dd data-t="x1">A strict flow designer at a low price. Out: the lowest ease-of-use and support scores of all, and German support is not confirmed.</dd></div>
+      <div><dt>Pipedrive Premium<small data-t="x2s">€14,160 a year · €47–57k over three years</small></dt><dd data-t="x2">The easiest to learn. Out: a weak planning overview, no set-up from the vendor and no German support listed.</dd></div>
+      <div><dt>Microsoft Dynamics 365 Sales</dt><dd data-t="x3">Sits inside our Microsoft 365 and has the strongest reporting. Out: only with a partner, set-up of about €30,000 to €70,000 and 4 to 6 months.</dd></div>
+      <div><dt>Salesforce</dt><dd data-t="x4">Can do everything. Out: €30,000 to €46,800 a year plus set-up, and it needs its own administrator.</dd></div>
+      <div><dt>Odoo</dt><dd data-t="x5">€6,700 a year and strong planning tools. Out: phone app rated 2.6 of 5, no house builder as a reference, backups also kept in Canada.</dd></div>
+      <div><dt>SuperOffice</dt><dd data-t="x6">Set-up by the vendor and a good app. Out: €22,800 a year and no office or partner in Austria.</dd></div>
+      <div><dt data-t="x7t">Creatio, Coevera, Freshsales, Bitrix24</dt><dd data-t="x7">Out: three-year contracts, few partners near us, no room for exceptions in the flow, or a contract under US law.</dd></div>
+      <div><dt data-t="x8t">About 80 more</dt><dd data-t="x8">From the G2, OMR and Gartner lists. Out: English only, no EU hosting, or made for much bigger or much smaller firms.</dd></div>
+      <div><dt data-t="x9t">House-building ERPs</dt><dd data-t="x9">enventa Construct, i-SOFT and COBUS cover lead to service in one system. Out: they only come as a full replacement of the company software.</dd></div>
+      <div><dt>PROPSTER, Wien</dt><dd data-t="x10">A client portal with online sampling. Not a CRM, but a possible add-on later, so clients can follow their own Journey.</dd></div>
+    </dl>
+  </section>
+
+  <!-- 10 -->
+  <section id="rec" aria-labelledby="h-rec">
+    <div class="sh"><span class="sn">10</span><h2 class="display" id="h-rec" data-t="h10">HubSpot, unless our own build passes.</h2></div>
+    <dl class="recs">
+      <div><dt data-t="e1t">Safe choice</dt><dd data-t="e1"><strong>HubSpot.</strong> The team can use it from the first day, each salesperson sees only their own leads, help comes in German.</dd><dd class="c">€74–91k</dd></div>
+      <div><dt data-t="e2t">Cheapest</dt><dd data-t="e2"><strong>Our own build by Paul</strong>, if a prototype passes the same test as the vendors and the three conditions in point 07 hold.</dd><dd class="c">€5–20k</dd></div>
+      <div><dt data-t="e3t">Also possible</dt><dd data-t="e3"><strong>CAS</strong> if we want what Genböck and Baufritz run. <strong>monday</strong> if salespeople may see each other’s leads, or if its top plan is quoted below about €15,000 a year.</dd><dd class="c">€25–83k</dd></div>
+      <div><dt data-t="e4t">Either way</dt><dd data-t="e4">The Cockpit gets a planning page that reads the CRM: clients per Journey step, factory weeks, payments due and the sales forecast.</dd><dd class="c"></dd></div>
+    </dl>
+  </section>
+
+  <!-- 11 -->
+  <section id="ask" aria-labelledby="h-ask">
+    <div class="sh"><span class="sn">11</span><h2 class="display" id="h-ask" data-t="h11">Four questions for you.</h2></div>
+    <ol class="dec">
+      <li><div><h3 data-t="a1h">May the salespeople see each other’s leads?</h3><p data-t="a1p">If yes, monday’s cheaper plan is enough. If no, monday needs its top plan and the price gap to the others shrinks.</p></div></li>
+      <li><div><h3 data-t="a2h">Who keeps steps 08 to 14 up to date?</h3><p data-t="a2p">Sales or the project managers. Every extra person needs a seat.</p></div></li>
+      <li><div><h3 data-t="a3h">Where do contracts, factory weeks and invoices live today?</h3><p data-t="a3p">The CRM should read from that system or feed it, so nobody types things twice.</p></div></li>
+      <li><div><h3 data-t="a4h">May the sales team’s daily tool run on Paul?</h3><p data-t="a4p">Only matters for our own build, and only with a second person or an IT partner who can take over.</p></div></li>
+    </ol>
+    <div class="cond">
+      <h3 data-t="nx0">Next step</h3>
+      <p data-t="nx1">Demos with three test clients: a standard one, one who brings their own architect (steps 04 and 05 skipped), and one on a slope with cellar and pool (extra steps). Each vendor sends a written quote for 20 users with set-up. A prototype of our own build takes the same test, with made-up data. Then we decide together.</p>
+    </div>
+  </section>
+
+  <!-- Notes -->
+  <section id="notes" aria-labelledby="h-notes">
+    <h2 class="display" id="h-notes" data-t="hn">Notes and sources.</h2>
+    <ul class="src">
+      <li data-t="s1">Prices per user and month, yearly billing, without VAT, for 20 users. Read on 1 December 2026 from the vendors’ own price pages.</li>
+      <li data-t="s2">Set-up costs and set-up times are estimates. No vendor publishes them; the quotes and demos replace them.</li>
+      <li data-t="s3">CAS publishes no list price. €39.90 and €66.90 come from its Austrian partner saldo.at. CAS also runs a lower offer price on a 24-month term; the costs here use the normal price.</li>
+      <li data-t="s4">monday’s top plan has no public price; €13,000–18,000 a year is an estimate from one published quote. HubSpot lists Core seats at 50 US dollars; the euro price has to come with the quote.</li>
+      <li data-t="s5">Ratings from vendor pages, OMR Reviews, G2, the app stores and the references, read on 1 December 2026.</li>
+      <li data-t="s6">Our own build: Cockpit figures from its code history since 20 November 2026. Cloudflare prices from its own pages. Build times and outside costs are Paul’s estimates from the Cockpit’s pace.</li>
+      <li data-t="s7">References: CAS case studies for Genböck Haus and Baufritz, adesso for Town &amp; Country Haus, All for One for FingerHaus, Evalanche for SchwörerHaus, NNIT for HusCompagniet, The Access Group for Newett Homes, sellsation.com for GLORIT.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p><b>GRIFFNER</b> · <span data-t="ft">Prepared by Paul Borlovan, Marketing, 1 December 2026.</span><span class="geo">Griffen / AT / 46.70 N / 14.73 E</span></p>
+    <div class="mark" role="img" aria-label="GRIFFNER">
+      <span class="field"></span>
+      <svg viewBox="0 878.45 1000 127.11" aria-hidden="true" focusable="false"><path fill="currentColor" d="M25.6175,943.7201c0,11.20975 3.53369,20.21351 10.65137,27.03844c7.15581,6.86148 17.16066,10.74236 30.87103,10.74236c4.96815,0 8.50697,-0.8061 12.3691,-1.96933l0,-42.46217h24.9939l0,57.77744l-1.226,0.90146c-6.02352,4.42902 -21.12992,9.8111 -36.9165,9.8111c-20.21738,0 -37.18365,-6.8534 -48.50981,-17.79528c-11.35724,-10.9719 -17.85059,-26.86115 -17.85059,-44.04402c0,-18.28634 7.01257,-35.0372 19.08935,-46.58802c12.04754,-11.52285 29.94264,-18.68108 51.01265,-18.68108c13.2843,0 26.20787,3.04911 33.95395,7.42282l1.53825,0.86855l0,25.04651l-4.45708,-2.28646c-7.71088,-3.95564 -19.01914,-7.46063 -30.09972,-7.46063c-14.73455,0 -25.71753,4.16415 -33.58926,11.64783c-7.83912,7.45268 -11.83064,17.42693 -11.83064,30.03047z M205.21355,966.00257c-3.38938,0.35155 -6.23481,0.58183 -10.71755,0.58183c-7.65244,0 -10.69508,-0.3876 -14.8635,-0.99759v37.47819h-25.3057l0,-123.055h46.717c15.87667,0.06529 28.81055,3.90787 37.29433,10.86786c8.5691,7.02999 13.32017,17.93298 13.32017,30.54854c0,9.38225 -2.39398,17.82267 -6.66033,24.32575c-4.27781,6.52054 -9.10355,10.24684 -15.53701,13.6009l27.13716,43.71195h-28.74392zM218.55349,937.7964c4.91627,-3.75645 6.8637,-8.60615 6.8637,-16.0582c0,-5.99161 -1.27187,-9.96813 -5.14359,-13.16941c-4.03263,-3.33434 -10.22514,-5.18466 -20.78881,-5.12389h-19.8523v39.26481c4.00979,0.61469 7.50415,0.90749 14.7076,0.90749c11.61829,0 19.15071,-1.95248 24.2134,-5.8208z M324.29349,880.01l0,123.055h-24.9939v-123.055z M402.85289,903.7567v22.2438l41.1576,0l0,23.7467l-41.1576,0v53.3178h-25.3057l0,-123.055l68.3341,0l0,23.7467z M516.80159,903.7567v22.2438l41.1576,0l0,23.7467l-41.1576,0v53.3178h-25.3057l0,-123.055l68.3341,0l0,23.7467z M715.09218,1003.6886h-7.41239l-77.24131,-73.84446l0,73.22086h-24.9939l0,-123.8345h7.08819l77.40961,72.97777l0,-72.19827l25.1498,0z M849.77558,1003.065h-82.0533l0,-123.055l80.4943,0l0,23.7467l-56.124,0v22.2438l53.3178,0v23.7467l-53.3178,0v29.5711l57.683,0z M948.61543,966.00257c-3.38938,0.35155 -6.23481,0.58183 -10.71755,0.58183c-7.65244,0 -10.69508,-0.3876 -14.8635,-0.99759v37.47819h-25.3057l0,-123.055h46.717c15.87667,0.06529 28.81055,3.90787 37.29433,10.86786c8.5691,7.02999 13.32017,17.93298 13.32017,30.54854c0,9.38225 -2.39398,17.82267 -6.66033,24.32575c-4.27781,6.52054 -9.10355,10.24684 -15.53701,13.6009l27.13716,43.71195h-28.74392zM961.95537,937.7964c4.91627,-3.75645 6.8637,-8.60615 6.8637,-16.0582c0,-5.99161 -1.27187,-9.96813 -5.14359,-13.16941c-4.03263,-3.33434 -10.22514,-5.18466 -20.78881,-5.12389h-19.8523v39.26481c4.00979,0.61469 7.50415,0.90749 14.7076,0.90749c11.61829,0 19.15071,-1.95248 24.2134,-5.8208z"/></svg>
+    </div>
+  </footer>
+</div>
 
 <script>
 (() => {
   /* German text; English stays in the markup and is read back from it. */
   const DE = {
-    k1: 'Für Hannes · Neues CRM',
-    h1: 'Ein System vom ersten Anruf bis zur Übergabe.',
-    lede: 'Sellsation ist nicht mehr im Einsatz. Ich habe mehr als 150 Produkte geprüft und auch, ob wir selbst bauen. Vier Optionen sind übrig, und vor der Entscheidung am 18. Dezember brauche ich vier Antworten von dir.',
+    eye: 'Für Hannes · Neues CRM · Paul Borlovan · 1. Dezember 2026',
+    h1: 'Ein System, vom ersten Anruf bis zur Übergabe.',
+    lede: 'Sellsation ist nicht mehr im Einsatz, GRIFFNER braucht also ein neues CRM. Geprüft wurden mehr als 150 Produkte und die Möglichkeit, selbst zu bauen. Vier Optionen sind übrig. Hier steht, was uns jede bringt, was sie kostet, wie lange die Einführung dauert, und die vier Fragen, die nur du beantworten kannst.',
     f1: 'Optionen übrig: HubSpot, CAS, monday, Eigenbau',
-    f2: 'über drei Jahre für 20 Nutzer, vom günstigsten bis zum teuersten',
-    f3b: '18. Dez.',
-    f3: 'Entscheidung, nach den Demos',
-    crm: 'Neues CRM',
-    date: '1. Dezember 2026',
-    sheet: 'Blatt',
-    k2: 'Was wir brauchen',
-    h2: 'Vier Dinge, die es können muss.',
-    r1h: 'Der Journey folgen',
-    r1p: 'Unsere 14 Schritte sind der Standard. Manche Kunden überspringen einen Schritt, manche brauchen zusätzliche.',
-    r2h: 'Zeigen, wo jeder Kunde steht',
-    r2p: 'Eine Übersicht, um Produktion, Geld und Verkauf vorauszuplanen.',
-    r3h: 'Für 17 Personen funktionieren',
-    r3p: 'Innendienst (2) und 15 Personen im Verkauf, am Handy oder Laptop. Alle sehen ihre Anfragen und melden den Status.',
-    r4h: 'Hilfe vom Anbieter',
-    r4p: 'Einschulung, Einrichtung und Support vom Anbieter. Ablauf und Ansichten gestalten wir selbst.',
-    tb2: 'Anforderungen',
-    k3: 'Der Ablauf',
-    h3: 'Die Journey wird zur Pipeline.',
-    lead: 'Anfrage',
-    leadsub: 'vor der Journey',
-    new: 'Neue Anfrage',
-    qual: 'Qualifiziert',
-    jnote: 'Jeder Schritt ist eine Stufe. Ein Schritt kann mit Begründung übersprungen werden, ein zusätzlicher Schritt ist eine Aufgabe in einer Stufe. Die gelben Schritte tragen die Termine, mit denen wir planen: Auftrag, Produktionsfreigabe, Montage, Übergabe.',
-    tb3: 'Journey als Pipeline',
-    k4: 'Die engere Wahl',
-    h4: '150 geprüft. Vier übrig.',
-    o1r: 'Beste Kauflösung',
-    o1p: 'Am einfachsten für 15 Personen im Verkauf. Jede sieht nur die eigenen Anfragen. Einschulung und Support auf Deutsch, Meta und Google eingebaut.',
-    y20: 'drei Jahre, 20 Nutzer',
-    o2r: 'Was Mitbewerber nutzen',
-    o2p: 'Genböck Haus und Baufritz arbeiten damit. SOL4 in Wien baut die Journey für uns. Langsamster Start, 3 bis 5 Monate.',
-    o2c: 'drei Jahre, Module und Einrichtung offen',
-    o3r: 'Günstigste Kauflösung',
-    o3p: 'Die Journey passt gut hinein. In diesem Tarif sieht jede Person im Verkauf alle Anfragen, Support nur auf Englisch.',
-    o4r: 'Am günstigsten',
-    o4h: 'Eigenbau mit Claude',
-    o4p: 'Ein Verkaufsteil in unserem Marketing-Cockpit. Passt genau, hängt aber an mir.',
-    o4c: 'drei Jahre, plus meine Zeit',
-    o5: 'Zoho und Pipedrive sind nach der ersten Runde ausgeschieden: weniger Hilfe vom Anbieter und eine schwächere Planungsübersicht.',
-    tb4: 'Engere Wahl',
-    k5: 'Gemessen an den vier Punkten',
-    h5: 'Im Vergleich.',
-    mx0: 'Wie gut es das kann',
-    own: 'Eigenbau',
-    mx1: 'Ablauf nach der Journey',
-    mx2: 'Übersicht für die Planung',
-    mx3: 'Verkauf am Handy',
-    mx4: 'Einschulung und Support',
-    mx6: 'Läuft, wenn ich weg bin',
+    f2: 'über drei Jahre für 20 Nutzer, von günstig bis teuer',
+    f3: 'Wochen Einführung, von der schnellsten bis zur langsamsten',
+    toch: 'Inhalt',
+    c0: 'Die kurze Antwort',
+    c1: 'Was es können muss',
+    c2: 'Die Journey als Pipeline',
+    c3: 'Die vier Optionen',
+    c4: 'Im Vergleich',
+    c5: 'Kosten über drei Jahre',
+    c6: 'Dauer der Einführung',
+    c7: 'Selbst bauen',
+    c8: 'Was andere nutzen',
+    c9: 'Auch geprüft',
+    c10: 'Empfehlung',
+    c11: 'Fragen an dich',
+    hs: 'Die kurze Antwort.',
+    r1: 'Beste Kauflösung',
+    p1: 'Das einfachste leistungsfähige Werkzeug für 15 Personen im Verkauf. Einschulung und Support auf Deutsch von HubSpot, Meta und Google eingebaut.',
+    p1c: '€74–91k · 6–10 Wochen',
+    r2: 'Was Mitbewerber nutzen',
+    p2: 'Genböck Haus und Baufritz arbeiten damit. SOL4 in Wien baut die Journey für uns. Der langsamste Start.',
+    p2c: '€44–83k · 3–5 Monate',
+    r3: 'Günstigste Kauflösung',
+    p3: 'Die Journey passt gut hinein. In diesem Tarif sieht jede Person im Verkauf alle Anfragen, Support nur auf Englisch.',
+    p3c: '€25–35k · 2–6 Wochen',
+    r4: 'Am günstigsten',
+    p4h: 'Eigenbau von Paul Borlovan',
+    p4: 'Ein Verkaufsteil im Marketing-Cockpit, das Paul mit Claude gebaut hat. Passt genau, aber kein Anbieter steht dahinter.',
+    p4c: '€5–20k · 3–4 Wochen',
+    verdict: 'Empfehlung: HubSpot, außer der Eigenbau besteht denselben Test und die drei Bedingungen aus Punkt 07 sind erfüllt.',
+    h01: 'Was es können muss.',
+    n1h: 'Der Journey folgen',
+    n1p: 'Unsere 14 Schritte sind der Standard. Manche Kunden überspringen einen Schritt, manche brauchen zusätzliche.',
+    n2h: 'Zeigen, wo jeder Kunde steht',
+    n2p: 'Eine Übersicht, um Produktion, Geld und Verkauf vorauszuplanen.',
+    n3h: 'Für 17 Personen funktionieren',
+    n3p: 'Innendienst (2) und 15 Personen im Verkauf, am Handy oder Laptop, die ihre Anfragen sehen und den Status melden. Alle Preise gelten für 20 Nutzer, damit auch Geschäftsführung und Marketing hineinsehen.',
+    n4h: 'Mit Hilfe vom Anbieter',
+    n4p: 'Ablauf und Ansichten gestalten wir selbst, mit Einschulung, Einrichtung und Support vom Anbieter.',
+    n5: 'Bei jedem Produkt zusätzlich geprüft: Daten in der EU, deutsche Oberfläche, unsere Website-Formulare, Meta-Lead-Formulare, Rückmeldung an Google Ads, Outlook.',
+    h02: 'Die Journey wird zur Pipeline.',
+    j0: 'Jeder Journey-Schritt ist eine Stufe. Ein Schritt kann mit Begründung übersprungen werden, ein zusätzlicher Schritt ist eine Aufgabe in einer Stufe, und ein Feld ist nur Pflicht, wenn sein Schritt vorkommt. Davor liegen zwei Anfrage-Stufen, danach folgt Besser leben.',
+    jl: 'Vor der Journey',
+    jls: 'Anfrage',
+    jn: 'Neue Anfrage',
+    jq: 'Qualifiziert',
+    j1: 'Die gelben Schritte tragen die Termine, mit denen wir planen: Auftrag (07), Produktionsfreigabe (12), Montage (13), Übergabe (14).',
+    ja: 'Verkauf',
+    jap: 'Kunden je Schritt von 01 bis 07, und welche Aufträge in welchem Monat fällig sind.',
+    jb: 'Geld',
+    jbp: 'Der Auftragswert bei Schritt 07 und Zahlungstermine an den späteren Schritten.',
+    jc: 'Produktion',
+    jcp: 'Freigaben bei Schritt 12 füllen die Fertigungswochen, Schritt 13 die Montagewochen.',
+    h03: 'Die vier Optionen: was wir bekommen, was es kostet.',
+    o0: 'Pro Nutzer und Monat, jährliche Abrechnung, ohne USt., 20 Nutzer. Einrichtungskosten und Einführungszeiten sind Schätzungen, bis die Angebote da sind.',
+    aw: 'Das bekannteste Komplett-CRM, mit Marketing und Verkauf an einem Ort.',
+    pum: 'pro Nutzer und Monat',
+    ay: '€21.600',
+    py: 'pro Jahr',
+    as: '€1.470 + <span class="nw">€8–25k</span>',
+    ass: 'Einrichtung: Onboarding von HubSpot, fix, plus Partner',
+    p3y: 'drei Jahre',
+    at: '6–10 Wochen',
+    pst: 'Einführung',
+    get: 'Was wir bekommen',
+    kj: 'Ablauf nach Journey',
+    ko: 'Übersicht',
+    kp: 'Am Handy',
+    kh: 'Hilfe vom Anbieter',
     strong: 'Stark',
     fair: 'Mittel',
     weak: 'Schwach',
-    mxnote: 'Aus Anbieterseiten, Bewertungen und Referenzen. Die Demos bestätigen oder korrigieren das.',
-    tb5: 'Vergleich',
-    k6: 'Kosten',
-    h6: 'Drei Jahre, 20 Nutzer.',
+    a1: 'Zwei Pipelines, Besser planen und Besser bauen, mit Regeln, welche Schritte übersprungen werden dürfen und welche Felder bei welchem Schritt Pflicht sind. Keine Checkliste pro Schritt.',
+    a2: 'Dashboards und Prognose. Jedes Datum und jeder Betrag kann ein Feld sein, so stehen Fertigungswochen und Zahlungen in einem Bericht.',
+    a3: 'Die am besten bewertete App der vier. Jede Person im Verkauf sieht nur die eigenen Anfragen. Offline nur eingeschränkt.',
+    a4: 'Onboarding durch HubSpot ist Teil des Vertrags. Support per Mail und Telefon, auch auf Deutsch. 28 Partner in Österreich.',
+    a5: 'Meta-Lead-Formulare und Rückmeldung an Google Ads sind eingebaut. Daten in Deutschland gehostet.',
+    good: 'Gut',
+    watch: 'Achtung',
+    ag: 'Das Team kann ab dem ersten Tag damit arbeiten, und Marketing hängt sich ohne Zusatzaufwand an.',
+    ab: 'Der höchste Lizenzpreis. Keine Kündigung oder Verkleinerung während der Laufzeit, und die Verlängerung kann auf Listenpreis steigen. Günstigere Core-Lizenzen für den Verkauf könnten das Jahr auf etwa €13.500–14.400 senken; den Euro-Preis muss das Angebot bestätigen.',
+    bh: 'CAS genesisWorld, mit SOL4 Wien',
+    bw: 'Ein deutsches CRM für den Mittelstand, von einem Partner nach Maß eingerichtet. Genböck Haus, Baufritz und Regnauer arbeiten damit.',
+    bu: '€39,90–66,90',
+    bus: 'pro Nutzer und Monat, Module extra',
+    by: '€9.600–16.100',
+    bss: 'Einrichtung durch SOL4',
+    bt: '3–5 Monate',
+    b1: 'Eigene Felder, Formulare und automatische Schritte vom ersten Kontakt bis zum Bauprojekt. Genböck Haus führt alle Bauprojekte darin.',
+    b2: 'Berichts-Cockpits und Prognosen für die Geschäftsführung, wie bei Baufritz.',
+    b3: 'Die App funktioniert offline und hält ein, wer was sehen darf. Bewertungen nennen das System aufwendig zu lernen.',
+    b4: 'SOL4 in Wien richtet ein, schult und betreut auf Deutsch. Dasselbe haben sie für Genböck Haus gemacht.',
+    b5: 'Meta und Google brauchen eigene Anbindungen, gebaut vom Partner.',
+    bg: 'Das, womit unsere direkten Mitbewerber arbeiten, mit einem Partner, der es für uns baut. Gehostet in Deutschland oder auf eigenem Server.',
+    bb: 'Modulpreise sind nicht öffentlich. Der langsamste Start der vier.',
+    cw: 'Die Verkaufsversion von monday.com: Boards, Status und Zeitleisten, die wir selbst bauen.',
+    cy: '€6.720',
+    css: 'Einrichtung durch einen Partner',
+    ct: '2–6 Wochen',
+    c1x: 'Die 14 Schritte als Status, zusätzliche Schritte als Unterpunkte, und ein Feld kann erst bei seinem Schritt Pflicht sein. Nach dem Auftrag wandert jedes Haus auf ein Projekt-Board mit Zeitleiste.',
+    c2x: 'Boards, Zeitleisten und Gantt-Ansichten, Prognose und Dashboards über bis zu 20 Boards.',
+    c3x: 'Eine gut bewertete App, die offline funktioniert. In diesem Tarif sieht jede Person im Verkauf alle Anfragen, nicht nur die eigenen.',
+    c4x: 'Support rund um die Uhr, auf Englisch. Das eigene Einrichtungspaket von monday kostet €10.500. Partner in Deutschland und der Schweiz, keiner in Österreich.',
+    c5x: 'Meta-Lead-Formulare lassen sich direkt verbinden. Website-Formulare und Google Ads brauchen Verbindungen, die wir einrichten.',
+    cg: 'Die günstigste Kauflösung und am schnellsten eingerichtet.',
+    cb: 'Dass jede Person im Verkauf nur die eigenen Anfragen sieht, und Daten nur in der EU, gibt es erst im teuersten Tarif. Dessen Preis gibt es nur auf Anfrage; unsere Schätzung ist €13.000–18.000 pro Jahr.',
+    dh: 'Eigenes CRM, gebaut von Paul Borlovan mit Claude',
+    dw: 'Ein Verkaufsteil im Marketing-Cockpit, gebaut so, wie Paul das Cockpit gebaut hat: bisher rund 100 Änderungen, 15.400 Zeilen Code und rund 170 automatische Tests.',
+    dys: 'Hosting pro Jahr',
+    ds: 'Paul',
+    dss: 'baut es, plus externe Sicherheitsprüfung',
+    dt: '3–4 Wochen',
+    dts: 'bis zum Anfrageteil, ganze Journey 2–3 Monate',
+    d1: 'Genau unsere 14 Schritte. Einen Schritt überspringen oder hinzufügen ist eine Regel, die wir schreiben, und eine Änderung ist am selben Tag live.',
+    d2: 'Die Planungsansicht liegt im Cockpit neben Anfragen, Werbung und Budget. Fertigungswochen und Zahlungen brauchen Daten von dort, wo die Verträge heute liegen, wie bei jedem CRM.',
+    d3: 'Das Cockpit funktioniert schon am Handy, vom Home-Bildschirm aus. Keine App aus dem Store und kein Offline-Betrieb. Nur eigene Anfragen ist eine Regel, die wir schreiben und gut testen müssen.',
+    d4: 'Es gibt keinen Anbieter. Einschulung, Training und Support kommen von Paul, mit Claude.',
+    d5: 'Website-Formulare und die Rückmeldung an Google Ads und Meta sind schon gebaut und warten auf ein CRM.',
+    dg: 'Mit Abstand am günstigsten und passt genau. Die Daten bleiben in unserer eigenen EU-Datenbank.',
+    db: 'Es hängt an Paul, der das Marketing leitet, nicht die IT. Mit Namen, Kontaktdaten und Auftragswerten darin werden Backups, Zugriffsprotokoll, Löschregeln und eine externe Sicherheitsprüfung unsere Aufgabe. Outlook ist nicht angebunden.',
+    h04: 'Im Vergleich.',
+    mx0: 'Wie gut es das kann',
+    own: 'Eigenbau',
+    mx1: 'Ablauf nach Journey',
+    mx2: 'Übersicht für die Planung',
+    mx3: 'Verkauf am Handy',
+    mx4: 'Einschulung und Support',
+    mx5: 'Preis',
+    mx6: 'Tempo der Einführung',
+    mx7: 'Läuft, wenn Paul weg ist',
+    mxn: 'Aus Anbieterseiten, Bewertungen und Referenzen. Die Demos bestätigen oder korrigieren das.',
+    mxs: 'Bei den vier Punkten liegen HubSpot und CAS vorn, monday einen Schritt dahinter, zu einem Drittel des Preises. Der Eigenbau passt am besten und kostet am wenigsten, ist aber dort am schwächsten, wo sonst ein Anbieter die Last trägt: bei der Hilfe und beim Betrieb, wenn Paul weg ist.',
+    h05: 'Kosten über drei Jahre, 20 Nutzer.',
     own2: 'Eigenbau',
-    mytime: 'plus meine Zeit',
+    inh: 'intern gebaut von Paul',
     ssub: 'zum Vergleich, Listenpreis',
-    from: 'Ab',
-    upto: 'Bis zu, mit größerem Tarif und höherer Einrichtung',
-    cnote: 'Lizenzen laut den Preisseiten der Anbieter am 1. Dezember, ohne USt. Einrichtungskosten sind Schätzungen, bis die Angebote da sind.',
-    k7: 'Die vierte Option',
-    h7: 'Wir könnten es selbst bauen.',
-    n1b: '12 Tage',
-    n1: 'für unser Marketing-Cockpit, gebaut mit Claude, ohne Programmierer. Login, Personenliste, EU-Datenbank, tägliche Mail-Berichte und Handy-Ansicht laufen schon.',
-    n2: 'an Lizenzen. Die Gratis-Tarife reichen, der Login ist für bis zu 50 Personen kostenlos.',
-    n3: 'Person, an der es hängt: ich. Kein Anbieter hebt ab, wenn 15 Leute im Verkauf nicht arbeiten können.',
-    c0: 'Das geht nur, wenn',
-    c1: 'du zustimmst, dass das tägliche Werkzeug des Verkaufs an mir hängt.',
-    c2: 'eine zweite Person oder ein IT-Partner übernehmen kann.',
-    c3: 'eine externe Sicherheitsprüfung bestanden ist, bevor echte Kundendaten hineinkommen.',
-    c4: 'Anfrageteil in etwa 3 bis 4 Wochen, die ganze Journey in 2 bis 3 Monaten. Meine Schätzung.',
-    k8: 'Meine Empfehlung',
-    h8: 'HubSpot, außer der Eigenbau besteht.',
+    lga: 'Lizenzen, günstigster Fall',
+    lgb: 'Einrichtung, niedrigste Schätzung',
+    lgc: 'Bis zu, mit größerem Tarif und höherer Einrichtung',
+    cn: 'Lizenzen laut den Preisseiten der Anbieter am 1. Dezember 2026, ohne USt. Einrichtungskosten sind Schätzungen, bis die Angebote da sind. Beim Eigenbau decken die drei Jahre eine externe Sicherheitsprüfung, einen Entwickler auf Abruf und das Hosting. Der öffentliche Listenpreis von Sellsation ist €90–100 pro Nutzer und Monat; unser Vertrag kann abweichen.',
+    h06: 'Dauer der Einführung.',
+    t0: 'Vom Start der Einrichtung, bis der Verkauf damit arbeitet.',
+    tl: 'der Anfrageteil',
+    tw: 'die ganze Journey',
+    tm: '2–3 Monate',
+    tc: 'mit SOL4',
+    wk24: '24 Wochen',
+    lfr: 'Frühestens',
+    lup: 'Spätestens',
+    tn: 'Schätzungen aus Anbieterseiten und Partner-Referenzen. Demos und Angebote bestätigen sie. Wer die Schritte 08 bis 14 pflegt, kann die Dauer bei jeder Option ändern.',
+    h07: 'Selbst bauen.',
+    w0: 'Paul Borlovan hat unser Marketing-Cockpit mit Claude gebaut, ohne Programmierer. Das CRM entstünde genauso, als Verkaufsteil im Cockpit.',
+    w1b: '12 Tage',
+    w1: 'von der ersten Zeile des Cockpits bis zu dem, was heute läuft: Login per Mail-Code, Personenliste mit drei Stufen, Datenbank in der EU, tägliche Mail-Berichte, Handy-Ansicht.',
+    w2: 'an Lizenzen. Die Gratis-Tarife von Cloudflare tragen das Cockpit, der Login ist für bis zu 50 Personen kostenlos, der bezahlte Tarif beginnt bei $5 im Monat.',
+    w3: 'Person, an der es hängt: Paul. Kein Anbieter hebt ab, wenn 15 Leute im Verkauf nicht arbeiten können.',
+    k0: 'Die richtige Wahl nur, wenn',
+    k1: 'die Geschäftsführung zustimmt, dass das tägliche Werkzeug des Verkaufs an Paul hängt,',
+    k2: 'eine zweite Person oder ein IT-Partner übernehmen kann,',
+    k3: 'eine externe Sicherheitsprüfung bestanden ist, bevor echte Kundendaten hineinkommen.',
+    k4: 'Eine Agentur würde für so ein CRM über drei Jahre etwa €70.000 bis €165.000 verlangen. Wenn die Bedingungen nicht halten, kaufen wir, und das Cockpit bekommt trotzdem eine Planungsseite, die das CRM liest.',
+    h08: 'Was andere Hausbauer nutzen.',
+    tco: 'Unternehmen',
+    tno: 'Anmerkung',
+    q1: 'CAS genesisWorld, mit allen Bauprojekten darin',
+    q1n: 'Eingerichtet von SOL4, Wien',
+    q2: 'CAS genesisWorld von der Anfrage bis zum Auftrag, auf den Handys der Verkäufer',
+    q2n: 'Die Bauseite läuft in einem Branchen-ERP',
+    q3: 'Microsoft Dynamics für den Verkauf, ein Power-Apps-Werkzeug für Bauprojekte, Power BI',
+    q3n: 'Eine Plattform, mehrere Apps',
+    q4: 'Microsoft Dynamics als geführter Ablauf, vom Prospekt-Download bis zehn Jahre nach der Übergabe',
+    q4n: 'Eigenes Kundenportal darauf',
+    q5: 'HubSpot, verbunden mit der Bau-Software',
+    q5n: 'Verkauf, Baustelle und Kundendienst teilen die Daten',
+    q6n: 'Am schwierigsten: Akzeptanz im Außendienst und der Datenumzug',
+    q7: 'Evalanche fürs Marketing, leadtributor verteilt Anfragen an rund 100 Berater',
+    q7n: 'Kein klassisches CRM genannt',
+    q8n: 'Anfrageverteilung und Pipeline',
+    q9: 'Wir haben niemanden gefunden, in keinem Land, der ein Standard-CRM allein vom ersten Anruf bis zum Kundendienst nutzt. Die meisten nutzen ein CRM bis zum Auftrag und danach ein Projekt- oder ERP-System. Wer die Schritte 08 bis 14 pflegt, ist deshalb so wichtig wie das Werkzeug.',
+    h09: 'Auch geprüft, und warum nicht.',
+    x1s: '€9.600 pro Jahr · €37–49k über drei Jahre',
+    x1: 'Ein strenger Ablauf-Designer zu einem niedrigen Preis. Raus: die schwächsten Bewertungen bei Bedienung und Support, und deutscher Support ist nicht bestätigt.',
+    x2s: '€14.160 pro Jahr · €47–57k über drei Jahre',
+    x2: 'Am leichtesten zu lernen. Raus: schwache Planungsübersicht, keine Einrichtung vom Anbieter und kein deutscher Support angegeben.',
+    x3: 'Läuft in unserem Microsoft 365 und hat die stärksten Berichte. Raus: nur mit Partner, Einrichtung etwa €30.000 bis €70.000 und 4 bis 6 Monate.',
+    x4: 'Kann alles. Raus: €30.000 bis €46.800 pro Jahr plus Einrichtung, und es braucht einen eigenen Administrator.',
+    x5: '€6.700 pro Jahr und starke Planungswerkzeuge. Raus: Handy-App mit 2,6 von 5 bewertet, kein Hausbauer als Referenz, Backups auch in Kanada.',
+    x6: 'Einrichtung durch den Anbieter und eine gute App. Raus: €22.800 pro Jahr und kein Büro oder Partner in Österreich.',
+    x7t: 'Creatio, Coevera, Freshsales, Bitrix24',
+    x7: 'Raus: Verträge über drei Jahre, wenige Partner in unserer Nähe, kein Platz für Ausnahmen im Ablauf, oder ein Vertrag nach US-Recht.',
+    x8t: 'Rund 80 weitere',
+    x8: 'Aus den Listen von G2, OMR und Gartner. Raus: nur Englisch, kein Hosting in der EU, oder für viel größere oder viel kleinere Firmen gemacht.',
+    x9t: 'Hausbau-ERPs',
+    x9: 'enventa Construct, i-SOFT und COBUS decken Anfrage bis Kundendienst in einem System ab. Raus: nur als kompletter Ersatz der Firmensoftware.',
+    x10: 'Ein Kundenportal mit Online-Bemusterung. Kein CRM, aber eine mögliche Ergänzung später, damit Kunden ihre eigene Journey verfolgen.',
+    h10: 'HubSpot, außer der Eigenbau besteht.',
     e1t: 'Sichere Wahl',
-    e1: '<strong>HubSpot.</strong> Das Team kann ab dem ersten Tag damit arbeiten, jede Person im Verkauf sieht nur ihre Anfragen, Hilfe gibt es auf Deutsch.',
+    e1: '<strong>HubSpot.</strong> Das Team kann ab dem ersten Tag damit arbeiten, jede Person im Verkauf sieht nur die eigenen Anfragen, Hilfe gibt es auf Deutsch.',
     e2t: 'Am günstigsten',
-    e2: '<strong>Eigenbau</strong>, wenn der Prototyp denselben Test besteht und die drei Bedingungen erfüllt sind.',
+    e2: '<strong>Eigenbau von Paul</strong>, wenn ein Prototyp denselben Test wie die Anbieter besteht und die drei Bedingungen aus Punkt 07 erfüllt sind.',
     e3t: 'Auch möglich',
-    e3: '<strong>CAS</strong>, wenn wir das wollen, womit Genböck und Baufritz arbeiten. <strong>monday</strong> nur, wenn der Verkauf die Anfragen der anderen sehen darf.',
-    tb8: 'Empfehlung',
-    k9: 'Zeitplan',
-    h9: 'Drei Wochen bis zur Entscheidung.',
-    d1: 'Diese Woche',
-    d1t: 'Demo-Anfragen gehen an HubSpot, an SOL4 für CAS und an monday.',
-    d2: '7. – 17. Dez.',
-    d2t: 'Demos mit drei Testkunden: ein Standardkunde, einer mit eigenem Architekten (04 und 05 entfallen), einer am Hang mit Keller und Pool (zusätzliche Schritte). Unser Prototyp macht denselben Test, mit erfundenen Daten.',
-    d3: 'Fr 18. Dez.',
-    d3t: 'Entscheidung. Am selben Tag endet die CAS-Preisaktion.',
-    d4: 'Jänner',
-    d4t: 'Vertrag und Einrichtung, oder der Eigenbau startet.',
-    d5t: 'HubSpot oder monday nach 2 bis 10 Wochen, CAS nach 3 bis 5 Monaten, der Anfrageteil im Eigenbau nach 3 bis 4 Wochen. Schätzungen.',
-    k10: 'Bis 18. Dezember',
-    h10: 'Was ich von dir brauche.',
+    e3: '<strong>CAS</strong>, wenn wir das wollen, womit Genböck und Baufritz arbeiten. <strong>monday</strong>, wenn der Verkauf die Anfragen der anderen sehen darf, oder wenn der teuerste Tarif unter etwa €15.000 pro Jahr angeboten wird.',
+    e4t: 'In jedem Fall',
+    e4: 'Das Cockpit bekommt eine Planungsseite, die das CRM liest: Kunden je Journey-Schritt, Fertigungswochen, fällige Zahlungen und die Verkaufsprognose.',
+    h11: 'Vier Fragen an dich.',
     a1h: 'Darf der Verkauf die Anfragen der anderen sehen?',
-    a1p: 'Wenn ja, reicht bei monday der günstige Tarif. Wenn nein, braucht monday den teuersten Tarif.',
+    a1p: 'Wenn ja, reicht bei monday der günstigere Tarif. Wenn nein, braucht monday den teuersten Tarif, und der Preisabstand zu den anderen schrumpft.',
     a2h: 'Wer pflegt die Schritte 08 bis 14?',
     a2p: 'Der Verkauf oder die Projektleitung. Jede weitere Person braucht eine Lizenz.',
     a3h: 'Wo liegen heute Verträge, Fertigungswochen und Rechnungen?',
-    a3p: 'Das CRM soll von dort lesen, damit niemand doppelt tippt.',
-    a4h: 'Darf das Verkaufswerkzeug an mir hängen?',
-    a4p: 'Nur für den Eigenbau, und nur mit einer zweiten Person, die übernehmen kann.',
-    more: 'Alle sechs Varianten, die Quellen und was noch offen ist: <a href="/griffner-concepts-preview/crm/comparison/">ganzer Vergleich</a> (Englisch).',
-    tb10: 'Entscheidungen'
+    a3p: 'Das CRM soll aus diesem System lesen oder es befüllen, damit niemand doppelt tippt.',
+    a4h: 'Darf das tägliche Werkzeug des Verkaufs an Paul hängen?',
+    a4p: 'Nur wichtig für den Eigenbau, und nur mit einer zweiten Person oder einem IT-Partner, die übernehmen können.',
+    nx0: 'Nächster Schritt',
+    nx1: 'Demos mit drei Testkunden: ein Standardkunde, einer mit eigenem Architekten (Schritte 04 und 05 entfallen) und einer am Hang mit Keller und Pool (zusätzliche Schritte). Jeder Anbieter schickt ein schriftliches Angebot für 20 Nutzer inklusive Einrichtung. Ein Prototyp des Eigenbaus macht denselben Test, mit erfundenen Daten. Danach entscheiden wir gemeinsam.',
+    hn: 'Hinweise und Quellen.',
+    s1: 'Preise pro Nutzer und Monat, jährliche Abrechnung, ohne USt., für 20 Nutzer. Gelesen am 1. Dezember 2026 auf den Preisseiten der Anbieter.',
+    s2: 'Einrichtungskosten und Einführungszeiten sind Schätzungen. Kein Anbieter veröffentlicht sie; die Angebote und Demos ersetzen sie.',
+    s3: 'CAS veröffentlicht keinen Listenpreis. €39,90 und €66,90 stammen vom österreichischen Partner saldo.at. CAS hat derzeit auch einen niedrigeren Aktionspreis mit 24 Monaten Laufzeit; die Kosten hier rechnen mit dem Normalpreis.',
+    s4: 'Der teuerste monday-Tarif hat keinen öffentlichen Preis; €13.000–18.000 pro Jahr ist eine Schätzung aus einem veröffentlichten Angebot. HubSpot nennt für Core-Lizenzen 50 US-Dollar; den Euro-Preis muss das Angebot nennen.',
+    s5: 'Bewertungen aus Anbieterseiten, OMR Reviews, G2, den App-Stores und den Referenzen, gelesen am 1. Dezember 2026.',
+    s6: 'Eigenbau: Cockpit-Zahlen aus seiner Code-Historie seit 20. November 2026. Cloudflare-Preise von dessen eigenen Seiten. Bauzeiten und externe Kosten sind Pauls Schätzungen nach dem Tempo des Cockpits.',
+    s7: 'Referenzen: CAS-Fallstudien zu Genböck Haus und Baufritz, adesso zu Town &amp; Country Haus, All for One zu FingerHaus, Evalanche zu SchwörerHaus, NNIT zu HusCompagniet, The Access Group zu Newett Homes, sellsation.com zu GLORIT.',
+    ft: 'Erstellt von Paul Borlovan, Marketing, 1. Dezember 2026.'
   };
   const DE_ATTR = {
-    bars: 'Kosten über drei Jahre für 20 Nutzer, in tausend Euro. Eigenbau 5 bis 20 plus Pauls Zeit, monday 25 bis 35, CAS 44 bis 83, HubSpot 74 bis 91. Sellsation zum Listenpreis 65 bis 72.',
-    nav: 'Folien', langs: 'Sprache', prev: 'Vorherige Folie', next: 'Nächste Folie'
+    langs: 'Sprache',
+    toc: 'Inhalt',
+    cbars: 'Kosten über drei Jahre für 20 Nutzer, in tausend Euro. Eigenbau 5 bis 20, intern gebaut von Paul. monday 25 bis 35, CAS 44 bis 83, HubSpot 74 bis 91. Sellsation zum Listenpreis 65 bis 72.',
+    tbars: 'Dauer der Einführung in Wochen. monday 2 bis 6, Eigenbau 3 bis 4 für den Anfrageteil, HubSpot 6 bis 10, Eigenbau 9 bis 13 für die ganze Journey, CAS 13 bis 22.'
   };
   const MARK_DE = { strong: 'stark', fair: 'mittel', weak: 'schwach' };
-  const FULL = { en: ['Full screen', 'Exit full screen'], de: ['Vollbild', 'Vollbild beenden'] };
 
   const texts = [...document.querySelectorAll('[data-t]')].map(el => ({ el, key: el.dataset.t, en: el.innerHTML }));
   const attrs = [...document.querySelectorAll('[data-ta]')].map(el => ({ el, key: el.dataset.ta, en: el.getAttribute('aria-label') }));
   const marks = [...document.querySelectorAll('.m[role="img"]')].map(el => ({ el, en: el.getAttribute('aria-label') }));
   const langBtns = [...document.querySelectorAll('[data-lang]')];
-  const full = document.getElementById('full');
   let lang = 'en';
 
-  const setFullLabel = () => { full.textContent = FULL[lang][document.fullscreenElement ? 1 : 0]; };
   const apply = next => {
     lang = next === 'de' ? 'de' : 'en';
     const de = lang === 'de';
     texts.forEach(t => { t.el.innerHTML = de && DE[t.key] != null ? DE[t.key] : t.en; });
-    attrs.forEach(a => { a.el.setAttribute('aria-label', de && DE_ATTR[a.key] ? DE_ATTR[a.key] : a.en); });
+    attrs.forEach(a => { if (a.en != null) a.el.setAttribute('aria-label', de && DE_ATTR[a.key] ? DE_ATTR[a.key] : a.en); });
     marks.forEach(m => { m.el.setAttribute('aria-label', de ? (MARK_DE[m.en] || m.en) : m.en); });
     langBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
     document.documentElement.lang = lang;
-    setFullLabel();
   };
   const fromHash = () => { const h = location.hash.replace('#', '').toLowerCase(); return h === 'de' || h === 'en' ? h : null; };
   let saved = null;
@@ -655,43 +941,13 @@ h2.display { font-size: clamp(1.875rem, 4.2vw, 3.375rem); max-width: 22ch; }
   }));
   window.addEventListener('hashchange', () => { const h = fromHash(); if (h) apply(h); });
 
-  /* Paging */
-  const slides = [...document.querySelectorAll('.slide')];
-  const count = document.getElementById('count');
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const pad = n => String(n).padStart(2, '0');
-  const current = () => {
-    const mark = window.innerHeight * 0.4;
-    let i = 0;
-    slides.forEach((s, k) => { if (s.getBoundingClientRect().top <= mark) i = k; });
-    return i;
-  };
-  const show = () => { count.textContent = pad(current() + 1) + ' / ' + pad(slides.length); };
-  const go = n => {
-    const i = Math.max(0, Math.min(slides.length - 1, n));
-    slides[i].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-  };
-  let raf = 0;
-  window.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(show); }, { passive: true });
-  document.getElementById('prev').addEventListener('click', () => go(current() - 1));
-  document.getElementById('next').addEventListener('click', () => go(current() + 1));
-  if (document.fullscreenEnabled && document.documentElement.requestFullscreen) {
-    full.hidden = false;
-    full.addEventListener('click', () => {
-      const p = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
-      if (p && p.catch) p.catch(() => { full.hidden = true; });
-    });
-    document.addEventListener('fullscreenchange', setFullLabel);
-  }
-  document.addEventListener('keydown', e => {
-    if (e.altKey || e.ctrlKey || e.metaKey) return;
-    const k = e.key;
-    if (k === 'ArrowDown' || k === 'ArrowRight' || k === 'PageDown' || (k === ' ' && !e.shiftKey)) { e.preventDefault(); go(current() + 1); }
-    else if (k === 'ArrowUp' || k === 'ArrowLeft' || k === 'PageUp' || (k === ' ' && e.shiftKey)) { e.preventDefault(); go(current() - 1); }
-    else if (k === 'Home') { e.preventDefault(); go(0); }
-    else if (k === 'End') { e.preventDefault(); go(slides.length - 1); }
-  });
-  show();
+  /* Contents links scroll without replacing the #de / #en in the address */
+  document.querySelectorAll('.toc a').forEach(a => a.addEventListener('click', e => {
+    const target = document.getElementById(a.getAttribute('href').slice(1));
+    if (!target) return;
+    e.preventDefault();
+    target.scrollIntoView({ block: 'start' });
+  }));
 })();
 </script>
 </body>
