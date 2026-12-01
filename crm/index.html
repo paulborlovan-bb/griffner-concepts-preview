@@ -90,7 +90,6 @@ section { display: flex; flex-direction: column; gap: 24px; scroll-margin-top: 6
 .picks > div { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .picks h3 { font-size: 1.0625rem; font-weight: 600; line-height: 1.3; }
 .picks p { color: var(--band-muted); font-size: 0.9375rem; }
-.picks .c { margin-top: auto; padding-top: 8px; font-variant-numeric: tabular-nums; font-weight: 600; color: var(--band-ink); }
 .role { font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8125rem; display: inline-flex; align-items: center; gap: 8px; min-height: 16px; }
 .role.best::before { content: ""; width: 15px; height: 12px; background: var(--gelb); flex: none; }
 .band .verdict { border-top: 1px solid var(--band-ink); padding-top: 16px; font-weight: 600; }
@@ -313,25 +312,21 @@ footer .geo { display: block; letter-spacing: 0.08em; text-transform: uppercase;
         <span class="role best" data-t="r1">Best fit to buy</span>
         <h3>HubSpot Sales Hub Professional</h3>
         <p data-t="p1">The easiest capable tool for 15 salespeople. Onboarding and German support from HubSpot, Meta and Google built in.</p>
-        <span class="c" data-t="p1c">€74–91k · 6–10 weeks</span>
       </div>
       <div>
         <span class="role" data-t="r2">What our peers run</span>
         <h3>CAS genesisWorld</h3>
         <p data-t="p2">Genböck Haus and Baufritz run it. SOL4 in Vienna builds the Journey for us. The slowest start.</p>
-        <span class="c" data-t="p2c">€44–83k · 3–5 months</span>
       </div>
       <div>
         <span class="role" data-t="r3">Cheapest to buy</span>
         <h3>monday CRM Pro</h3>
         <p data-t="p3">The Journey fits it naturally. On this plan every salesperson sees all leads, and support is in English.</p>
-        <span class="c" data-t="p3c">€25–35k · 2–6 weeks</span>
       </div>
       <div>
         <span class="role" data-t="r4">Cheapest of all</span>
         <h3 data-t="p4h">Our own, built by Paul Borlovan</h3>
         <p data-t="p4">A sales part of the Marketing Cockpit, which Paul built with Claude. The exact fit, but no vendor behind it.</p>
-        <span class="c" data-t="p4c">€5–20k · 3–4 weeks</span>
       </div>
     </div>
     <p class="verdict" data-t="verdict">Recommendation: HubSpot, unless our own build passes the same test and the three conditions in point 07 hold.</p>
@@ -700,17 +695,13 @@ footer .geo { display: block; letter-spacing: 0.08em; text-transform: uppercase;
     hs: 'Die kurze Antwort.',
     r1: 'Beste Kauflösung',
     p1: 'Das einfachste leistungsfähige Werkzeug für 15 Personen im Verkauf. Einschulung und Support auf Deutsch von HubSpot, Meta und Google eingebaut.',
-    p1c: '€74–91k · 6–10 Wochen',
     r2: 'Was Mitbewerber nutzen',
     p2: 'Genböck Haus und Baufritz arbeiten damit. SOL4 in Wien baut die Journey für uns. Der langsamste Start.',
-    p2c: '€44–83k · 3–5 Monate',
     r3: 'Günstigste Kauflösung',
     p3: 'Die Journey passt gut hinein. In diesem Tarif sieht jede Person im Verkauf alle Anfragen, Support nur auf Englisch.',
-    p3c: '€25–35k · 2–6 Wochen',
     r4: 'Am günstigsten',
     p4h: 'Eigenbau von Paul Borlovan',
     p4: 'Ein Verkaufsteil im Marketing-Cockpit, das Paul mit Claude gebaut hat. Passt genau, aber kein Anbieter steht dahinter.',
-    p4c: '€5–20k · 3–4 Wochen',
     verdict: 'Empfehlung: HubSpot, außer der Eigenbau besteht denselben Test und die drei Bedingungen aus Punkt 07 sind erfüllt.',
     h01: 'Was es können muss.',
     n1h: 'Der Journey folgen',
