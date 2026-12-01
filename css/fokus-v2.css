@@ -111,6 +111,56 @@
   .fo2 .fo-panel{padding:22px 18px}
   .fo2 .chip{font-size:15px}
 }
+/* Runde 5 (2026-12-01), Paul: „more space between things on all v2 and v3 cause everything is very narrow“.
+   Mehr Luft zwischen den Abschnitten, in Listen, im Fragenkasten und im Formular. */
+.fo2-hero__in{gap:clamp(22px,3.2vh,36px);padding-bottom:clamp(40px,7vh,80px)}
+.fo2 .fo-acts{gap:20px 40px}
+.fo2 .fo-cc{padding:clamp(128px,18vh,232px) 0 clamp(104px,15vh,184px)}
+.fo2 .fo-head{gap:32px clamp(40px,6vw,120px);margin-bottom:clamp(64px,10vh,128px)}
+.fo2 .fo-ix{gap:0 clamp(48px,6vw,120px)}
+.fo2 .fo-ix__a{gap:16px 0;padding:clamp(36px,5vh,56px) 0}
+.fo2-quiz{padding:clamp(128px,18vh,232px) 0}
+.fo2-quiz__in{gap:64px clamp(48px,8vw,160px)}
+.fo2-quiz__head{gap:32px}
+.fo2 .fo-panel{padding:clamp(32px,3.6vw,60px);gap:36px}
+.fo2 .fo-q legend{margin-bottom:28px}
+.fo2 .fo-q .chips{gap:14px 12px}
+.fo2 .fo-qnav{padding-top:20px}
+.fo2 .fo-res{gap:14px}
+.fo2-weg{padding:clamp(104px,15vh,184px) 0 clamp(128px,18vh,232px)}
+.fo2-weg .fo-h2{margin-bottom:clamp(56px,9vh,112px)}
+.fo2-weg .fo-steps{gap:48px clamp(32px,4vw,80px)}
+.fo2 .fo-step{gap:16px;padding-top:28px}
+.fo2 .fo-film__in{gap:24px;padding-bottom:clamp(56px,10vh,120px)}
+.fo2 .fo-form{padding:clamp(136px,19vh,240px) 0 clamp(104px,15vh,184px)}
+.fo2 .fo-form__grid{gap:clamp(48px,7vh,72px) clamp(48px,8vw,160px)}
+.fo2 .fo-form__head{gap:30px}
+.fo2 .fo-form__in{padding:clamp(32px,4vw,72px)}
+.fo2 .fo-kf{gap:30px}
+.fo2 .fo-kf .kf__grid{gap:30px clamp(20px,2.6vw,44px)}
+.fo2 .fo-faq summary{padding:22px 0}
+/* Free v2 */
+.fo2 .ff-sec{padding-top:clamp(128px,18vh,232px);padding-bottom:clamp(128px,18vh,232px)}
+.fo2 .ff-idee{gap:clamp(48px,8vw,160px)}
+.fo2 .ff-rows{gap:clamp(104px,16vh,200px)}
+.fo2 .ff-row{gap:clamp(32px,5vw,96px)}
+.fo2 .ff-row__t{gap:24px}
+.fo2 .ff-plan__head{gap:24px clamp(40px,6vw,120px);margin-bottom:clamp(56px,8vh,104px)}
+.fo2 .ff-rooms{margin-top:clamp(56px,8vh,104px)}
+.fo2 .ff-rooms__in{gap:40px clamp(24px,3vw,56px)}
+.fo2 .ff-rooms li{padding:13px 0}
+.fo2 .ff-next{gap:clamp(28px,4vh,44px)}
+@media (max-width:809px){
+  .fo2 .fo-cc,.fo2-quiz,.fo2 .ff-sec{padding-top:104px;padding-bottom:104px}
+  .fo2-weg{padding:88px 0 104px}
+  .fo2 .fo-form{padding:104px 0 88px}
+  .fo2 .fo-ix__a{padding:26px 0}
+  .fo2 .fo-head{margin-bottom:48px}
+  .fo2 .fo-panel{padding:26px 20px}
+  .fo2 .ff-rows{gap:96px}
+  .fo2 .fo-step{padding:24px 0 28px}
+  .fo2-weg .fo-steps{gap:0}
+}
 @media (prefers-reduced-motion:reduce){
   .fo2 [data-reveal]{transform:none;transition:none;opacity:1}
   .fo2-skip{transition:none}

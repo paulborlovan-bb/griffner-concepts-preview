@@ -16,9 +16,10 @@
 <link rel="stylesheet" href="css/free-fokus.css">
 <link rel="stylesheet" href="css/v3.css">
 </head>
-<!-- v3 (2026-12-01): neue Fassung von griffner.com/concepts/free mit den Texten, Bildern und Zahlen der Seite von heute
-     (Einstieg mit Zahlen, Die Idee, Der Giebel öffnet sich, Deine Suite unterm Dach, Die Garage ist schon drin, So wohnst du Free,
-     Anfrage, Alle Concepts). Grundriss als 2D Zeichnung aus dem CAD (js/plan2d-view.js). Steuerung in js/v3.js. -->
+<!-- v3 (2026-12-01): neue Fassung von griffner.com/concepts/free mit den Texten, Bildern, Filmen und Zahlen der Seite von heute.
+     Runde 2 (Paul: „make v3 free more interesting“): Einstieg mit dem Free-Teil aus dem Film von Hannes, Die Idee als großer Satz,
+     Free in Zahlen, Giebel als Film über die ganze Breite, Suite als Film, Garage, Grundriss zum Anklicken, Bild zum Schluss,
+     Anfrage, Alle Concepts. Grundriss als 2D Zeichnung aus dem CAD (js/plan2d-view.js). Steuerung in js/v3.js. -->
 <body class="v3" data-page="v3-free">
 <a class="v3-skip" href="#inhalt">Zum Inhalt springen</a>
 <div class="site">
@@ -29,9 +30,14 @@
 
   <main id="top" class="v3-main">
 
-    <!-- 1 EINSTIEG -->
-    <section id="start" class="v3-hero v3-hero--img" data-room="v3" aria-labelledby="start-h">
-      <figure class="v3-hero__media"><img src="https://framerusercontent.com/images/CeaVL4WqbhmjpeHRnDFkleW0tuA.webp?scale-down-to=2048" alt="Concept Free in einer Wiese am Waldrand, unten Naturstein, oben Holz, Visualisierung" decoding="async" fetchpriority="high"></figure>
+    <!-- 1 EINSTIEG: Free aus dem Film von Hannes (4 bis 8 s), langsamer und vor und zurück, damit die Schleife nicht springt -->
+    <section id="start" class="v3-hero" data-room="v3" aria-labelledby="start-h">
+      <div class="v3-hero__media" aria-hidden="true">
+        <video data-v3-video muted playsinline loop preload="metadata" poster="assets/video/free-hero.jpg">
+          <source src="assets/video/free-hero-720.mp4" type="video/mp4" media="(max-width: 900px)">
+          <source src="assets/video/free-hero-1080.mp4" type="video/mp4">
+        </video>
+      </div>
       <div class="v3-wrap v3-hero__in">
         <nav class="v3-crumbs v3-rise" aria-label="Du bist hier" style="--d:0ms"><a href="concepts-v3.html">Concepts</a><span aria-hidden="true">/</span><span aria-current="page">Free</span></nav>
         <h1 id="start-h" class="v3-name v3-rise" style="--d:80ms">Free.</h1>
@@ -41,7 +47,7 @@
           <a class="v3-link" href="#plan">Grundriss ansehen</a>
         </div>
       </div>
-      <div class="v3-wrap v3-rise" style="--d:360ms">
+      <div class="v3-wrap v3-hero__foot v3-rise" style="--d:360ms">
         <dl class="v3-facts v3-facts--hero">
           <div><dt>Wohnfläche</dt><dd>219 m²</dd></div>
           <div><dt>Ebenen</dt><dd>2</dd></div>
@@ -49,51 +55,75 @@
           <div><dt>Bäder</dt><dd>2</dd></div>
           <div><dt>Stellplätze</dt><dd>2</dd></div>
         </dl>
+        <button type="button" class="v3-play" data-v3-play="video"><span class="v3-play__i" aria-hidden="true"></span><span data-v3-play-l>Film anhalten</span><span class="v3-sr"> (Einstieg)</span></button>
       </div>
     </section>
 
     <span id="inhalt" tabindex="-1"></span>
 
-    <!-- 2 DIE IDEE -->
-    <section id="idee" class="v3-sec" data-room="v3" aria-labelledby="idee-h">
-      <div class="v3-wrap v3-idee">
-        <div class="v3-idee__txt">
-          <p class="v3-k" data-reveal="0">Concept 04</p>
-          <h2 id="idee-h" class="v3-h2" data-reveal="40">Die Idee.</h2>
-          <p class="v3-lead" data-reveal="100">Holz, Glas und ein steiles Satteldach: die Sprache alpiner Architektur, modern übersetzt. Unten öffnen raumhohe Glasfronten das Erdgeschoss zur Terrasse. Oben kragt der Baukörper aus Holz weit aus und öffnet seinen Giebel bis unter die Spitze. Ein Haus mit alpinen Wurzeln, das überall seinen Platz findet.</p>
+    <!-- 2 DIE IDEE: der erste Satz groß, der Rest neben dem Bild (Text wie griffner.com, nur aufgeteilt) -->
+    <section id="idee" class="v3-sec v3-idee" data-room="v3" aria-labelledby="idee-h">
+      <div class="v3-wrap">
+        <h2 id="idee-h" class="v3-k" data-reveal="0">Die Idee</h2>
+        <p class="v3-big" data-reveal="60">Holz, Glas und ein steiles Satteldach: die Sprache alpiner Architektur, modern übersetzt.</p>
+        <div class="v3-idee__row">
+          <figure class="v3-idee__fig v3-img" data-reveal="0"><img src="https://framerusercontent.com/images/2HqzQCfWQ9Tqyjp5PkZUBrzrFQ.webp?scale-down-to=2048" alt="Erdgeschoss aus Naturstein und Glas mit Terrasse, Concept Free, Visualisierung" loading="lazy" decoding="async"></figure>
+          <p class="v3-lead v3-idee__txt" data-reveal="120">Unten öffnen raumhohe Glasfronten das Erdgeschoss zur Terrasse. Oben kragt der Baukörper aus Holz weit aus und öffnet seinen Giebel bis unter die Spitze.</p>
         </div>
-        <figure class="v3-idee__fig v3-img" data-reveal="120"><img src="https://framerusercontent.com/images/2HqzQCfWQ9Tqyjp5PkZUBrzrFQ.webp?scale-down-to=1024" alt="Erdgeschoss aus Naturstein und Glas mit Terrasse, Concept Free, Visualisierung" loading="lazy" decoding="async"></figure>
       </div>
     </section>
 
-    <!-- 3 DREI DINGE, die Free ausmachen -->
-    <section class="v3-feats" data-room="v3" aria-label="Was Free ausmacht">
+    <!-- 3 FREE IN ZAHLEN: vier Zahlen aus den Texten von griffner.com -->
+    <section class="v3-nums" data-room="v3" aria-labelledby="nums-h">
       <div class="v3-wrap">
-        <article class="v3-feat">
-          <figure class="v3-feat__fig v3-img" data-reveal="0"><img src="https://framerusercontent.com/images/2NEEbiDjQ2MlPgZ9caLd7iOdGM.webp?scale-down-to=2048" alt="Giebel von Concept Free mit verglaster Loggia unter dem Dach, Visualisierung" loading="lazy" decoding="async"></figure>
+        <h2 id="nums-h" class="v3-k" data-reveal="0">Free in Zahlen</h2>
+        <ul class="v3-nums__list">
+          <li data-reveal="0"><b>36 m²</b><span>Suite unterm Dach, mit Ankleide und offenem Bad</span></li>
+          <li data-reveal="80"><b>2</b><span>Loggien, eine an jedem Giebel</span></li>
+          <li data-reveal="160"><b>2</b><span>Autos in der Garage, direkt im Haus</span></li>
+          <li data-reveal="240"><b>1</b><span>Raum für Wohnen, Essen und Kochen</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4 DER GIEBEL: Film von griffner.com über die ganze Breite -->
+    <section id="giebel" class="v3-film v3-film--feat" data-room="v3" aria-labelledby="giebel-h">
+      <video data-v3-clip="giebel" muted playsinline loop preload="none" poster="https://framerusercontent.com/images/TKwaizPFZiMD104VfbrqJQKZBMA.webp?scale-down-to=2048" aria-hidden="true"><source src="https://framerusercontent.com/assets/RfCuAl26YoOEq4Br6JOkhynsbwQ.mp4" type="video/mp4"></video>
+      <div class="v3-film__shade" aria-hidden="true"></div>
+      <div class="v3-wrap v3-film__in">
+        <p class="v3-chap" aria-hidden="true">01 / 03</p>
+        <h2 id="giebel-h" class="v3-h2">Der Giebel öffnet sich.</h2>
+        <p class="v3-txt v3-film__txt">An beiden Giebeln schneidet sich eine Loggia ins Dach, verglast bis unter die Spitze. So hat das Obergeschoss zwei Plätze im Freien, direkt vor den Zimmern.</p>
+        <button type="button" class="v3-play" data-v3-play="giebel"><span class="v3-play__i" aria-hidden="true"></span><span data-v3-play-l>Film anhalten</span><span class="v3-sr"> (Giebel)</span></button>
+      </div>
+    </section>
+
+    <!-- 5 SUITE (Film) und GARAGE (Bild), abwechselnd links und rechts -->
+    <section class="v3-feats" data-room="v3" aria-label="Suite und Garage">
+      <div class="v3-wrap">
+        <article class="v3-feat" aria-labelledby="suite-h">
+          <div class="v3-feat__fig v3-img" data-reveal="0">
+            <video data-v3-clip="suite" muted playsinline loop preload="none" poster="https://framerusercontent.com/images/LRCUvcKJkvqwyiDhJyNLmPpNo.webp?scale-down-to=2048" aria-hidden="true"><source src="https://framerusercontent.com/assets/agKibT6vgk5hJFc9HeNVLfM.mp4" type="video/mp4"></video>
+          </div>
           <div class="v3-feat__txt">
-            <h2 class="v3-h3" data-reveal="0">Der Giebel öffnet sich.</h2>
-            <p class="v3-txt" data-reveal="80">An beiden Giebeln schneidet sich eine Loggia ins Dach, verglast bis unter die Spitze. So hat das Obergeschoss zwei Plätze im Freien, direkt vor den Zimmern.</p>
+            <p class="v3-chap" data-reveal="0" aria-hidden="true">02 / 03</p>
+            <h2 id="suite-h" class="v3-h3" data-reveal="40">Deine Suite unterm Dach.</h2>
+            <p class="v3-txt" data-reveal="100">Schlafzimmer, Ankleide und ein offenes Bad mit freistehender Wanne, zusammen 36 Quadratmeter. Ein Rückzugsort, den man sonst nur aus guten Hotels kennt.</p>
+            <button type="button" class="v3-play v3-play--quiet" data-v3-play="suite" data-reveal="140"><span class="v3-play__i" aria-hidden="true"></span><span data-v3-play-l>Film anhalten</span><span class="v3-sr"> (Suite)</span></button>
           </div>
         </article>
-        <article class="v3-feat v3-feat--r">
-          <figure class="v3-feat__fig v3-img" data-reveal="0"><img src="https://framerusercontent.com/images/ehlYvLBtRzHsB2hDCfWCfCjA.jpeg?scale-down-to=2048" alt="Schlafzimmer unter dem offenen Dach mit Holzbalken und Glasgiebel, Concept Free, Visualisierung" loading="lazy" decoding="async"></figure>
-          <div class="v3-feat__txt">
-            <h2 class="v3-h3" data-reveal="0">Deine Suite unterm Dach.</h2>
-            <p class="v3-txt" data-reveal="80">Schlafzimmer, Ankleide und ein offenes Bad mit freistehender Wanne, zusammen 36 Quadratmeter. Ein Rückzugsort, den man sonst nur aus guten Hotels kennt.</p>
-          </div>
-        </article>
-        <article class="v3-feat">
+        <article class="v3-feat v3-feat--r" aria-labelledby="garage-h">
           <figure class="v3-feat__fig v3-img" data-reveal="0"><img src="https://framerusercontent.com/images/kgenb8GvOZVoD0OaDXsbVbOUa3M.webp?scale-down-to=2048" alt="Concept Free von der Einfahrt, Doppelgarage und Eingang im Steinsockel, Visualisierung" loading="lazy" decoding="async"></figure>
           <div class="v3-feat__txt">
-            <h2 class="v3-h3" data-reveal="0">Die Garage ist schon drin.</h2>
-            <p class="v3-txt" data-reveal="80">Doppelgarage im Haus, der Eingang daneben, die Garderobe gleich dahinter. Zwei Autos, ein paar Schritte, und du bist drinnen.</p>
+            <p class="v3-chap" data-reveal="0" aria-hidden="true">03 / 03</p>
+            <h2 id="garage-h" class="v3-h3" data-reveal="40">Die Garage ist schon drin.</h2>
+            <p class="v3-txt" data-reveal="100">Doppelgarage im Haus, der Eingang daneben, die Garderobe gleich dahinter. Zwei Autos, ein paar Schritte, und du bist drinnen.</p>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- 4 SO WOHNST DU FREE. 2D Grundriss aus dem CAD, beide Geschoße, am Telefon eins nach dem anderen -->
+    <!-- 6 SO WOHNST DU FREE: 2D Grundriss aus dem CAD; jeder Raum der Liste ist ein Knopf und zeigt sich im Plan -->
     <section id="plan" class="v3-sec v3-plan" data-room="v3" aria-labelledby="plan-h">
       <div class="v3-wrap">
         <div class="v3-head">
@@ -107,14 +137,27 @@
           <button type="button" class="chip" data-ff-floor="eg" aria-pressed="true">Erdgeschoß</button>
           <button type="button" class="chip" data-ff-floor="og" aria-pressed="false">Obergeschoß</button>
         </div>
+        <div class="v3-plan__body">
         <div class="ff-draw v3-draw" data-ff-draw></div>
-        <details class="ff-rooms v3-rooms">
-          <summary>Räume und Flächen</summary>
-          <div class="ff-rooms__in">
-            <div class="ff-list is-on" data-ff-list="eg"><h3>Erdgeschoß</h3><ol></ol></div>
-            <div class="ff-list" data-ff-list="og"><h3>Obergeschoß</h3><ol></ol></div>
+        <div class="v3-plan__foot">
+          <p class="v3-pick" data-ff-pick aria-live="polite"><span class="info">Räume</span><b>Wähle einen Raum, dann zeigt ihn der Plan.</b></p>
+          <div class="ff-rooms v3-rooms">
+            <div class="ff-rooms__in">
+              <div class="ff-list is-on" data-ff-list="eg"><h3>Erdgeschoß</h3><ol></ol></div>
+              <div class="ff-list" data-ff-list="og"><h3>Obergeschoß</h3><ol></ol></div>
+            </div>
           </div>
-        </details>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 EIN BILD ZUM SCHLUSS, mit dem letzten Satz der Idee -->
+    <section class="v3-moment" data-room="v3" aria-labelledby="moment-h">
+      <figure class="v3-moment__fig v3-img" data-reveal="0"><img src="https://framerusercontent.com/images/CeaVL4WqbhmjpeHRnDFkleW0tuA.webp?scale-down-to=2048" alt="Concept Free in einer Wiese am Waldrand, unten Naturstein, oben Holz, Visualisierung" loading="lazy" decoding="async"></figure>
+      <div class="v3-moment__shade" aria-hidden="true"></div>
+      <div class="v3-wrap v3-moment__in">
+        <h2 id="moment-h" class="v3-big" data-reveal="0">Ein Haus mit alpinen Wurzeln, das überall seinen Platz findet.</h2>
       </div>
     </section>
 

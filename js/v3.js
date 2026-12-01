@@ -63,9 +63,11 @@ if (page === 'v3-concepts') {
   run('form', () => initForm({ lead }));
 }
 if (page === 'v3-free') {
+  run('hero', () => initVideo($('[data-v3-video]'), $('[data-v3-play="video"]'), { threshold: .1 }));
+  run('clips', () => $$('[data-v3-clip]').forEach(v => initVideo(v, $(`[data-v3-play="${v.dataset.v3Clip}"]`))));
   run('plan', async () => {
     const [{ default: F }, { initPlan }] = await Promise.all([import('../data/grundriss-free.js'), import('./plan2d-view.js')]);
-    initPlan(F, { root: $('#plan') }).catch(e => console.error('plan', e));
+    initPlan(F, { root: $('#plan'), pick: true }).catch(e => console.error('plan', e));
   });
   run('form', () => initForm({ picks: ['free'] }));
 }
