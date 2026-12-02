@@ -16,7 +16,7 @@
    Abblende. Durch die Buchstaben ist es Schwarz (Fläche data-p-back). Die Sektion endet 100vh früher, darum fahren die Concepts
    im letzten Bildschirm unter der Bühne ein; die schwarze Fläche reicht nur bis zu ihrer Oberkante. Ablauf: P 0–.08 Schwarz zu
    Weiß, P .08–.7 Zeilen und Wort, P .72–1 Zoom durch den Punkt, am Ende stehen die Concepts genau oben. */
-import { $, clamp, seg, lerp, loop, reduce, prog, mix, css } from './core.js';
+import { $, clamp, seg, lerp, loop, reduce, prog, mix, css, hex, vhs } from './core.js';
 
 const eo = t => 1 - Math.pow(1 - t, 3);
 const eio = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -100,6 +100,16 @@ function tick() {
   /* Schwarz hinter den Buchstaben, aber nur bis zur Oberkante der Concepts, die unter der Bühne einfahren */
   const stTop = reduce ? 0 : B.st.getBoundingClientRect().top;
   B.back.style.height = reduce ? '' : clamp(sr.bottom - bm.mb - stTop, 0, bm.H + 2).toFixed(1) + 'px';
+  /* 2026-12-01: die Fläche nimmt die Farbe der Folgesektion an, so wie sie selbst einblendet (Sammlung: Schwarz zu Anthrazit
+     nach ihrer Oberkante). Sonst steht im Punkt eine harte Kante zwischen Schwarz und Anthrazit. Bei schwarzer Folgesektion unverändert. */
+  if (!reduce) {
+    if (!B.nx) {
+      const all = [...(globalThis.document || document).querySelectorAll('section[data-room]')], nx = all[all.indexOf(B.sec) + 1];
+      if (nx) B.nx = hex(getComputedStyle(nx).getPropertyValue('--room-' + nx.dataset.room) || '#000000');
+    }
+    const vh = vhs(), bc = css(mix([0, 0, 0], B.nx || [0, 0, 0], clamp((vh - (sr.bottom - bm.mb)) / vh)));
+    if (bc !== B.bc) { B.bc = bc; B.back.style.background = bc; }
+  }
   const xs = place(lerp(bm.nat, bm.avail, eio(seg(p, .06, .4)))), last = xs.length - 1;
   const xw = xs.slice(0, last).map(v => v.toFixed(2)).join(' ');
   if (xw !== lx) { lx = xw; B.word.setAttribute('x', xw); B.dot.setAttribute('x', xs[last].toFixed(2)); }

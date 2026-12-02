@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stellenseite, Varianten / GRIFFNER</title>
+<meta name="description" content="Fünf Varianten für die Seite einer Stelle auf griffner.com/careers: gleiche Texte, neuer Aufbau, kleine Effekte beim Scrollen.">
+<link rel="stylesheet" href="ds/fonts.css">
+<link rel="stylesheet" href="ds/colors.css">
+<link rel="stylesheet" href="ds/typography.css">
+<link rel="stylesheet" href="ds/layout.css">
+<link rel="stylesheet" href="ds/base.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/varianten.css">
+<link rel="stylesheet" href="css/stelle.css">
+<style>
+  .sti .vxi__list a{gap:12px}
+  .sti__x{font-size:var(--t-body-s);line-height:1.4;opacity:.7;text-wrap:pretty}
+  .sti__job{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:2px}
+  .sti__job a{color:inherit;border-bottom:1px solid currentColor;padding-bottom:3px}
+</style>
+</head>
+<body data-page="stelle-index">
+<!-- Übersicht der Varianten der Stellenseite (Runde 1, 2026-12-02). Liste aus data/stellen.js VARIANTEN. -->
+<div class="site">
+  <div class="bgl" data-bgl aria-hidden="true"></div>
+  <div class="connector" data-connector aria-hidden="true"><span></span><span></span></div>
+  <header class="hd" data-header></header>
+  <nav class="menu" id="menu" data-menu hidden aria-label="Hauptmenü"></nav>
+
+  <main id="top">
+    <section class="vxi sti" data-room="vx-start">
+      <div class="vxi__in">
+        <p class="info" data-reveal>Careers / Stelle / Runde 1</p>
+        <h1 class="vxi__h" data-reveal="80">Eine Stelle, fünf Varianten.</h1>
+        <p class="vxi__txt" data-reveal="160">Fünf Entwürfe für die Seite einer Stelle (Vorlage /careers/:slug). Texte und CMS-Felder wie heute, neu sind der Aufbau und kleine Effekte beim Scrollen. Jede Variante geht mit jeder Stelle, zum Prüfen mit Project Manager und Sales Manager. Das Formular sendet nichts.</p>
+        <p class="vxi__note" data-reveal="200"><b>Heute</b><span>griffner.com/careers/project-manager: schwarz, Überschrift links, Text rechts, fast keine Bewegung.</span></p>
+        <ol class="vxi__list" data-reveal="240" data-liste></ol>
+        <p class="sti__job info" data-reveal="280"><span>Mit Sales Manager:</span><span data-sm></span></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ft" data-room="footer" data-footer></footer>
+</div>
+<script type="module">
+  import { loop, reveal, $ } from './js/core.js';
+  import { initChrome, frame } from './js/chrome.js';
+  import { VARIANTEN } from './data/stellen.js';
+  $('[data-liste]').innerHTML = VARIANTEN.map(([n, name, x]) =>
+    `<li><a href="stelle-${n}.html"><span class="info">0${n}</span><span class="vxi__n">${name}</span><span class="sti__x">${x}</span></a></li>`).join('');
+  $('[data-sm]').outerHTML = VARIANTEN.map(([n, name]) => `<a href="stelle-${n}.html?job=sales-manager">0${n} ${name}</a>`).join('');
+  initChrome(); reveal(document); loop.start(frame);
+</script>
+</body>
+</html>
