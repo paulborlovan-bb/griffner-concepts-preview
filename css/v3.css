@@ -299,27 +299,10 @@
 /* Film in einem Bildfeld (Suite) */
 .v3-feat__fig video{display:block;width:100%;height:100%;object-fit:cover}
 .v3-play--quiet{background:transparent;border-color:rgba(255,255,255,.55)}
-/* Grundriss zum Anklicken */
-/* Groß: Plan links bleibt stehen, rechts Auswahl und Räume. Kleiner: untereinander */
-.v3-plan__body{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:48px clamp(40px,5vw,96px);align-items:start}
-.v3-plan .v3-draw{position:sticky;top:96px}
-.v3-plan .v3-draw svg{width:min(100%,calc((100vh - 150px) * 1.29))}
-.v3-plan__foot{display:grid;gap:clamp(40px,6vh,64px);align-content:start}
-.v3-plan .ff-rooms__in{grid-template-columns:minmax(0,1fr)}
-.v3-pick{margin:0;display:grid;gap:12px;padding-top:22px;border-top:1px solid rgba(255,255,255,.4);min-height:132px;align-content:start}
-.v3-pick .info{font-size:14px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--v3-sand)}
-.v3-pick b{font-family:var(--font-display);font-weight:300;font-size:clamp(32px,3vw,52px);line-height:1;text-transform:uppercase;text-wrap:balance}
-.v3-pick span:last-child:not(.info){font-size:20px;color:var(--v3-soft)}
-.v3-plan:not(.has-pick) .v3-pick b{font-family:var(--font-text);font-weight:400;font-size:19px;line-height:1.5;text-transform:none;color:var(--v3-soft)}
-.v3-plan .ff-rooms{margin:0;border:0}
-.v3-plan .ff-rooms__in{padding:0;gap:40px clamp(24px,3vw,56px)}
-.v3-plan .ff-rooms h3{margin-bottom:12px}
-.v3-plan .ff-rooms li{display:block;padding:0}
-.v3-plan .ff-rooms li button{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:baseline;width:100%;min-height:50px;box-sizing:border-box;padding:14px 12px 13px 10px;background:none;border:0;color:inherit;font:inherit;font-size:17px;line-height:1.3;text-align:left;cursor:pointer;transition:background-color 200ms ease}
-.v3-plan .ff-rooms li button:hover{background:rgba(255,255,255,.07)}
-.v3-plan .ff-rooms li button[aria-pressed="true"]{background:rgba(255,178,0,.2);box-shadow:inset 3px 0 0 var(--griffner-gelb)}
-.v3-plan .ff-rooms li button b{font-weight:500}
-.v3 .p2-rm rect{cursor:pointer}
+/* Grundriss (Runde 8, 2026-12-02, Paul: Raumliste „remove this, it is too much“): nur der Plan, mittig, so hoch wie der Bildschirm.
+   Räume und Flächen stehen im Plan; für Screenreader bleibt die Liste unsichtbar im Text (.v3-sr) */
+.v3-plan__body{position:relative}
+.v3-plan .v3-draw svg{display:block;margin:0 auto;width:min(100%,calc((100vh - 150px) * 1.29))}
 .v3 .p2-rm rect.is-on{fill:rgba(255,178,0,.26)}
 /* Bild zum Schluss mit einem Satz */
 .v3-moment{position:relative;min-height:92vh;min-height:92svh;display:grid;align-content:end;overflow:hidden;background:var(--griffner-schwarz)}
@@ -345,10 +328,7 @@
   .v3-idee__row{grid-template-columns:minmax(0,1fr)}
   .v3-idee__fig,.v3-idee__txt{grid-column:auto}
   .v3-nums__list{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:48px}
-  .v3-plan__body{grid-template-columns:minmax(0,1fr)}
-  .v3-plan .v3-draw{position:static}
   .v3-plan .v3-draw svg{width:min(100%,max(620px,calc((100vh - 150px) * 1.29)))}
-  .v3-plan .ff-rooms__in{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 /* Telefon */
 @media (max-width:809px){
@@ -364,9 +344,7 @@
   .v3-nums__list span{margin-top:0}
   .v3-nums__list b{font-size:52px}
   .v3-moment{min-height:80svh}
-  .v3-plan .ff-rooms__in{grid-template-columns:minmax(0,1fr)}
   .v3-plan .v3-draw svg{width:100%}
-  .v3-pick{min-height:0}
   /* Hochformat: Schrift steht weiter oben im Bild, darum dort auch dunkler (Kontrast auch bei hellem Himmel) */
   .v3-hero::before{background:linear-gradient(0deg,rgba(0,0,0,.85) 0,rgba(0,0,0,.6) 45%,rgba(0,0,0,.32) 70%,rgba(0,0,0,.45) 100%)}
   .v3-hero__bar{flex-wrap:wrap}
