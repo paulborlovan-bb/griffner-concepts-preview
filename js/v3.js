@@ -65,9 +65,10 @@ if (page === 'v3-concepts') {
 if (page === 'v3-free') {
   run('hero', () => initVideo($('[data-v3-video]'), $('[data-v3-play="video"]'), { threshold: .1 }));
   run('clips', () => $$('[data-v3-clip]').forEach(v => initVideo(v, $(`[data-v3-play="${v.dataset.v3Clip}"]`))));
+  /* Runde 6 (2026-12-02): Grundriss ohne Möbel (tools/plan2d.mjs free plain) */
   run('plan', async () => {
     const [{ default: F }, { initPlan }] = await Promise.all([import('../data/grundriss-free.js'), import('./plan2d-view.js')]);
-    initPlan(F, { root: $('#plan'), pick: true }).catch(e => console.error('plan', e));
+    initPlan(F, { root: $('#plan'), pick: true, src: 'assets/img/plan2d-free-plain.svg' }).catch(e => console.error('plan', e));
   });
   run('form', () => initForm({ picks: ['free'] }));
 }
