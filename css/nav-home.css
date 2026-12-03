@@ -1,0 +1,184 @@
+/* Navigation der Startseite, drei Varianten (navigation-home.html, 2026-12-03).
+   Regeln wie die übrigen Variantenseiten: Schwarz und Weiß, Sand nur für den Schalter des Mockups, Gelb nur als Akzent
+   (das aktive Feld im Seitenverhältnis 5:4 wie die Box im Logo). Keine Rundungen, keine Schatten, keine Verläufe.
+   Breit (ab 900 px) = Desktop-Fassung, schmal = Telefon-Fassung. */
+:root{
+  --nh-ease:cubic-bezier(.2,.7,.2,1);
+  --nh-col:clamp(200px,15.3vw,260px);
+  --nh-safe-b:env(safe-area-inset-bottom,0px);
+  --nh-rule-l:rgba(255,255,255,.16);
+  --nh-rule-d:rgba(0,0,0,.14);
+}
+html{scrollbar-gutter:auto}
+body{background:var(--griffner-schwarz);color:var(--griffner-weiss);font-family:var(--font-text);font-weight:500;overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.nh-ic{display:block;width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:square;stroke-linejoin:miter}
+.nh-box{display:block;width:10px;height:8px;background:var(--griffner-gelb);flex:none}
+
+/* ---------- Bühne: Schnappschüsse der Live-Seite ---------- */
+.nh-stage{position:fixed;inset:0;z-index:0;overflow:hidden;background:var(--griffner-schwarz)}
+.nh-set{position:absolute;inset:0;display:none}
+.nh-set.is-on{display:block}
+.nh-set img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;opacity:0;user-select:none;-webkit-user-drag:none}
+.nh-len{width:1px}
+@media (min-width:900px){
+  body[data-v="1"] .nh-stage{left:var(--nh-col)}
+}
+
+/* ---------- Schalter des Mockups ---------- */
+.nh-sw{position:fixed;z-index:60;top:14px;left:50%;transform:translateX(-50%);display:flex;align-items:stretch;background:var(--griffner-sand);color:var(--griffner-schwarz)}
+.nh-sw__k{display:flex;align-items:center;padding:0 14px 0 16px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.6}
+.nh-sw button{display:flex;align-items:baseline;gap:8px;padding:11px 14px 10px;font-size:14px;line-height:1;border-left:1px solid rgba(0,0,0,.12)}
+.nh-sw button b{font-weight:500;font-size:11px;letter-spacing:.14em;opacity:.55}
+.nh-sw button[aria-pressed="true"]{background:var(--griffner-schwarz);color:var(--griffner-weiss)}
+.nh-sw button[aria-pressed="true"] b{opacity:1;color:var(--griffner-gelb)}
+@media (min-width:900px){body[data-v="1"] .nh-sw{left:calc(50% + var(--nh-col) / 2)}}
+.nh-note{position:fixed;z-index:59;top:58px;left:50%;width:min(31em,calc(100vw - 32px));box-sizing:border-box;margin:0;transform:translate(-50%,0);padding:12px 16px 13px;background:var(--griffner-sand);color:var(--griffner-schwarz);font-size:14px;line-height:1.45;transition:opacity 400ms,transform 400ms var(--nh-ease)}
+.nh-note.is-off{opacity:0;transform:translate(-50%,-8px);pointer-events:none}
+@media (min-width:900px){body[data-v="1"] .nh-note{left:calc(50% + var(--nh-col) / 2)}}
+
+/* Alle Navigationen erst einmal aus; je Variante und Breite eine an */
+.n1,.n1p,.n1p__tag,.n2,.n2p,.n2p__tab,.n3,.n3p__btn,.n3p__sheet,.n3p__dim{display:none}
+@media (min-width:900px){
+  body[data-v="1"] .n1{display:flex}
+  body[data-v="2"] .n2{display:block}
+  body[data-v="3"] .n3{display:block}
+}
+@media (max-width:899px){
+  body[data-v="1"] .n1p,body[data-v="1"] .n1p__tag{display:block}
+  body[data-v="2"] .n2p,body[data-v="2"] .n2p__tab{display:block}
+  body[data-v="3"] .n3p__btn{display:flex}
+  body[data-v="3"] .n3p__sheet:not([hidden]),body[data-v="3"] .n3p__dim:not([hidden]){display:block}
+}
+
+/* ================= 01 SPALTE ================= */
+/* Desktop: feste Spalte links, Symbol + Name immer sichtbar, die Seite rückt nach rechts */
+.n1{position:fixed;z-index:30;left:0;top:0;bottom:0;width:var(--nh-col);box-sizing:border-box;flex-direction:column;padding:30px 0 28px;background:var(--griffner-schwarz);border-right:1px solid var(--nh-rule-l)}
+.n1__k{margin:0 24px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.5}
+.n1__l{list-style:none;margin:auto 0;padding:0}
+.n1__l a{position:relative;display:grid;grid-template-columns:20px minmax(0,1fr) auto;align-items:center;column-gap:14px;height:46px;padding:0 24px;color:inherit;text-decoration:none;opacity:1;transition:background-color 200ms}
+.n1__l a .nh-ic,.n1__n{opacity:.5;transition:opacity 250ms}
+.n1__n{font-size:15px;line-height:1;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.n1__nr{font-size:11px;letter-spacing:.14em;opacity:.35}
+.n1__l .nh-box{position:absolute;left:0;top:19px;width:5px;transform:scaleX(0);transform-origin:left;transition:transform 300ms var(--nh-ease)}
+.n1__bar{position:absolute;left:58px;right:24px;bottom:8px;height:1px;background:var(--nh-rule-l);opacity:0;transition:opacity 250ms}
+.n1__bar i{position:absolute;inset:0;background:var(--griffner-weiss);transform:scaleX(var(--p,0));transform-origin:left}
+.n1__l a[aria-current="true"] .nh-ic,.n1__l a[aria-current="true"] .n1__n{opacity:1}
+.n1__l a[aria-current="true"] .nh-box{transform:none}
+.n1__l a[aria-current="true"] .n1__bar{opacity:1}
+@media (hover:hover){.n1__l a:hover{background:rgba(255,255,255,.06)}.n1__l a:hover .nh-ic,.n1__l a:hover .n1__n{opacity:1}}
+.n1__l a:focus-visible{outline:1px solid var(--griffner-weiss);outline-offset:-4px}
+.n1__ft{margin:0 24px;display:flex;justify-content:space-between;font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.5}
+@media (max-height:620px){.n1__l a{height:36px}.n1__bar{bottom:4px}.n1__l .nh-box{top:14px}}
+
+/* Telefon: Leiste mit Symbolen unten, waagrecht verschiebbar, die aktuelle in der Mitte */
+.n1p{position:fixed;z-index:30;left:0;right:0;bottom:0;padding-bottom:var(--nh-safe-b);background:var(--griffner-schwarz);border-top:1px solid var(--nh-rule-l)}
+.n1p ol{list-style:none;margin:0;padding:0 calc(50vw - 26px);display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;overscroll-behavior-x:contain}
+.n1p ol::-webkit-scrollbar{display:none}
+.n1p li{flex:none;scroll-snap-align:center}
+.n1p a{position:relative;display:flex;align-items:center;justify-content:center;width:52px;height:58px;color:var(--griffner-weiss);text-decoration:none;opacity:.45;transition:opacity 250ms;-webkit-tap-highlight-color:transparent}
+.n1p a .nh-ic{width:22px;height:22px}
+.n1p .nh-box{position:absolute;left:21px;bottom:7px;transform:scale(0);transition:transform 300ms var(--nh-ease)}
+.n1p a[aria-current="true"]{opacity:1}
+.n1p a[aria-current="true"] .nh-box{transform:none}
+.n1p__tag{position:fixed;z-index:31;left:50%;bottom:calc(68px + var(--nh-safe-b));margin:0;padding:8px 12px 7px;background:var(--griffner-schwarz);color:var(--griffner-weiss);font-size:11px;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;transform:translate(-50%,6px);opacity:0;pointer-events:none;transition:opacity 300ms,transform 300ms var(--nh-ease)}
+.n1p__tag.is-on{opacity:1;transform:translate(-50%,0)}
+.n1p__tag b{font-weight:500;color:var(--griffner-gelb);margin-right:10px}
+
+/* ================= 02 LEISTE ================= */
+/* Desktop: schmale Leiste mit Symbolen im linken Rand (dort, wo heute die Fortschrittslinie steht).
+   Farbe folgt dem Raum darunter. Beim Darüberfahren klappen die Namen auf einer Fläche auf. */
+.n2{position:fixed;z-index:30;left:0;top:50%;transform:translateY(-50%);--fg:var(--griffner-weiss);--bg:var(--griffner-schwarz);--rule:rgba(255,255,255,.18);color:var(--fg)}
+.n2[data-tone="hell"]{--fg:var(--griffner-schwarz);--bg:var(--griffner-weiss);--rule:rgba(0,0,0,.14)}
+.n2::before{content:'';position:absolute;left:0;top:-14px;bottom:-14px;width:220px;background:var(--bg);border-right:1px solid var(--rule);clip-path:inset(0 100% 0 0);transition:clip-path 420ms var(--nh-ease),background-color 300ms}
+.n2:hover::before,.n2:has(a:focus-visible)::before{clip-path:inset(0 -1px 0 0)}
+.n2 ol{position:relative;list-style:none;margin:0;padding:0 0 0 16px}
+.n2 li{height:40px;display:flex;align-items:center}
+.n2 a{position:relative;display:block;width:32px;height:32px;color:inherit;text-decoration:none;opacity:1}
+.n2__t{display:flex;align-items:center;justify-content:center;width:32px;height:32px;flex:none;transition:background-color 250ms,color 250ms}
+.n2__t .nh-ic{opacity:.62;transition:opacity 250ms}
+.n2__n{position:absolute;left:48px;top:50%;display:flex;align-items:baseline;gap:12px;font-size:15px;line-height:1;white-space:nowrap;opacity:0;transform:translate(-8px,-50%);pointer-events:none;transition:opacity 260ms,transform 360ms var(--nh-ease)}
+.n2__n b{display:inline-block;width:22px;font-weight:500;font-size:11px;letter-spacing:.14em;opacity:.45}
+.n2:hover .n2__n,.n2:has(a:focus-visible) .n2__n{opacity:1;transform:translate(0,-50%);pointer-events:auto}
+.n2:hover li:nth-child(n) .n2__n{transition-delay:calc(var(--k) * 18ms)}
+.n2 a[aria-current="true"] .n2__t{background:var(--griffner-gelb);color:var(--griffner-schwarz)}
+.n2 a[aria-current="true"] .n2__t .nh-ic{opacity:1}
+@media (hover:hover){.n2 a:hover .n2__t .nh-ic{opacity:1}}
+.n2 a:focus-visible{outline:none}
+.n2 a:focus-visible .n2__t{outline:1px solid var(--fg);outline-offset:2px}
+/* kurzer Hinweis mit dem Namen, wenn ein neuer Abschnitt beginnt (nur zugeklappt) */
+.n2__flash{position:absolute;left:58px;top:0;margin:0;padding:8px 11px 7px;background:var(--bg);color:var(--fg);font-size:11px;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;opacity:0;transform:translate(-6px,-50%);pointer-events:none;transition:opacity 280ms,transform 360ms var(--nh-ease),top 300ms var(--nh-ease)}
+.n2__flash.is-on{opacity:1;transform:translate(0,-50%)}
+.n2:hover .n2__flash,.n2:has(a:focus-visible) .n2__flash{opacity:0}
+
+/* Telefon: Leiste am rechten Rand, kommt beim Hochscrollen oder über die Lasche, geht beim Weiterlesen */
+.n2p{position:fixed;z-index:30;right:0;top:50%;padding:6px 0;background:var(--griffner-schwarz);border:1px solid var(--nh-rule-l);border-right:0;transform:translate(102%,-50%);transition:transform 420ms var(--nh-ease)}
+.n2p.is-on{transform:translate(0,-50%)}
+.n2p ol{list-style:none;margin:0;padding:0}
+.n2p a{position:relative;display:flex;align-items:center;justify-content:center;width:48px;height:44px;color:var(--griffner-weiss);text-decoration:none;opacity:.5;-webkit-tap-highlight-color:transparent}
+.n2p a[aria-current="true"]{opacity:1}
+.n2p a[aria-current="true"]::before{content:'';position:absolute;left:0;top:18px;width:5px;height:8px;background:var(--griffner-gelb)}
+.n2p__name{position:absolute;right:100%;top:0;margin:0 8px 0 0;padding:8px 11px 7px;background:var(--griffner-schwarz);color:var(--griffner-weiss);font-size:11px;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;transform:translateY(-50%);transition:top 300ms var(--nh-ease)}
+.n2p__name b{font-weight:500;color:var(--griffner-gelb);margin-right:9px}
+.n2p__tab{position:fixed;z-index:29;right:0;top:50%;width:22px;height:56px;transform:translateY(-50%);background:var(--griffner-schwarz);border:1px solid var(--nh-rule-l);border-right:0;transition:opacity 300ms}
+.n2p__tab span{position:absolute;left:7px;top:24px;width:10px;height:8px;background:var(--griffner-gelb)}
+.n2p.is-on~.n2p__tab{opacity:0;pointer-events:none}
+
+/* ================= 03 LINIE ================= */
+/* Desktop: die Fortschrittslinie links wird zur Karte der Seite. Jeder Abschnitt sitzt dort, wo er auf der Seite liegt;
+   die dicke Linie zeigt, wie weit man ist. Namen beim Darüberfahren, der aktuelle kurz beim Scrollen. */
+.n3{position:fixed;z-index:30;left:0;top:0;bottom:0;width:64px;--fg:var(--griffner-weiss);--bg:var(--griffner-schwarz);--line:rgba(255,255,255,.3);color:var(--fg)}
+.n3[data-tone="hell"]{--fg:var(--griffner-schwarz);--bg:var(--griffner-weiss);--line:rgba(0,0,0,.22)}
+.n3:hover,.n3:has(a:focus-visible){width:240px}
+.n3::before{content:'';position:absolute;left:0;top:-8px;bottom:0;width:230px;background:var(--bg);border-right:1px solid var(--line);clip-path:inset(0 100% 0 0);transition:clip-path 420ms var(--nh-ease),background-color 300ms}
+.n3:hover::before,.n3:has(a:focus-visible)::before{clip-path:inset(0 -1px 0 0)}
+.n3__line{position:absolute;left:31.5px;top:var(--t0);bottom:var(--b0);width:1px;background:var(--line);transition:background-color 300ms}
+.n3__fill{position:absolute;left:-1px;top:0;width:3px;height:100%;background:var(--fg);transform:scaleY(var(--p,0));transform-origin:top;transition:background-color 300ms}
+.n3 ol{list-style:none;margin:0;padding:0}
+.n3 li{position:absolute;left:19px;top:0;width:26px;height:26px;transform:translateY(calc(var(--y) - 13px))}
+.n3 a{position:relative;display:block;width:26px;height:26px;color:inherit;text-decoration:none;opacity:1}
+.n3__t{display:flex;align-items:center;justify-content:center;width:26px;height:26px;flex:none;background:var(--bg);transition:background-color 250ms,color 250ms}
+.n3__t .nh-ic{width:16px;height:16px;opacity:.55;transition:opacity 250ms}
+.n3 a.is-past .n3__t .nh-ic{opacity:.9}
+.n3 a[aria-current="true"] .n3__t{background:var(--griffner-gelb);color:var(--griffner-schwarz)}
+.n3 a[aria-current="true"] .n3__t .nh-ic{opacity:1}
+.n3__n{position:absolute;left:36px;top:50%;padding:7px 10px 6px;background:var(--bg);font-size:11px;line-height:1.2;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;opacity:0;transform:translate(-6px,-50%);pointer-events:none;transition:opacity 260ms,transform 340ms var(--nh-ease),background-color 300ms}
+.n3__n b{display:inline-block;width:2.3em;font-weight:500;opacity:.5}
+.n3:hover .n3__n,.n3:has(a:focus-visible) .n3__n,.n3 a[aria-current="true"].is-flash .n3__n{opacity:1;transform:translate(0,-50%)}
+.n3:hover .n3__n,.n3:has(a:focus-visible) .n3__n{pointer-events:auto}
+@media (hover:hover){.n3 a:hover .n3__t .nh-ic{opacity:1}}
+.n3 a:focus-visible{outline:none}
+.n3 a:focus-visible .n3__t{outline:1px solid var(--fg);outline-offset:2px}
+
+/* Telefon: Knopf unten rechts mit dem aktuellen Symbol, der Rand zeigt den Fortschritt; tippen öffnet alle Abschnitte */
+.n3p__btn{position:fixed;z-index:31;right:16px;bottom:calc(16px + var(--nh-safe-b));width:56px;height:56px;align-items:center;justify-content:center;background:var(--griffner-schwarz);color:var(--griffner-weiss);border:1px solid var(--nh-rule-l)}
+.n3p__btn .nh-ic{width:22px;height:22px}
+.n3p__btn svg.n3p__ring{position:absolute;inset:-1px;width:56px;height:56px;fill:none;stroke:var(--griffner-gelb);stroke-width:3;overflow:visible}
+.n3p__dim{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.45);opacity:0;transition:opacity 300ms}
+.n3p__dim.is-on{opacity:1}
+.n3p__sheet{position:fixed;z-index:41;left:0;right:0;bottom:0;box-sizing:border-box;padding:18px 16px calc(20px + var(--nh-safe-b));background:var(--griffner-schwarz);color:var(--griffner-weiss);border-top:1px solid var(--nh-rule-l);transform:translateY(100%);transition:transform 420ms var(--nh-ease)}
+.n3p__sheet.is-on{transform:none}
+.n3p__hd{display:flex;align-items:center;justify-content:space-between;margin:0 0 14px}
+.n3p__hd p{margin:0;font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.55}
+.n3p__x{width:44px;height:44px;margin:-12px -12px -12px 0;display:flex;align-items:center;justify-content:center}
+.n3p__x .nh-ic{width:18px;height:18px}
+.n3p__g{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.n3p__g a{display:flex;flex-direction:column;gap:14px;padding:13px 12px 12px;min-height:78px;box-sizing:border-box;border:1px solid var(--nh-rule-l);color:inherit;text-decoration:none;opacity:1;-webkit-tap-highlight-color:transparent}
+.n3p__g a span{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-size:13px;line-height:1.1}
+.n3p__g a span b{font-weight:500;font-size:10px;letter-spacing:.14em;opacity:.45}
+.n3p__g a[aria-current="true"]{background:var(--griffner-gelb);border-color:var(--griffner-gelb);color:var(--griffner-schwarz)}
+.n3p__g a[aria-current="true"] span b{opacity:.7}
+
+/* ---------- Telefon: Schalter kompakt ---------- */
+@media (max-width:899px){
+  .nh-sw{top:10px}
+  .nh-sw__k{display:none}
+  .nh-sw button{padding:10px 11px 9px}
+  .nh-sw button span{display:none}
+  .nh-sw button b{font-size:12px;opacity:.7}
+  .nh-note{top:50px;font-size:13px;padding:11px 14px 12px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:1ms!important}
+}

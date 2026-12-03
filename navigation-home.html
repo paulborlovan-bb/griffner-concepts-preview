@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Navigation der Startseite, Varianten / GRIFFNER</title>
+<meta name="description" content="Drei Varianten einer seitlichen Navigation für die Startseite von griffner.com, auf Schnappschüssen der Live-Seite.">
+<link rel="stylesheet" href="ds/fonts.css">
+<link rel="stylesheet" href="ds/colors.css">
+<link rel="stylesheet" href="ds/typography.css">
+<link rel="stylesheet" href="ds/layout.css">
+<link rel="stylesheet" href="ds/base.css">
+<link rel="stylesheet" href="css/nav-home.css">
+</head>
+<body data-page="nav-home" data-v="1">
+<!-- Navigation der Startseite (2026-12-03, Paul: „sticky sidebar with icons and name on desktop, and on mobile just icons
+     where people can jump through sections ... 2-3 variants“).
+     Hintergrund: Schnappschüsse der Live-Seite griffner.com in Schritten von einer Fensterhöhe (assets/img/nav, d = 1440 breit,
+     s = 1220 breit für 01 Spalte, p = Telefon 390). Die Seite ist so lang wie die echte; beim Scrollen blenden die Bilder ineinander.
+     Neu aufnehmen nach Änderungen an der Startseite: node tools/nav-home-shots.mjs (schreibt Bilder und data/nav-home.js).
+     Die Fortschrittslinie links im Header der Live-Seite ist auf den Bildern ausgeblendet, weil die Navigation sie ersetzt.
+     Varianten: 01 Spalte, 02 Leiste, 03 Linie. Abläufe in js/nav-home.js, Gestaltung in css/nav-home.css. -->
+
+<div class="nh-stage" data-stage aria-hidden="true"></div>
+<div class="nh-len" data-len></div>
+
+<!-- Schalter des Mockups (gehört nicht zur Website) -->
+<div class="nh-sw" role="group" aria-label="Variante wählen">
+  <span class="nh-sw__k">Navigation</span>
+  <button type="button" data-pick="1"><b>01</b><span>Spalte</span></button>
+  <button type="button" data-pick="2"><b>02</b><span>Leiste</span></button>
+  <button type="button" data-pick="3"><b>03</b><span>Linie</span></button>
+</div>
+<p class="nh-note" data-note role="status"></p>
+
+<!-- Die Navigationen werden in js/nav-home.js aus ABSCHNITTE gebaut -->
+<nav class="n1" data-n1 aria-label="Abschnitte der Startseite"></nav>
+<nav class="n1p" data-n1p aria-label="Abschnitte der Startseite"></nav>
+<p class="n1p__tag" data-n1tag aria-hidden="true"></p>
+
+<nav class="n2" data-n2 aria-label="Abschnitte der Startseite"></nav>
+<nav class="n2p" data-n2p aria-label="Abschnitte der Startseite"></nav>
+<button type="button" class="n2p__tab" data-n2tab aria-label="Abschnitte zeigen"><span></span></button>
+
+<nav class="n3" data-n3 aria-label="Abschnitte der Startseite"></nav>
+<button type="button" class="n3p__btn" data-n3btn aria-expanded="false" aria-controls="n3sheet" aria-label="Abschnitte zeigen"></button>
+<div class="n3p__dim" data-n3dim hidden></div>
+<div class="n3p__sheet" id="n3sheet" data-n3sheet role="dialog" aria-modal="true" aria-label="Abschnitte der Startseite" hidden></div>
+
+<script type="module" src="js/nav-home.js"></script>
+</body>
+</html>
