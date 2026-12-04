@@ -1,0 +1,63 @@
+/* Kleine Schritte auf der 1:1-Kopie von griffner.com (startseite-1zu1.html, tools/startseite-1zu1.mjs schreibt diese Datei in die Seite).
+   Jeder Block gilt nur, wenn html[data-g1] den Schritt enthält (?schritt=N zeigt 1 bis N). Marke: Schwarz, Weiß, Gelb #FFB200,
+   Ofelia, keine runden Ecken, keine Schatten, keine Verläufe. Schrift wie „Contact“ der Website: Ofelia Text Medium, Versal, .2em. */
+
+/* ---------- Schritt 1: Kopfzeile ---------- */
+/* „Menu“ steht waagrecht unter dem Zeichen statt senkrecht (Framers Wort bleibt da, nur unsichtbar) */
+html[data-g1~="s1"] [data-framer-name="Menü Label"] { visibility: hidden !important; }
+.g1-menu-wort { position: absolute; left: 50%; top: 31px; translate: -50% 0; color: #fff; font: 500 var(--g1-fs, 11.9px)/1 "Ofelia Text Medium", "Ofelia Text", sans-serif; letter-spacing: .2em; text-transform: uppercase; white-space: nowrap; pointer-events: none; }
+/* „Contact“ rückt nach links, rechts davon steht der gelbe Knopf, links davon „Katalog“ (eine Kopie von Contact) */
+html[data-g1~="s1"] [data-framer-name^="Projekt starten"] { transform: translateX(calc(-1 * var(--g1-schub, 0px))) !important; }
+.g1-besuch { position: fixed; z-index: 9; top: 22px; right: var(--g1-m, 80px); display: inline-flex; align-items: center; gap: 10px; height: 34px; padding: 0 14px 0 16px; box-sizing: border-box; background: #FFB200; color: #000; font: 500 var(--g1-fs, 11.9px)/1 "Ofelia Text Medium", "Ofelia Text", sans-serif; letter-spacing: .2em; text-transform: uppercase; text-decoration: none; white-space: nowrap; transition: background-color 300ms, color 300ms, opacity 300ms, gap 300ms cubic-bezier(.22,1,.36,1); -webkit-tap-highlight-color: transparent; }
+.g1-besuch svg, .g1-leiste svg { display: block; width: 13px; height: 13px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.2; }
+.g1-besuch.is-gelb { background: #000; color: #FFB200; }
+.g1-besuch.is-weg { opacity: 0; pointer-events: none; }
+.g1-besuch:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+@media (hover: hover) { .g1-besuch:hover { gap: 16px; } }
+@media (max-width: 809px) { .g1-besuch, .g1-katalog { display: none !important; } }
+
+/* ---------- Schritt 2: Leiste am Handy ---------- */
+.g1-leiste { position: fixed; z-index: 9; left: 0; right: 0; bottom: 0; display: none; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 8px; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); background: #000; transform: translateY(110%); transition: transform 450ms cubic-bezier(.22,1,.36,1); }
+@media (max-width: 809px) { .g1-leiste { display: grid; } }
+.g1-leiste.is-da { transform: none; }
+.g1-leiste a { display: flex; align-items: center; justify-content: center; gap: 8px; height: 48px; box-sizing: border-box; font: 500 12px/1 "Ofelia Text Medium", "Ofelia Text", sans-serif; letter-spacing: .16em; text-transform: uppercase; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.g1-leiste a:first-child { color: #fff; border: 1px solid rgba(255,255,255,.5); }
+.g1-leiste a:last-child { background: #FFB200; color: #000; }
+.g1-leiste a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* ---------- Schritt 3: Kapitel an der Linie links ---------- */
+/* Striche: eigene Ebene im Differenz-Modus wie die Kopfzeile (weiß über Dunkel, schwarz über Hell); über dem gelben Finale schwarz */
+.g1-kap-striche { position: fixed; z-index: 9; left: 0; width: 64px; pointer-events: none; mix-blend-mode: difference; }
+.g1-kap-striche i { position: absolute; left: 26px; width: 13px; height: 1px; margin-top: -.5px; background: #fff; transition: left 250ms, width 250ms; }
+.g1-kap-striche.is-schwarz { mix-blend-mode: normal; }
+.g1-kap-striche.is-schwarz i { background: #000; }
+.g1-kap { position: fixed; z-index: 9; left: 0; width: 64px; pointer-events: none; }
+.g1-kap[hidden], .g1-kap-striche[hidden] { display: none; }
+.g1-kap__pad { position: absolute; left: 12px; width: 40px; top: -14px; bottom: -14px; pointer-events: auto; }
+.g1-kap__b { position: absolute; left: 0; width: 64px; height: 26px; margin-top: -13px; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; -webkit-tap-highlight-color: transparent; }
+.g1-kap__b:focus-visible { outline: 2px solid #FFB200; outline-offset: -4px; }
+.g1-kap__n { position: absolute; left: 50px; top: 50%; display: flex; align-items: center; gap: 8px; padding: 7px 10px 6px; background: #000; color: #fff; font: 500 11px/1 "Ofelia Text Medium", "Ofelia Text", sans-serif; letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; opacity: 0; translate: -6px -50%; transition: opacity 200ms, translate 250ms cubic-bezier(.22,1,.36,1); pointer-events: none; }
+.g1-kap__n::before { content: ''; width: 9px; height: 7px; background: #FFB200; display: none; }
+.g1-kap__n.is-jetzt::before { display: block; }
+.g1-kap:hover .g1-kap__n, .g1-kap:focus-within .g1-kap__n { opacity: 1; translate: 0 -50%; }
+.g1-kap__b:hover .g1-kap__n, .g1-kap__b:focus-visible .g1-kap__n { background: #FFB200; color: #000; }
+.g1-kap__b:hover .g1-kap__n::before { background: #000; }
+@media (max-width: 809px) { .g1-kap, .g1-kap-striche { display: none !important; } }
+
+/* ---------- Schritt 4: kürzer (Hero, Haltung, Journey) ---------- */
+/* Jede Szene rechnet ihren Fortschritt aus der echten Höhe (GriffnerStore sceneProgress, ServicesBand, JourneyBrett):
+   kürzere Strecke = dieselbe Szene, schneller. Live: Hero 380vh, Haltung 540vh, Journey 400svh. */
+html[data-g1~="s4"] #top { height: 200vh !important; }
+html[data-g1~="s4"] #haltung { height: 300vh !important; }
+html[data-g1~="s4"] .jhb__run { height: 250vh !important; height: 250svh !important; }
+
+/* ---------- Schritt 5: noch kürzer (Concepts, Floating House, Services, Finale) ---------- */
+/* Live: Concepts-Strecke 280vh (Handy 260vh), Floating House 260vh, Services 270svh, Finale 260vh (Handy 300vh) */
+html[data-g1~="s5"] [data-framer-name="Concepts Pin"] { height: 170vh !important; }
+html[data-g1~="s5"] #proj { height: 160vh !important; }
+html[data-g1~="s5"] .svb__run { height: 180vh !important; height: 180svh !important; }
+html[data-g1~="s5"] #finale { height: 140vh !important; }
+@media (max-width: 809px) {
+  html[data-g1~="s5"] [data-framer-name="Concepts Pin"] { height: 160vh !important; }
+  html[data-g1~="s5"] #finale { height: 160vh !important; }
+}
