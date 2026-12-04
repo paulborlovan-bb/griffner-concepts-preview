@@ -40,7 +40,8 @@ $$('[data-bild]', mPanel).forEach(a => {
 /* Sprünge innerhalb der Seite */
 $$('a[data-jump], a[href^="#"]').forEach(a => a.addEventListener('click', e => {
   const z = $(a.getAttribute('href')); if (!z) return;
-  e.preventDefault(); menu(false); z.scrollIntoView({ behavior: weich() });
+  e.preventDefault(); menu(false);
+  if (window.__s3?.springe) window.__s3.springe(z); else z.scrollIntoView({ behavior: weich() });
 }));
 
 /* ---------- Bühnen: Auswahl wechselt Bild und Text (Concepts, Visit, Projects in 02) ---------- */
@@ -110,7 +111,7 @@ document.addEventListener('click', e => { if (!e.target.closest('.s2-pop')) punk
 
 /* ---------- Kapitel-Anzeige (02 links, 03 rechts) ---------- */
 const idx = $('[data-index]');
-if (idx) {
+if (idx && !idx.hasAttribute('data-index-eigen')) { // 03 führt die Anzeige selbst (js/sv3.js)
   const links = $$('a[href^="#"]', idx), nrEl = $('[data-index-nr]', idx), nameEl = $('[data-index-name]', idx);
   const teile = links.map(a => $(a.getAttribute('href'))).filter(Boolean);
   const sicht = new Map();
@@ -128,7 +129,7 @@ if (idx) {
 
 /* ---------- Filme: laden und laufen nur, wenn sie zu sehen sind ---------- */
 const filmIO = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting }) => {
-  if (isIntersecting && !reduce.matches) { if (v.preload === 'none') v.preload = 'auto'; v.play().catch(() => {}); }
+  if (isIntersecting && !reduce.matches && !document.documentElement.classList.contains('ruhig') && !v.closest('.is-zu')) { if (v.preload === 'none') v.preload = 'auto'; v.play().catch(() => {}); }
   else v.pause();
 }), { rootMargin: '80px 0px' });
 $$('video[data-auto]').forEach(v => filmIO.observe(v));
