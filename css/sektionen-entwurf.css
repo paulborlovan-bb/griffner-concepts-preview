@@ -31,36 +31,44 @@ html[data-g1~="s2"] section[data-framer-name="Journey Brett"] > :not(.gx-neu) { 
 .gx-cta:focus-visible { outline: 2px solid var(--gelb); outline-offset: 4px; }
 @media (max-width: 809px) { .gx-cta { font-size: 10px; } }
 
-/* ---------- 2: Services (Runde 6: drei Spalten, kompakt) ----------
-   Paul: Zickzack „too much, let's get back to 3 columns but more compact“. Satz links, Knopf rechts daneben, darunter gleich die
-   drei Filme in drei Spalten (niedrige Breitformat-Fenster) mit dem Titel darunter; kein Hereingleiten, keine Nebentexte.
-   Die Sektion ist nur so hoch wie ihr Inhalt; unten bleibt das Schwarz als Anlauf zum langen Übergang in die Journey. */
-.gxs { overflow: hidden; }
-.gxs__in { padding: clamp(96px, 12.5vh, 124px) var(--m) clamp(150px, 30vh, 340px); }
-.gxs__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px 40px; flex-wrap: wrap; }
-.gxs__h { max-width: 16em; font-family: "GX Display", "Helvetica Neue", Arial, sans-serif; font-weight: 300; font-size: clamp(28px, 2.5vw, 44px);
+/* ---------- 2: Services (Runde 7: Explosionszeichnung, die sich beim Scrollen dreht) ----------
+   Paul (Bild aus dem Film der Services Seite): „something like it is rotating on scroll and more nice“. Das Haus aus dem Film
+   (js/sektionen-haus3d.js) steht auf einer Laufstrecke mit stehender Bühne: Satz und Knopf bleiben links stehen (Knopf immer im Bild),
+   das Haus dreht sich mit dem Scrollen, die Ebenen heben auseinander, rechts kommen die Schilder mit Linie an ihre Ebene. */
+.gxs { height: 330vh; height: 330svh; }
+.gxs__stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #000; }
+.gxs__gl, .gxs__linien { position: absolute; inset: 0; width: 100%; height: 100%; }
+.gxs__gl canvas { display: block; }
+.gxs__linien { pointer-events: none; overflow: visible; }
+.gxs__linien line { stroke: rgba(255, 255, 255, .5); stroke-width: 1; opacity: 0; }
+.gxs__linien circle { fill: #fff; opacity: 0; }
+.gxs__head { position: absolute; left: var(--m); top: 50%; width: min(25vw, 380px); transform: translateY(-50%); display: grid; gap: clamp(22px, 3.4vh, 36px); justify-items: start; }
+.gxs__h { font-family: "GX Display", "Helvetica Neue", Arial, sans-serif; font-weight: 300; font-size: clamp(28px, 2.5vw, 44px);
   line-height: 1.04; text-transform: uppercase; text-wrap: balance; }
-.gxs__head .gx-cta { margin-bottom: .35em; }
-.gxs__cols { list-style: none; padding: 0; margin-top: clamp(28px, 4.5vh, 48px) !important; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gut); }
-.gxs__bild { position: relative; height: clamp(140px, 27vh, 270px); overflow: hidden; background: #000; }
-.gxs__bild video { position: absolute; left: 0; top: -8%; width: 100%; height: 116%; display: block; object-fit: cover; object-position: 50% var(--py, 10%);
-  background: #000; animation: gxs-gleiten 12s ease-in-out infinite alternate; }
-@keyframes gxs-gleiten { from { transform: scale(1.04) translate(-1.5%, -1%); } to { transform: scale(1.1) translate(1.5%, 1%); } }
-.gxs__w { margin-top: 14px !important; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, .22); font-family: "GX Display", "Helvetica Neue", Arial, sans-serif;
-  font-weight: 300; font-size: clamp(20px, 1.7vw, 28px); line-height: 1.05; text-transform: uppercase; }
+.gxs__lab { position: absolute; inset: 0; list-style: none; padding: 0; pointer-events: none; }
+.gxs__lab li { position: absolute; left: 0; top: 0; margin-top: -8px; display: flex; align-items: baseline; gap: 10px; opacity: 0; white-space: nowrap;
+  font-weight: 500; font-size: 12px; line-height: 16px; letter-spacing: .18em; text-transform: uppercase; will-change: transform, opacity; }
+.gxs__lab i { font-style: normal; font-size: 10px; letter-spacing: .12em; color: var(--gelb); }
 @media (max-width: 809px) {
-  .gxs__in { padding: 92px var(--m) 28vh; }
-  .gxs__head { flex-direction: column; align-items: flex-start; gap: 20px; }
-  .gxs__h { font-size: clamp(26px, 7.4vw, 32px); }
-  .gxs__head .gx-cta { margin-bottom: 0; }
-  .gxs__cols { margin-top: 32px !important; column-gap: 10px; }
-  .gxs__bild { height: auto; aspect-ratio: 1; }
-  .gxs__bild video { object-position: 50% var(--pym, 0%); }
-  .gxs__w { margin-top: 10px !important; padding-top: 8px; font-family: "GX Text", "Helvetica Neue", Arial, sans-serif; font-weight: 500;
-    font-size: 10px; letter-spacing: .12em; line-height: 1.35; }
-  .gxs__w { width: min-content; padding-right: 2em; } /* alle drei zweizeilig, gleich hoch */
+  .gxs__head { top: clamp(84px, 11vh, 104px); width: auto; right: var(--m); transform: none; gap: 18px; }
+  .gxs__h { font-size: clamp(24px, 7vw, 30px); max-width: 12em; }
+  .gxs__lab li { gap: 6px; font-size: 10px; letter-spacing: .1em; margin-top: -7px; line-height: 14px; }
+  .gxs__lab i { font-size: 9px; }
 }
-@media (prefers-reduced-motion: reduce) { .gxs__bild video { animation: none; } }
+/* Tablet hochkant: Satz und Knopf oben wie am Handy, das Haus darunter groß (die Schrift bleibt in Desktop-Größe) */
+@media (min-width: 810px) and (max-aspect-ratio: 5/6) {
+  .gxs__head { top: clamp(110px, 10vh, 150px); width: auto; right: var(--m); transform: none; }
+  .gxs__h { max-width: 14em; }
+}
+/* Bewegung reduzieren: das fertig zerlegte Haus als stilles Bild, keine Laufstrecke */
+.gxs--still { height: 100vh; height: 100svh; }
+/* ohne WebGL: keine Laufstrecke, Schilder als stille Liste */
+.gxs--flach { height: auto; }
+.gxs--flach .gxs__stage { position: relative; height: auto; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding: 120px var(--m); }
+.gxs--flach .gxs__head { position: static; transform: none; width: min(100%, 420px); }
+.gxs--flach .gxs__lab { position: static; margin-left: auto !important; display: grid; gap: 14px; }
+.gxs--flach .gxs__lab li { position: static; opacity: 1; margin: 0; transform: none !important; }
+@media (max-width: 809px) { .gxs--flach .gxs__stage { flex-direction: column; align-items: flex-start; gap: 40px; } .gxs--flach .gxs__lab { margin-left: 0 !important; } }
 
 /* ---------- 3: Journey mit Gregor (Runde 4: lange Laufstrecke mit stehender Bühne) ----------
    Die Sektion ist 2,6 Bildschirme hoch, die Bühne steht (sticky). Gregors Foto steigt langsam von unten herauf (js: bewegung),

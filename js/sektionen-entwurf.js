@@ -1,4 +1,4 @@
-/* Entwürfe 2 (Services, Runde 6: Satz, Knopf, drei 3D-Filme in drei kompakten Spalten mit Titel) und 3 (Journey mit Gregor, langer Übergang 2 → 3) auf der 1:1-Kopie von griffner.com
+/* Entwürfe 2 (Services, Runde 7: Satz und Knopf links, rechts das Haus aus dem Services-Film als Explosionszeichnung, die sich beim Scrollen dreht) und 3 (Journey mit Gregor, langer Übergang 2 → 3) auf der 1:1-Kopie von griffner.com
    (startseite-sektionen.html; tools/startseite-1zu1.mjs sektionen schreibt diese Datei in die Seite). Aussehen: css/sektionen-entwurf.css.
    Die Entwürfe kommen in die bestehenden Framer-Sektionen „Services Band“ und „Journey Brett“ (deren alter Inhalt ist per CSS aus).
    Framers gemeinsamer Zustand (window.__griffner.store): die alten Sektionen melden ein Andockfeld für das gelbe Feld an, das bei
@@ -9,41 +9,50 @@
   var bis = (window.__g1 && window.__g1.schritt) || 0;
   if (!bis) return;
   var PF = '<svg viewBox="0 0 14 10" aria-hidden="true"><path d="M0 5h12.5M8.5 1l4 4-4 4"/></svg>';
-  var IMG = 'https://framerusercontent.com/images/', FILM = 'https://framerusercontent.com/assets/';
+  var IMG = 'https://framerusercontent.com/images/';
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* Texte von heute (Services Band und Journey Brett auf griffner.com) */
   var SERVICES = {
     titel: 'Hausbau ist komplex. Wir nehmen dir das ab.',
     knopf: 'Services entdecken', ziel: './services',
-    teile: [
-      { wort: 'Besser planen.', film: 'ZJdT6FFnRy77UrjqsXZBAyOXB2o.mp4', bild: 'Nkso7TsZqomSvh7BBpUuI5ei1I.jpg', py: '17%', pym: '0%' },
-      { wort: 'Besser bauen.', film: 'ykwwwLvnp30SaExr6UrOC87jA.mp4', bild: 'RmMh3KQ2YSn3JUMcnwLi3YMnt0.jpg', py: '8%', pym: '0%' },
-      { wort: 'Besser leben.', film: 'gqSv81ui39uSxjBjVkYdvZGUlPk.mp4', bild: 'UTtPRwJyFAre7dEWirxBkLDwWTw.jpg', py: '28%', pym: '0%' },
-    ],
   };
   var JOURNEY = { titel: 'Das ist die GRIFFNER Journey.', knopf: 'Journey entdecken', ziel: './journey', bild: 'OnyU0vHMXRCLs7597ROVJY7K9A.jpg', alt: 'Gregor auf dem Weg bei GRIFFNER' };
 
+  /* Runde 7: Explosionszeichnung wie im Film der Services Seite (js/sektionen-haus3d.js), dreht sich beim Scrollen.
+     Die Schilder sind die Ebenen des Films, ohne Nebentexte (Paul: Titel ja, Subtext nein). */
+  var EBENEN = ['Planung', 'Projektsteuerung', 'Holzbau', 'Innenarchitektur', 'Außenanlagen', 'Projektmanager'];
   function servicesHtml() {
-    var h = '<div class="gxs__in"><header class="gxs__head"><h2 class="gxs__h">' + SERVICES.titel + '</h2>' +
-      '<a class="gx-cta" href="' + SERVICES.ziel + '">' + SERVICES.knopf + PF + '</a></header><ol class="gxs__cols">';
-    // drei Spalten: Film, darunter nur der Titel (Runde 6)
-    SERVICES.teile.forEach(function (t, i) {
-      h += '<li class="gxs__c"><div class="gxs__bild" aria-hidden="true" style="--py:' + t.py + ';--pym:' + t.pym + '">' +
-        '<video muted loop playsinline preload="none" poster="' + IMG + t.bild + '" data-film="' + FILM + t.film + '"></video></div>' +
-        '<h3 class="gxs__w">' + t.wort + '</h3></li>';
-    });
+    var h = '<div class="gxs__stage"><div class="gxs__gl" aria-hidden="true"></div><svg class="gxs__linien" aria-hidden="true">';
+    EBENEN.forEach(function () { h += '<line></line><circle r="2.5"></circle>'; });
+    h += '</svg><header class="gxs__head"><h2 class="gxs__h">' + SERVICES.titel + '</h2>' +
+      '<a class="gx-cta" href="' + SERVICES.ziel + '">' + SERVICES.knopf + PF + '</a></header><ol class="gxs__lab" aria-label="Unsere Services">';
+    EBENEN.forEach(function (w, i) { h += '<li><i>' + String(i + 1).padStart(2, '0') + '</i><span>' + w + '</span></li>'; });
     return h + '</ol></div>';
   }
 
-  /* Die drei Filme laufen nur, solange sie im Bild sind (laden erst dann); Bewegung reduzieren: nur Standbilder */
-  var io = !still && 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
-    es.forEach(function (e) {
-      var v = e.target;
-      if (e.isIntersecting) { if (!v.src) { v.src = v.dataset.film; v.preload = 'auto'; } var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
-      else if (!v.paused) v.pause();
-    });
-  }, { threshold: 0.2 }) : null;
+  /* 3D erst laden, wenn die Sektion naht; ohne WebGL bleibt eine stille Liste */
+  var haus = null, laedt = false, flach = false;
+  function bereich(W, H, stage) {
+    var hd = stage.querySelector('.gxs__head').getBoundingClientRect(), st = stage.getBoundingClientRect();
+    // x1a: rechter Rand, solange das Haus noch ganz ist (noch keine Schilder): das Haus darf breiter sein
+    // Spalte der Schilder so weit rechts wie das längste Schild erlaubt
+    var lw = 0; [].forEach.call(stage.querySelectorAll('.gxs__lab li'), function (li) { lw = Math.max(lw, li.offsetWidth); });
+    if (W < 810) { var y0 = hd.bottom - st.top + 18, col = Math.min(W * .64, W - lw - 10); return { x0: 2, x1: col - 14, x1a: W - 4, y0: y0, y1: H - 22, col: col, rad: 19.5 }; }
+    if (H > W * 1.2) { var c2 = Math.min(W * .7, W - lw - 44); return { x0: W * .08, x1: c2 - 24, x1a: W * .9, y0: hd.bottom - st.top + 40, y1: H * .95, col: c2, rad: 21 }; }
+    var x0 = Math.max(hd.right - st.left + 24, W * .3);
+    return { x0: x0, x1: W * .73, x1a: W * .8, y0: H * .11, y1: H * .95, col: W * .73 + 18 };
+  }
+  function lade() {
+    laedt = true;
+    var echt = location.origin + ((window.__g1 && window.__g1.echt) || location.pathname);
+    import(new URL('js/sektionen-haus3d.js', echt).href).then(function (m) {
+      try { haus = m.createHaus({ bereich: bereich }); window.__gxHaus = haus; } catch (er) { console.warn('gx 3d', er); macheFlach(); return; }
+      plane();
+    }).catch(function (er) { console.warn('gx 3d', er); macheFlach(); });
+  }
+  function macheFlach() { flach = true; [].forEach.call(document.querySelectorAll('.gxs'), function (s) { s.classList.add('gxs--flach'); s.classList.remove('gxs--still'); }); }
+
   function journeyHtml() {
     var u = IMG + JOURNEY.bild;
     // Laufstrecke (css .gxj) mit stehender Bühne: das Foto steigt langsam von unten herauf, dann Titel und Knopf
@@ -67,7 +76,7 @@
         if (!neu) {
           neu = document.createElement('div'); neu.className = t.cls; neu.setAttribute('data-gx', t.name); neu.innerHTML = t.html();
           sec.appendChild(neu);
-          if (io) [].forEach.call(neu.querySelectorAll('video[data-film]'), function (v) { io.observe(v); });
+          if (t.name === 'Services Band') { if (still) neu.classList.add('gxs--still'); if (flach) neu.classList.add('gxs--flach'); }
         }
         if (!neu._gx && sichtbar(sec)) {
           var z = { el: neu, on: function () { return true; } };
@@ -101,7 +110,19 @@
   function setze(el, t, o) { if (el._t !== t) { el.style.transform = t; el._t = t; } if (el._o !== o) { el.style.opacity = o; el._o = o; } }
   function bewegung() {
     geplant = false;
-    var vh = innerHeight, mobil = innerWidth < 810;
+    var vh = innerHeight;
+    var s = finde('.gxs');
+    if (s && !flach) {
+      var rs = s.getBoundingClientRect();
+      var nah = rs.top < vh * 2.2 && rs.bottom > -vh;
+      if (nah && !haus && !laedt) lade();
+      if (haus && nah) {
+        var st = s.querySelector('.gxs__stage');
+        if (haus._st !== st) { haus.attach(st); haus._st = st; }
+        if (still) haus.draw(0.8, 1);
+        else haus.draw(cl(-rs.top / Math.max(1, rs.height - vh)), cl((vh - rs.top) / vh));
+      }
+    }
     var j = finde('.gxj');
     if (j) {
       var rj = j.getBoundingClientRect(), sc = vh - rj.top, S = 1.8 * vh;
@@ -126,7 +147,10 @@
     if ((da && store && document.getElementById('top')) || Date.now() - t0 > 15000) {
       setTimeout(function () {
         pruefe(); setInterval(pruefe, 500);
-        if (!still) { addEventListener('scroll', plane, { passive: true }); addEventListener('resize', plane); setInterval(plane, 400); plane(); }
+        if (!still) { addEventListener('scroll', plane, { passive: true }); setInterval(plane, 400); }
+        addEventListener('resize', function () { if (haus) haus.resize(); plane(); });
+        if (still) setInterval(plane, 1000);
+        plane();
       }, 300);
       return;
     }
