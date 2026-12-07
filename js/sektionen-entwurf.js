@@ -1,4 +1,4 @@
-/* Entwürfe 2 (Services, Runde 5: Satz, Knopf, drei kleine 3D-Filme im Zickzack links/rechts/links, kompakt auf einem Bildschirm) und 3 (Journey mit Gregor, langer Übergang 2 → 3) auf der 1:1-Kopie von griffner.com
+/* Entwürfe 2 (Services, Runde 6: Satz, Knopf, drei 3D-Filme in drei kompakten Spalten mit Titel) und 3 (Journey mit Gregor, langer Übergang 2 → 3) auf der 1:1-Kopie von griffner.com
    (startseite-sektionen.html; tools/startseite-1zu1.mjs sektionen schreibt diese Datei in die Seite). Aussehen: css/sektionen-entwurf.css.
    Die Entwürfe kommen in die bestehenden Framer-Sektionen „Services Band“ und „Journey Brett“ (deren alter Inhalt ist per CSS aus).
    Framers gemeinsamer Zustand (window.__griffner.store): die alten Sektionen melden ein Andockfeld für das gelbe Feld an, das bei
@@ -17,9 +17,9 @@
     titel: 'Hausbau ist komplex. Wir nehmen dir das ab.',
     knopf: 'Services entdecken', ziel: './services',
     teile: [
-      { wort: 'Besser planen.', film: 'ZJdT6FFnRy77UrjqsXZBAyOXB2o.mp4', bild: 'Nkso7TsZqomSvh7BBpUuI5ei1I.jpg', py: '14%', pym: '12%' },
-      { wort: 'Besser bauen.', film: 'ykwwwLvnp30SaExr6UrOC87jA.mp4', bild: 'RmMh3KQ2YSn3JUMcnwLi3YMnt0.jpg', py: '2%', pym: '0%' },
-      { wort: 'Besser leben.', film: 'gqSv81ui39uSxjBjVkYdvZGUlPk.mp4', bild: 'UTtPRwJyFAre7dEWirxBkLDwWTw.jpg', py: '24%', pym: '14%' },
+      { wort: 'Besser planen.', film: 'ZJdT6FFnRy77UrjqsXZBAyOXB2o.mp4', bild: 'Nkso7TsZqomSvh7BBpUuI5ei1I.jpg', py: '17%', pym: '0%' },
+      { wort: 'Besser bauen.', film: 'ykwwwLvnp30SaExr6UrOC87jA.mp4', bild: 'RmMh3KQ2YSn3JUMcnwLi3YMnt0.jpg', py: '8%', pym: '0%' },
+      { wort: 'Besser leben.', film: 'gqSv81ui39uSxjBjVkYdvZGUlPk.mp4', bild: 'UTtPRwJyFAre7dEWirxBkLDwWTw.jpg', py: '28%', pym: '0%' },
     ],
   };
   var JOURNEY = { titel: 'Das ist die GRIFFNER Journey.', knopf: 'Journey entdecken', ziel: './journey', bild: 'OnyU0vHMXRCLs7597ROVJY7K9A.jpg', alt: 'Gregor auf dem Weg bei GRIFFNER' };
@@ -27,9 +27,9 @@
   function servicesHtml() {
     var h = '<div class="gxs__in"><header class="gxs__head"><h2 class="gxs__h">' + SERVICES.titel + '</h2>' +
       '<a class="gx-cta" href="' + SERVICES.ziel + '">' + SERVICES.knopf + PF + '</a></header><ol class="gxs__cols">';
-    // gestapelt und asymmetrisch: links, rechts, links (die dritte etwas eingerückt); jede kommt von ihrer Seite herein
+    // drei Spalten: Film, darunter nur der Titel (Runde 6)
     SERVICES.teile.forEach(function (t, i) {
-      h += '<li class="gxs__c gxs__c--' + (i % 2 ? 'r' : 'l') + '" data-n="' + (i + 1) + '"><div class="gxs__bild" aria-hidden="true" style="--py:' + t.py + '">' +
+      h += '<li class="gxs__c"><div class="gxs__bild" aria-hidden="true" style="--py:' + t.py + ';--pym:' + t.pym + '">' +
         '<video muted loop playsinline preload="none" poster="' + IMG + t.bild + '" data-film="' + FILM + t.film + '"></video></div>' +
         '<h3 class="gxs__w">' + t.wort + '</h3></li>';
     });
@@ -90,7 +90,6 @@
   }
 
   /* Bewegung beim Scrollen (nur Transform und Deckkraft, ein Durchlauf je Bild):
-     - Services: jede der drei Zeilen gleitet von ihrer Seite herein (links, rechts, links), gekoppelt an die Scrollstelle
      - Übergang 2 → 3 (Paul: länger, mehr Platz, ganz weich): die Journey-Sektion ist eine Laufstrecke von 2,6 Bildschirmen mit
        stehender Bühne. Gregors Foto steigt vom Hereinkommen der Sektion an mit gut halber Scrollgeschwindigkeit von unten herauf
        (deckt nach 1,8 Bildschirmen), setzt sich dabei von 114 % auf 100 %, danach kommen Titel und Knopf hoch, dann Ruhe. */
@@ -103,13 +102,6 @@
   function bewegung() {
     geplant = false;
     var vh = innerHeight, mobil = innerWidth < 810;
-    var s = finde('.gxs');
-    if (s) [].forEach.call(s.querySelectorAll('.gxs__c'), function (li, i) {
-      var r = li.getBoundingClientRect();
-      var k = ease(cl((vh - r.top) / (vh * 0.45)));
-      var weit = mobil ? 48 : Math.min(innerWidth * 0.1, 160);
-      setze(li, k < 1 ? 'translate3d(' + ((1 - k) * weit * (i % 2 ? 1 : -1)).toFixed(1) + 'px,0,0)' : '', k < 1 ? k.toFixed(3) : '');
-    });
     var j = finde('.gxj');
     if (j) {
       var rj = j.getBoundingClientRect(), sc = vh - rj.top, S = 1.8 * vh;
