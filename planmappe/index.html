@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planmappe: mit oder ohne Möbel</title>
+<style>
+@font-face{font-family:"Ofelia Display";src:url("https://framerusercontent.com/assets/pvfPivjIrdt8tu9p7EHXE3Y.woff2") format("woff2");font-weight:100 400;font-display:swap}
+@font-face{font-family:"Ofelia Text";src:url("https://framerusercontent.com/assets/yOxv1P33k9x3ue2EWzm4JZ40JA.woff2") format("woff2");font-weight:100 400;font-display:swap}
+@font-face{font-family:"Ofelia Text";src:url("https://framerusercontent.com/assets/Q4vZdey99kLNgQDJCUVHlth04I.woff2") format("woff2");font-weight:500 600;font-display:swap}
+</style>
+<style>
+/* VOICE: ruhig, wie eine Planmappe auf dem Besprechungstisch, für Hannes zum Vergleichen
+   IDEA: zwei A4-Blätter nebeneinander auf dem Tisch, je Haus ein Paar
+   PICTURE: die echten Planseiten, groß, A links, B rechts
+   COLOUR and TYPE: warmes Papiergrau als Tisch, weiße Blätter, schwarze Schrift; Ofelia wie auf griffner.com
+   LAYOUT: Titel und eine Zeile, dann vier Paare untereinander, unter 700px gestapelt */
+:root{color-scheme:light dark;--bg:light-dark(#efefec,#1c1c1b);--ink:light-dark(#1d1d1b,#ecece8);--mute:light-dark(#6a6a68,#a3a39f);--line:light-dark(#d6d6d2,#3a3a38)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Ofelia Text","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1{font-family:"Ofelia Display","Ofelia Text",sans-serif;font-weight:300;font-size:clamp(32px,4.6vw,48px);line-height:1.05;margin:0 0 14px;text-wrap:balance}
+.intro{max-width:62ch;margin:0;color:var(--mute)}
+.key{display:flex;flex-wrap:wrap;gap:10px 28px;margin:22px 0 0;padding:0;list-style:none}
+.key b{font-weight:500;margin-right:8px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+nav a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover,nav a:focus-visible{border-color:var(--ink)}
+section{border-top:1px solid var(--line);padding-top:clamp(20px,3vw,36px);margin-top:clamp(24px,3vw,40px)}
+h2{font-family:"Ofelia Display","Ofelia Text",sans-serif;font-weight:300;font-size:clamp(22px,2.6vw,28px);margin:0 0 18px}
+h2 span{color:var(--mute);font-weight:300}
+.paar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,40px)}
+figure{margin:0}
+figure img{display:block;width:100%;height:auto;background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.12)}
+figcaption{margin-top:12px;font-size:15px}
+figcaption b{font-weight:500;margin-right:6px}
+figcaption span{color:var(--mute)}
+.pdfs{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.pdfs a{color:var(--bg);background:var(--ink);text-decoration:none;border-radius:999px;padding:10px 18px;min-height:44px;display:inline-flex;align-items:center;gap:8px}
+.pdfs a span{opacity:.7;font-size:14px}
+.pdfs a:hover,.pdfs a:focus-visible{opacity:.85}
+.fuss{color:var(--mute);font-size:14px;margin-top:40px}
+@media(max-width:700px){.paar{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main class="band">
+<h1>Planmappe Concepts: mit oder ohne Möbel?</h1>
+<p class="intro">Die vier Grundrissseiten der Planmappe im neuen hellen Look, mit erhabenen Wänden. Gleiche Pläne, gleiche Maße und DIN-Flächen, einmal mit Möbeln und einmal ohne.</p>
+<ul class="key">
+<li><b>A</b>Mit Möbeln: Betten, Sofas, Tische, Küche, Bad, Autos</li>
+<li><b>B</b>Ohne Möbel: nur Wände, Fenster, Türen, Räume, Maße</li>
+</ul>
+<div class="pdfs">
+<a href="pdf/GRIFFNER_Planmappe_Vergleich.pdf">Vergleich A / B als PDF <span>4 Seiten · 2 MB</span></a>
+<a href="pdf/GRIFFNER_Planmappe_mit_Moebeln.pdf">Mappe mit Möbeln <span>8 Seiten · 8 MB</span></a>
+<a href="pdf/GRIFFNER_Planmappe_ohne_Moebel.pdf">Mappe ohne Möbel <span>8 Seiten · 8 MB</span></a>
+</div>
+<nav aria-label="Häuser"><a href="#bold">01 Bold</a><a href="#calm">02 Calm</a><a href="#light">03 Light</a><a href="#free">04 Free</a></nav>
+<div id="liste"></div>
+<p class="fuss">A4-Planseiten, Maßstab 1:150, Stand 12 / 2026. Die ganze Mappe gibt es oben als PDF in beiden Varianten.</p>
+</main>
+<script>
+{
+  const H = [['bold', '01', 'Bold'], ['calm', '02', 'Calm'], ['light', '03', 'Light'], ['free', '04', 'Free']];
+  document.getElementById('liste').innerHTML = H.map(([k, nr, n]) => `<section id="${k}">
+<h2>${n} <span>· Concept ${nr}</span></h2>
+<div class="paar">
+<figure><img src="img/${k}-mit.jpg" alt="${n}, Grundrissseite mit Möbeln" width="1240" height="1754" loading="lazy"><figcaption><b>A</b><span>Mit Möbeln</span></figcaption></figure>
+<figure><img src="img/${k}-ohne.jpg" alt="${n}, Grundrissseite ohne Möbel" width="1240" height="1754" loading="lazy"><figcaption><b>B</b><span>Ohne Möbel</span></figcaption></figure>
+</div></section>`).join('');
+  const go = () => { const t = location.hash && document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); };
+  addEventListener('hashchange', go); go();
+}
+</script>
+</body>
+</html>
