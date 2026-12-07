@@ -1,4 +1,4 @@
-/* Entwürfe 2 (Services auf einem Bildschirm) und 3 (Journey mit Gregor) auf der 1:1-Kopie von griffner.com
+/* Entwürfe 2 (Services auf einem Bildschirm, Runde 2: nur Satz, Knopf, drei Zeilen) und 3 (Journey mit Gregor, Übergang 2 → 3) auf der 1:1-Kopie von griffner.com
    (startseite-sektionen.html; tools/startseite-1zu1.mjs sektionen schreibt diese Datei in die Seite). Aussehen: css/sektionen-entwurf.css.
    Die Entwürfe kommen in die bestehenden Framer-Sektionen „Services Band“ und „Journey Brett“ (deren alter Inhalt ist per CSS aus).
    Framers gemeinsamer Zustand (window.__griffner.store): die alten Sektionen melden ein Andockfeld für das gelbe Feld an, das bei
@@ -9,7 +9,7 @@
   var bis = (window.__g1 && window.__g1.schritt) || 0;
   if (!bis) return;
   var PF = '<svg viewBox="0 0 14 10" aria-hidden="true"><path d="M0 5h12.5M8.5 1l4 4-4 4"/></svg>';
-  var IMG = 'https://framerusercontent.com/images/', FILM = 'https://framerusercontent.com/assets/';
+  var IMG = 'https://framerusercontent.com/images/';
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* Texte von heute (Services Band und Journey Brett auf griffner.com) */
@@ -18,21 +18,18 @@
     lead: 'Nicht nur für dein Haus, sondern für dein ganzes Projekt.',
     knopf: 'Services entdecken', ziel: './services',
     teile: [
-      { wort: 'Besser planen.', satz: 'Bevor gebaut wird, weißt du, was möglich ist und was dein Projekt kostet.', film: 'ZJdT6FFnRy77UrjqsXZBAyOXB2o.mp4', bild: 'Nkso7TsZqomSvh7BBpUuI5ei1I.jpg', py: '11%', pym: '20%' },
-      { wort: 'Besser bauen.', satz: 'Wir steuern dein Projekt und die Baustelle, mit einem persönlichen Ansprechpartner an deiner Seite.', film: 'ykwwwLvnp30SaExr6UrOC87jA.mp4', bild: 'RmMh3KQ2YSn3JUMcnwLi3YMnt0.jpg', py: '1%', pym: '12%' },
-      { wort: 'Besser leben.', satz: 'Ein Zuhause, das sich jeden Tag gut anfühlt, und ein Service, der auch nach dem Einzug bleibt.', film: 'gqSv81ui39uSxjBjVkYdvZGUlPk.mp4', bild: 'UTtPRwJyFAre7dEWirxBkLDwWTw.jpg', py: '24%', pym: '30%' },
+      { wort: 'Besser planen.', satz: 'Bevor gebaut wird, weißt du, was möglich ist und was dein Projekt kostet.' },
+      { wort: 'Besser bauen.', satz: 'Wir steuern dein Projekt und die Baustelle, mit einem persönlichen Ansprechpartner an deiner Seite.' },
+      { wort: 'Besser leben.', satz: 'Ein Zuhause, das sich jeden Tag gut anfühlt, und ein Service, der auch nach dem Einzug bleibt.' },
     ],
   };
   var JOURNEY = { titel: 'Das ist die GRIFFNER Journey.', knopf: 'Journey entdecken', ziel: './journey', bild: 'OnyU0vHMXRCLs7597ROVJY7K9A.jpg', alt: 'Gregor auf dem Weg bei GRIFFNER' };
 
   function servicesHtml() {
-    var h = '<div class="gxs__in"><header class="gxs__head"><h2 class="gxs__h">' + SERVICES.titel + '</h2><p class="gxs__lead">' + SERVICES.lead + '</p></header><ol class="gxs__cols">';
-    SERVICES.teile.forEach(function (t) {
-      h += '<li class="gxs__c"><div class="gxs__bild" aria-hidden="true" style="--py:' + t.py + ';--pym:' + t.pym + '">' +
-        '<video muted loop playsinline preload="none" poster="' + IMG + t.bild + '" data-film="' + FILM + t.film + '"></video></div>' +
-        '<div class="gxs__txt"><h3 class="gxs__w">' + t.wort + '</h3><p class="gxs__x">' + t.satz + '</p></div></li>';
-    });
-    return h + '</ol><div class="gxs__foot"><a class="gx-cta" href="' + SERVICES.ziel + '">' + SERVICES.knopf + PF + '</a></div></div>';
+    var h = '<div class="gxs__in"><header class="gxs__head"><h2 class="gxs__h">' + SERVICES.titel + '</h2>' +
+      '<a class="gx-cta" href="' + SERVICES.ziel + '">' + SERVICES.knopf + PF + '</a></header><ol class="gxs__cols">';
+    SERVICES.teile.forEach(function (t) { h += '<li class="gxs__c"><h3 class="gxs__w">' + t.wort + '</h3><p class="gxs__x">' + t.satz + '</p></li>'; });
+    return h + '</ol></div>';
   }
   function journeyHtml() {
     var u = IMG + JOURNEY.bild;
@@ -40,16 +37,6 @@
       '<div class="gxj__schatten" aria-hidden="true"></div>' +
       '<div class="gxj__in"><h2 class="gxj__h">' + JOURNEY.titel + '</h2><a class="gx-cta" href="' + JOURNEY.ziel + '">' + JOURNEY.knopf + PF + '</a></div>';
   }
-
-  /* Filme nur am Desktop und nur im Bild (am Handy bleiben die Standbilder, nichts wird geladen) */
-  var filmAn = !still && matchMedia('(min-width: 810px) and (hover: hover)').matches;
-  var io = filmAn && 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
-    es.forEach(function (e) {
-      var v = e.target;
-      if (e.isIntersecting) { if (!v.src) { v.src = v.dataset.film; v.preload = 'auto'; } var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-      else if (!v.paused) v.pause();
-    });
-  }, { threshold: 0.25 }) : null;
 
   var TEILE = [];
   if (bis >= 1) TEILE.push({ name: 'Services Band', cls: 'gx-neu gxs', html: servicesHtml, id: 'services-band', dock: 'gx-services' });
@@ -66,7 +53,6 @@
         if (!neu) {
           neu = document.createElement('div'); neu.className = t.cls; neu.setAttribute('data-gx', t.name); neu.innerHTML = t.html();
           sec.appendChild(neu);
-          if (io) [].forEach.call(neu.querySelectorAll('video[data-film]'), function (v) { io.observe(v); });
         }
         if (!neu._gx && sichtbar(sec)) {
           var z = { el: neu, on: function () { return true; } };
@@ -88,13 +74,48 @@
     if (store.darkZones) store.darkZones.forEach(function (z) { if (z.el && z.el.classList && z.el.classList.contains('gx-neu') && !z.el.isConnected) store.darkZones.delete(z); });
   }
 
+  /* Übergang 2 → 3: Gregors Foto gleitet über die Services-Seite (css/sektionen-entwurf.css, „Übergang“).
+     p = wie weit die Journey-Sektion von unten hereingekommen ist (0 = Oberkante am unteren Rand, 1 = oben angekommen). */
+  var ease = function (x) { return 1 - Math.pow(1 - x, 3); };
+  var cl = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; };
+  var letzt = -1, geplant = false;
+  function uebergang() {
+    geplant = false;
+    var j = [].slice.call(document.querySelectorAll('.gxj')).find(sichtbarEl), s = [].slice.call(document.querySelectorAll('.gxs')).find(sichtbarEl);
+    if (!j) return;
+    var vh = innerHeight, r = j.getBoundingClientRect();
+    var p = cl((vh - r.top) / vh);
+    if (p === letzt) return; letzt = p;
+    document.documentElement.classList.toggle('gx-ue', p > 0 && p < 1);
+    var e = ease(p);
+    if (s) {
+      var si = s.querySelector('.gxs__in');
+      // läuft nur mit 40 % mit (bleibt fast stehen), wird etwas kleiner und dunkler
+      si.style.transform = p > 0 ? 'translate3d(0,' + (p * vh * 0.6).toFixed(1) + 'px,0) scale(' + (1 - 0.06 * e).toFixed(4) + ')' : '';
+      si.style.opacity = p > 0 ? (1 - 0.75 * e).toFixed(3) : '';
+    }
+    var img = j.querySelector('.gxj__bild');
+    if (img) img.style.transform = p < 1 ? 'scale(' + (1.12 - 0.12 * e).toFixed(4) + ')' : '';
+    // Titel und Knopf kommen im letzten Drittel hoch
+    [].forEach.call(j.querySelectorAll('.gxj__in > *'), function (el, i) {
+      var qi = ease(cl((p - 0.55 - i * 0.08) / 0.4));
+      el.style.opacity = qi < 1 ? qi.toFixed(3) : '';
+      el.style.transform = qi < 1 ? 'translate3d(0,' + ((1 - qi) * 28).toFixed(1) + 'px,0)' : '';
+    });
+  }
+  function sichtbarEl(e) { return e.getClientRects().length > 0; }
+  function plane() { if (!geplant) { geplant = true; requestAnimationFrame(uebergang); } }
+
   var t0 = Date.now();
   (function warte() {
     var m = document.getElementById('main');
     var da = m && Object.keys(m).some(function (k) { return k.indexOf('__reactContainer') === 0; });
     var store = window.__griffner && window.__griffner.store;
     if ((da && store && document.getElementById('top')) || Date.now() - t0 > 15000) {
-      setTimeout(function () { pruefe(); setInterval(pruefe, 500); }, 300);
+      setTimeout(function () {
+        pruefe(); setInterval(pruefe, 500);
+        if (bis >= 2 && !still) { addEventListener('scroll', plane, { passive: true }); addEventListener('resize', function () { letzt = -1; plane(); }); setInterval(plane, 400); plane(); }
+      }, 300);
       return;
     }
     setTimeout(warte, 80);

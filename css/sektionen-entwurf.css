@@ -31,38 +31,32 @@ html[data-g1~="s2"] section[data-framer-name="Journey Brett"] > :not(.gx-neu) { 
 .gx-cta:focus-visible { outline: 2px solid var(--gelb); outline-offset: 4px; }
 @media (max-width: 809px) { .gx-cta { font-size: 10px; } }
 
-/* ---------- 2: Services auf einem Bildschirm ---------- */
-.gxs__in { min-height: 100vh; min-height: 100svh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; row-gap: clamp(24px, 4.5vh, 52px);
-  padding: clamp(96px, 12.5vh, 124px) var(--m) clamp(28px, 5vh, 52px); }
-.gxs__head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gut); align-items: start; }
-.gxs__h { grid-column: 1 / span 7; font-family: "GX Display", "Helvetica Neue", Arial, sans-serif; font-weight: 300; font-size: clamp(30px, 2.9vw, 52px);
+/* ---------- 2: Services auf einem Bildschirm (Runde 2, Paul: „even more simpler and clean“) ----------
+   Nur noch: großer Satz, Knopf darunter, unten drei Zeilen Planen, Bauen, Leben (keine Bilder, kein Nebentext). */
+.gxs { overflow: hidden; }
+.gxs__in { min-height: 100vh; min-height: 100svh; display: grid; grid-template-rows: minmax(0, 1fr) auto; row-gap: clamp(40px, 8vh, 96px);
+  padding: clamp(96px, 12.5vh, 124px) var(--m) clamp(32px, 6vh, 64px); transform-origin: 50% 0; }
+.gxs__head { align-self: center; display: grid; justify-items: start; row-gap: clamp(28px, 4.5vh, 44px); }
+.gxs__h { max-width: 15em; font-family: "GX Display", "Helvetica Neue", Arial, sans-serif; font-weight: 300; font-size: clamp(40px, 4.4vw, 76px);
   line-height: 1.02; text-transform: uppercase; text-wrap: balance; }
-.gxs__lead { grid-column: 9 / -1; justify-self: end; text-align: right; max-width: 19em; opacity: .7; text-wrap: pretty; }
-.gxs__cols { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gut); align-content: center; }
-.gxs__c { display: grid; grid-template-rows: auto auto; align-content: start; }
-.gxs__bild { position: relative; height: clamp(150px, 34vh, 360px); overflow: hidden; background: #000; }
-.gxs__bild video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; object-position: 50% var(--py, 10%); background: #000; }
-.gxs__txt { position: relative; margin-top: clamp(16px, 2.6vh, 26px); padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, .22); }
-.gxs__w { font-family: "GX Display", "Helvetica Neue", Arial, sans-serif; font-weight: 300; font-size: clamp(24px, 2.1vw, 36px); line-height: 1.02; text-transform: uppercase; }
-.gxs__x { margin-top: 10px !important; max-width: 25em; opacity: .8; text-wrap: pretty; }
-.gxs__foot { display: flex; justify-content: flex-end; }
-@media (max-width: 1199px) {
-  .gxs__bild { height: clamp(140px, 26vh, 280px); }
-  .gxs__x { font-size: .9375rem; }
-}
+.gxs__cols { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gut); }
+.gxs__c { padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, .22); }
+.gxs__w { font-family: "GX Text", "Helvetica Neue", Arial, sans-serif; font-weight: 600; font-size: 1.125rem; line-height: 1.25; letter-spacing: .06em; text-transform: uppercase; }
+.gxs__x { margin-top: 8px !important; max-width: 24em; font-size: .9375rem; line-height: 1.45; opacity: .7; text-wrap: pretty; }
 @media (max-width: 809px) {
-  .gxs__in { padding: 80px var(--m) 28px; row-gap: 26px; grid-template-rows: auto auto auto; align-content: center; }
-  .gxs__head { grid-template-columns: minmax(0, 1fr); }
-  .gxs__h { grid-column: 1; font-size: clamp(28px, 8vw, 36px); }
-  .gxs__lead { display: none; }
-  .gxs__cols { grid-template-columns: minmax(0, 1fr); row-gap: 20px; align-content: start; }
-  .gxs__c { grid-template-columns: 112px minmax(0, 1fr); grid-template-rows: auto; column-gap: 16px; align-items: start; }
-  .gxs__bild { height: 112px; }
-  .gxs__bild video { object-position: 50% var(--pym, 10%); scale: 1.5; transform-origin: 50% var(--pym, 10%); }
-  .gxs__txt { margin-top: 0; padding-top: 10px; }
-  .gxs__w { font-size: 22px; }
+  .gxs__in { padding: 88px var(--m) 32px; row-gap: 40px; }
+  .gxs__h { font-size: clamp(32px, 9vw, 44px); }
+  .gxs__head { align-self: start; padding-top: 4vh; row-gap: 24px; }
+  .gxs__cols { grid-template-columns: minmax(0, 1fr); row-gap: 18px; }
+  .gxs__c { padding-top: 12px; }
+  .gxs__w { font-size: .9375rem; }
   .gxs__x { margin-top: 6px !important; font-size: .875rem; line-height: 1.4; }
-  .gxs__foot { justify-content: flex-start; }
+}
+@media (max-width: 809px) and (max-height: 720px) {
+  .gxs__in { padding-top: 76px; padding-bottom: 24px; row-gap: 28px; }
+  .gxs__head { padding-top: 0; }
+  .gxs__cols { row-gap: 14px; }
+  .gxs__x { font-size: .8125rem; }
 }
 
 /* ---------- 3: Journey mit Gregor ---------- */
@@ -84,15 +78,9 @@ html[data-g1~="s2"] section[data-framer-name="Journey Brett"] > :not(.gx-neu) { 
   .gxj__bild { object-position: 46% 50%; }
 }
 
-/* Tablet hochkant: Bilder größer (sonst viel leeres Schwarz) */
-@media (min-width: 810px) and (max-width: 1199px) and (orientation: portrait) { .gxs__bild { height: clamp(200px, 26vh, 400px); } }
-/* kleine Handys (z. B. iPhone SE 375 × 667): alles ein wenig enger, damit es auf einen Bildschirm passt */
-@media (max-width: 809px) and (max-height: 720px) {
-  .gxs__in { padding-top: 70px; padding-bottom: 20px; row-gap: 18px; }
-  .gxs__h { font-size: 26px; }
-  .gxs__cols { row-gap: 14px; }
-  .gxs__c { grid-template-columns: 96px minmax(0, 1fr); }
-  .gxs__bild { height: 96px; }
-  .gxs__w { font-size: 20px; }
-  .gxs__x { font-size: .8125rem; }
-}
+/* ---------- Übergang 2 → 3 (Paul: „make a transition between the 2 sections“) ----------
+   Gregors Foto gleitet über die Services-Seite: die bleibt fast stehen (läuft mit 40 % mit), wird kleiner und dunkler;
+   das Foto setzt sich dabei von 112 % auf 100 %, Titel und Knopf kommen am Ende hoch. Nur Transform und Deckkraft,
+   gerechnet in js/sektionen-entwurf.js (uebergang). Bewegung reduzieren: alles steht. */
+.gxj__bild { transform-origin: 50% 100%; }
+html.gx-ue .gxs__in, html.gx-ue .gxj__bild, html.gx-ue .gxj__in > * { will-change: transform, opacity; }
