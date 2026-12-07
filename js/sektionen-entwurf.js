@@ -47,9 +47,8 @@
     laedt = true;
     var echt = location.origin + ((window.__g1 && window.__g1.echt) || location.pathname);
     import(new URL('js/sektionen-haus3d.js', echt).href).then(function (m) {
-      try { haus = m.createHaus({ bereich: bereich }); window.__gxHaus = haus; } catch (er) { console.warn('gx 3d', er); macheFlach(); return; }
-      plane();
-    }).catch(function (er) { console.warn('gx 3d', er); macheFlach(); });
+      return m.createHaus({ bereich: bereich });
+    }).then(function (h) { haus = h; window.__gxHaus = h; plane(); }).catch(function (er) { console.warn('gx 3d', er); macheFlach(); });
   }
   function macheFlach() { flach = true; [].forEach.call(document.querySelectorAll('.gxs'), function (s) { s.classList.add('gxs--flach'); s.classList.remove('gxs--still'); }); }
 

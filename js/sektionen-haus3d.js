@@ -28,7 +28,10 @@ const EXP = [.05, .5];                  // Ebenen heben auseinander
 const LAB = i => [.12 + i * .075, .2 + i * .075]; // Schild i erscheint
 const PMT = [.5, .7];                   // gelbe Linie wächst, Schlüssel kommt
 
-export function createHaus(opts = {}) {
+/* Aufbau in Schritten (Monitor 2026-12-07: ein Block von gut 300 ms auf einem 4x langsameren Telefon): zwischen den Schritten
+   bekommt der Browser das Bild zurück, am Ende werden die Shader im Hintergrund übersetzt, damit das erste Bild nicht stockt. */
+export async function createHaus(opts = {}) {
+  const pause = () => new Promise(r => setTimeout(r, 0)), mk = k => { if (opts.mess) opts.mess(k); };
   const phone = Math.min(innerWidth, innerHeight) < 600;
   const R = new T.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
   R.setPixelRatio(Math.min(devicePixelRatio || 1, phone ? 2 : 1.75));
@@ -42,6 +45,7 @@ export function createHaus(opts = {}) {
   const S = buildScene(T);
   S.pivot.position.copy(HC); S.root.position.copy(HC).multiplyScalar(-1);
   scene.add(S.pivot);
+  mk('szene'); await pause();
 
   /* nur die Ebenen und der Projektmanager bleiben */
   const KEEP = new Set(['pm']); LAGEN.forEach(l => l.units.forEach(n => KEEP.add(n)));
@@ -59,6 +63,7 @@ export function createHaus(opts = {}) {
   S.zones.forEach(z => setOp(z, 1));
   setOp(S.pm, 1);
 
+  mk('ebenen'); await pause();
   /* Licht wie im Film */
   { const pg = new T.PMREMGenerator(R), es = new T.Scene(), sg = new T.SphereGeometry(50, 48, 24), col = [], p = sg.attributes.position, c = new T.Color();
     for (let i = 0; i < p.count; i++) { const y = p.getY(i) / 50; if (y > .05) c.setRGB(.55 + .35 * y, .6 + .33 * y, .66 + .3 * y); else if (y > -.08) c.setRGB(.42, .45, .48); else c.setRGB(.05, .05, .05); col.push(c.r, c.g, c.b); }
@@ -72,6 +77,7 @@ export function createHaus(opts = {}) {
   const fill = new T.DirectionalLight(0xffffff, .9); fill.position.set(34, 18, 30); scene.add(fill);
   const rim = new T.DirectionalLight(0xffffff, .5); rim.position.set(20, 10, -34); scene.add(rim);
 
+  mk('licht'); await pause();
   /* Umriss jeder Ebene (nur sichtbare Teile), in Root-Koordinaten bei y = 0 */
   S.pivot.updateMatrixWorld(true);
   const sichtbarKette = o => { for (let x = o; x && x !== S.root; x = x.parent) if (!x.visible) return false; return true; };
@@ -113,7 +119,8 @@ export function createHaus(opts = {}) {
     lin.forEach((liste, m) => { const g = bau(liste, true); if (!g) return; u.add(new T.LineSegments(g, m)); liste.forEach(t => fertig.add(t.o)); });
     fertig.forEach(o => o.layers.disableAll());
   };
-  LAGEN.forEach(l => l.units.forEach(n => verschmelze(S.U[n])));
+  for (const l of LAGEN) for (const n of l.units) { verschmelze(S.U[n]); await pause(); }
+  mk('verschmolzen');
   /* Hub jeder Ebene, wenn ganz zerlegt: Oberkante der unteren plus Luft */
   const HUB = [0]; for (let i = 1; i < LAGEN.length; i++) HUB[i] = HUB[i - 1] + BOX[i - 1].max.y + LUFT - BOX[i].min.y;
   const TOP = HUB[LAGEN.length - 1] + BOX[LAGEN.length - 1].max.y;   // Oberkante der Außenanlagen (Bäume)
@@ -210,5 +217,16 @@ export function createHaus(opts = {}) {
     });
   }
 
+  /* Shader übersetzen, solange das Haus noch nicht im Bild ist; nur wo der Browser das nebenher kann (KHR_parallel_shader_compile),
+     sonst warnt three.js in der Konsole und das Vorwärmen unten übernimmt es */
+  if (R.compileAsync && R.extensions.has('KHR_parallel_shader_compile')) { try { await R.compileAsync(scene, cam); } catch (er) { /* dann beim Vorwärmen */ } }
+  mk('shader');
+  /* Jede Ebene einmal unsichtbar zeichnen (1×1 Pixel, Kamera weit weg, alles im Bild): Körper, Texturen und Schatten-Shader
+     kommen so Ebene für Ebene auf die Grafikkarte statt alle zusammen im ersten sichtbaren Bild. */
+  { const teile = LAGEN.flatMap(l => l.units.map(n => S.U[n])).concat([S.pm]).filter(Boolean), sicht = teile.map(u => u.visible);
+    R.setSize(1, 1, false); cam.aspect = 1; cam.position.copy(HC).addScaledVector(dir, 220); cam.lookAt(HC); cam.updateProjectionMatrix();
+    for (const t of teile) { teile.forEach(u => { u.visible = u === t; }); R.render(scene, cam); await pause(); }
+    teile.forEach((u, i) => { u.visible = sicht[i]; }); last = ''; }
+  mk('vorgewaermt');
   return { attach, resize, draw, renderer: R, scene: S, cam, HUB, BOX, TOP };
 }
