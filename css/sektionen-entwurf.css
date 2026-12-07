@@ -31,41 +31,40 @@ html[data-g1~="s2"] section[data-framer-name="Journey Brett"] > :not(.gx-neu) { 
 .gx-cta:focus-visible { outline: 2px solid var(--gelb); outline-offset: 4px; }
 @media (max-width: 809px) { .gx-cta { font-size: 10px; } }
 
-/* ---------- 2: Services (Runde 4) ----------
-   Paul: „one comes from the left then right then again left, stacked and asymmetric, also more space to the next section“.
-   Satz und Knopf oben, darunter drei 3D-Filme mit großem Titel daneben: links, rechts, links (die dritte eingerückt);
-   jede gleitet beim Scrollen von ihrer Seite herein (js/sektionen-entwurf.js, bewegung). Unten viel Schwarz als Anlauf zum Übergang. */
+/* ---------- 2: Services (Runde 5: kompakt) ----------
+   Paul: „I like the idea but make it smaller and compact cause we lose the cta“. Gleiche Idee (gestapelt, links / rechts / links,
+   jede gleitet von ihrer Seite herein), aber kleine Filme (höchstens 25 % der Bildschirmhöhe), die drei greifen im Zickzack
+   ineinander: Satz, Knopf und alle drei passen auf einen Bildschirm, der Knopf bleibt im Blick. Danach Schwarz als Anlauf zum Übergang. */
 .gxs { overflow: hidden; }
-.gxs__in { padding: clamp(96px, 12.5vh, 124px) var(--m) clamp(160px, 34vh, 380px); }
-.gxs__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 40px; flex-wrap: wrap; }
+.gxs__in { padding: clamp(96px, 12.5vh, 124px) var(--m) clamp(150px, 30vh, 340px); }
+.gxs__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 22px 40px; flex-wrap: wrap; }
 .gxs__h { max-width: 16em; font-family: "GX Display", "Helvetica Neue", Arial, sans-serif; font-weight: 300; font-size: clamp(28px, 2.5vw, 44px);
   line-height: 1.04; text-transform: uppercase; text-wrap: balance; }
 .gxs__head .gx-cta { margin-bottom: .35em; }
-.gxs__cols { list-style: none; padding: 0; margin-top: clamp(64px, 12vh, 140px) !important; display: grid; row-gap: clamp(72px, 13vh, 150px); }
-.gxs__c { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gut); align-items: end; }
-.gxs__bild { grid-row: 1; position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #000; }
+.gxs__cols { --fh: min(25vh, 18.5vw); list-style: none; padding: 0; margin-top: clamp(36px, 6vh, 64px) !important; display: grid; }
+.gxs__c { display: flex; align-items: flex-end; gap: clamp(16px, 2vw, 32px); }
+.gxs__c + .gxs__c { margin-top: calc(var(--fh) * -0.16); }
+.gxs__bild { flex: none; position: relative; height: var(--fh); width: calc(var(--fh) * 4 / 3); max-width: 58%; overflow: hidden; background: #000; }
 .gxs__bild video { position: absolute; left: 0; top: -8%; width: 100%; height: 116%; display: block; object-fit: cover; object-position: 50% var(--py, 10%);
   background: #000; animation: gxs-gleiten 12s ease-in-out infinite alternate; }
 @keyframes gxs-gleiten { from { transform: scale(1.04) translate(-1.5%, -1%); } to { transform: scale(1.1) translate(1.5%, 1%); } }
-.gxs__w { grid-row: 1; margin: 0 0 .1em !important; font-family: "GX Display", "Helvetica Neue", Arial, sans-serif; font-weight: 300;
-  font-size: clamp(28px, 2.8vw, 50px); line-height: 1.02; text-transform: uppercase; }
-.gxs__c--l .gxs__bild { grid-column: 1 / span 5; }
-.gxs__c--l .gxs__w { grid-column: 6 / span 4; }
-.gxs__c--r .gxs__bild { grid-column: 8 / span 5; }
-.gxs__c--r .gxs__w { grid-column: 3 / span 5; justify-self: end; text-align: right; }
-.gxs__c[data-n="3"] .gxs__bild { grid-column: 2 / span 5; }
-.gxs__c[data-n="3"] .gxs__w { grid-column: 7 / span 4; }
+.gxs__w { margin: 0 0 .1em !important; font-family: "GX Display", "Helvetica Neue", Arial, sans-serif; font-weight: 300;
+  font-size: clamp(22px, 2vw, 36px); line-height: 1.02; text-transform: uppercase; }
+/* Zickzack: links, rechts (etwas eingerückt), links (weiter eingerückt); der Titel steht jeweils auf der Innenseite direkt am Film */
+.gxs__c--r { flex-direction: row-reverse; padding-right: 6%; }
+.gxs__c--r .gxs__w { text-align: right; }
+.gxs__c[data-n="3"] { padding-left: 18%; }
 @media (max-width: 809px) {
-  .gxs__in { padding: 92px var(--m) 30vh; }
-  .gxs__head { flex-direction: column; align-items: flex-start; gap: 22px; }
+  .gxs__in { padding: 92px var(--m) 28vh; }
+  .gxs__head { flex-direction: column; align-items: flex-start; gap: 20px; }
   .gxs__h { font-size: clamp(26px, 7.4vw, 32px); }
   .gxs__head .gx-cta { margin-bottom: 0; }
-  .gxs__cols { margin-top: 56px !important; row-gap: 64px; }
-  .gxs__c { grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: 12px; row-gap: 14px; align-items: start; }
-  .gxs__w { grid-row: 2; font-size: clamp(24px, 7vw, 30px); }
-  .gxs__c--l .gxs__bild, .gxs__c--l .gxs__w { grid-column: 1 / span 5; }
-  .gxs__c--r .gxs__bild, .gxs__c--r .gxs__w { grid-column: 2 / span 5; }
-  .gxs__c[data-n="3"] .gxs__bild, .gxs__c[data-n="3"] .gxs__w { grid-column: 1 / span 5; }
+  .gxs__cols { --fh: min(18vh, 40vw); margin-top: 36px !important; }
+  .gxs__c { gap: 14px; }
+  .gxs__c + .gxs__c { margin-top: 14px; }
+  .gxs__w { font-size: clamp(20px, 5.8vw, 24px); }
+  .gxs__c--r { padding-right: 0; }
+  .gxs__c[data-n="3"] { padding-left: 8%; }
 }
 @media (prefers-reduced-motion: reduce) { .gxs__bild video { animation: none; } }
 

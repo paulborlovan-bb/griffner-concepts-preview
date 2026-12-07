@@ -1,4 +1,4 @@
-/* Entwürfe 2 (Services, Runde 4: Satz, Knopf, drei 3D-Filme mit Titel gestapelt links/rechts/links) und 3 (Journey mit Gregor, langer Übergang 2 → 3) auf der 1:1-Kopie von griffner.com
+/* Entwürfe 2 (Services, Runde 5: Satz, Knopf, drei kleine 3D-Filme im Zickzack links/rechts/links, kompakt auf einem Bildschirm) und 3 (Journey mit Gregor, langer Übergang 2 → 3) auf der 1:1-Kopie von griffner.com
    (startseite-sektionen.html; tools/startseite-1zu1.mjs sektionen schreibt diese Datei in die Seite). Aussehen: css/sektionen-entwurf.css.
    Die Entwürfe kommen in die bestehenden Framer-Sektionen „Services Band“ und „Journey Brett“ (deren alter Inhalt ist per CSS aus).
    Framers gemeinsamer Zustand (window.__griffner.store): die alten Sektionen melden ein Andockfeld für das gelbe Feld an, das bei
@@ -106,8 +106,8 @@
     var s = finde('.gxs');
     if (s) [].forEach.call(s.querySelectorAll('.gxs__c'), function (li, i) {
       var r = li.getBoundingClientRect();
-      var k = ease(cl((vh - r.top) / (vh * 0.7)));
-      var weit = mobil ? 64 : Math.min(innerWidth * 0.14, 220);
+      var k = ease(cl((vh - r.top) / (vh * 0.45)));
+      var weit = mobil ? 48 : Math.min(innerWidth * 0.1, 160);
       setze(li, k < 1 ? 'translate3d(' + ((1 - k) * weit * (i % 2 ? 1 : -1)).toFixed(1) + 'px,0,0)' : '', k < 1 ? k.toFixed(3) : '');
     });
     var j = finde('.gxj');
