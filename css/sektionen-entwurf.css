@@ -31,38 +31,51 @@ html[data-g1~="s2"] section[data-framer-name="Journey Brett"] > :not(.gx-neu) { 
 .gx-cta:focus-visible { outline: 2px solid var(--gelb); outline-offset: 4px; }
 @media (max-width: 809px) { .gx-cta { font-size: 10px; } }
 
-/* ---------- 2: Services auf einem Bildschirm (Runde 3) ----------
-   Paul: „keep animation, titles but not the subtext, make it smaller and clean“. Also: die drei 3D-Filme laufen wieder
-   (kleine Fenster, leichtes Gleiten wie heute), Titel und Knopf, unter jedem Film nur „Besser planen.“ usw., kein Nebentext. */
+/* ---------- 2: Services (Runde 4) ----------
+   Paul: „one comes from the left then right then again left, stacked and asymmetric, also more space to the next section“.
+   Satz und Knopf oben, darunter drei 3D-Filme mit großem Titel daneben: links, rechts, links (die dritte eingerückt);
+   jede gleitet beim Scrollen von ihrer Seite herein (js/sektionen-entwurf.js, bewegung). Unten viel Schwarz als Anlauf zum Übergang. */
 .gxs { overflow: hidden; }
-.gxs__in { min-height: 100vh; min-height: 100svh; display: grid; grid-template-rows: auto minmax(0, 1fr); row-gap: clamp(28px, 5vh, 56px);
-  padding: clamp(96px, 12.5vh, 124px) var(--m) clamp(36px, 7vh, 72px); transform-origin: 50% 0; }
+.gxs__in { padding: clamp(96px, 12.5vh, 124px) var(--m) clamp(160px, 34vh, 380px); }
 .gxs__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 40px; flex-wrap: wrap; }
 .gxs__h { max-width: 16em; font-family: "GX Display", "Helvetica Neue", Arial, sans-serif; font-weight: 300; font-size: clamp(28px, 2.5vw, 44px);
   line-height: 1.04; text-transform: uppercase; text-wrap: balance; }
 .gxs__head .gx-cta { margin-bottom: .35em; }
-.gxs__cols { align-self: center; list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gut); }
-.gxs__bild { position: relative; height: clamp(150px, 30vh, 300px); overflow: hidden; background: #000; }
+.gxs__cols { list-style: none; padding: 0; margin-top: clamp(64px, 12vh, 140px) !important; display: grid; row-gap: clamp(72px, 13vh, 150px); }
+.gxs__c { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gut); align-items: end; }
+.gxs__bild { grid-row: 1; position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #000; }
 .gxs__bild video { position: absolute; left: 0; top: -8%; width: 100%; height: 116%; display: block; object-fit: cover; object-position: 50% var(--py, 10%);
   background: #000; animation: gxs-gleiten 12s ease-in-out infinite alternate; }
 @keyframes gxs-gleiten { from { transform: scale(1.04) translate(-1.5%, -1%); } to { transform: scale(1.1) translate(1.5%, 1%); } }
-.gxs__w { margin-top: 16px !important; font-family: "GX Text", "Helvetica Neue", Arial, sans-serif; font-weight: 500; font-size: 12px; line-height: 1.2;
-  letter-spacing: .2em; text-transform: uppercase; }
+.gxs__w { grid-row: 1; margin: 0 0 .1em !important; font-family: "GX Display", "Helvetica Neue", Arial, sans-serif; font-weight: 300;
+  font-size: clamp(28px, 2.8vw, 50px); line-height: 1.02; text-transform: uppercase; }
+.gxs__c--l .gxs__bild { grid-column: 1 / span 5; }
+.gxs__c--l .gxs__w { grid-column: 6 / span 4; }
+.gxs__c--r .gxs__bild { grid-column: 8 / span 5; }
+.gxs__c--r .gxs__w { grid-column: 3 / span 5; justify-self: end; text-align: right; }
+.gxs__c[data-n="3"] .gxs__bild { grid-column: 2 / span 5; }
+.gxs__c[data-n="3"] .gxs__w { grid-column: 7 / span 4; }
 @media (max-width: 809px) {
-  .gxs__in { padding: 92px var(--m) 40px; row-gap: 36px; grid-template-rows: auto auto; align-content: center; }
+  .gxs__in { padding: 92px var(--m) 30vh; }
   .gxs__head { flex-direction: column; align-items: flex-start; gap: 22px; }
   .gxs__h { font-size: clamp(26px, 7.4vw, 32px); }
   .gxs__head .gx-cta { margin-bottom: 0; }
-  .gxs__cols { column-gap: 10px; }
-  .gxs__bild { height: auto; aspect-ratio: 3 / 4; }
-  .gxs__bild video { object-position: 50% var(--pym, 10%); }
-  .gxs__w { margin-top: 12px !important; font-size: 10px; letter-spacing: .12em; line-height: 1.35; }
+  .gxs__cols { margin-top: 56px !important; row-gap: 64px; }
+  .gxs__c { grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: 12px; row-gap: 14px; align-items: start; }
+  .gxs__w { grid-row: 2; font-size: clamp(24px, 7vw, 30px); }
+  .gxs__c--l .gxs__bild, .gxs__c--l .gxs__w { grid-column: 1 / span 5; }
+  .gxs__c--r .gxs__bild, .gxs__c--r .gxs__w { grid-column: 2 / span 5; }
+  .gxs__c[data-n="3"] .gxs__bild, .gxs__c[data-n="3"] .gxs__w { grid-column: 1 / span 5; }
 }
 @media (prefers-reduced-motion: reduce) { .gxs__bild video { animation: none; } }
 
-/* ---------- 3: Journey mit Gregor ---------- */
-.gxj { height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; }
-.gxj__bild { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; object-position: 50% 42%; }
+/* ---------- 3: Journey mit Gregor (Runde 4: lange Laufstrecke mit stehender Bühne) ----------
+   Die Sektion ist 2,6 Bildschirme hoch, die Bühne steht (sticky). Gregors Foto steigt langsam von unten herauf (js: bewegung),
+   setzt sich, dann kommen Titel und Knopf. Bewegung reduzieren: ein Bildschirm, alles steht. */
+.gxj { height: 260vh; height: 260svh; }
+.gxj__stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #000; }
+.gxj__foto { position: absolute; inset: 0; will-change: transform; }
+.gxj__bild { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; object-position: 50% 42%; transform-origin: 50% 100%; will-change: transform; }
 .gxj__schatten { position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(180deg, rgba(0, 0, 0, .38) 0, rgba(0, 0, 0, 0) 20%, rgba(0, 0, 0, 0) 46%, rgba(0, 0, 0, .66) 100%); }
 .gxj__in { position: relative; z-index: 1; height: 100%; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gut);
@@ -75,13 +88,5 @@ html[data-g1~="s2"] section[data-framer-name="Journey Brett"] > :not(.gx-neu) { 
   .gxj__h { grid-column: 1; font-size: clamp(32px, 9vw, 44px); }
   .gxj__in .gx-cta { grid-column: 1; justify-self: start; margin-bottom: 0; }
 }
-@media (max-width: 809px) {
-  .gxj__bild { object-position: 46% 50%; }
-}
-
-/* ---------- Übergang 2 → 3 (Paul: „make a transition between the 2 sections“) ----------
-   Gregors Foto gleitet über die Services-Seite: die bleibt fast stehen (läuft mit 40 % mit), wird kleiner und dunkler;
-   das Foto setzt sich dabei von 112 % auf 100 %, Titel und Knopf kommen am Ende hoch. Nur Transform und Deckkraft,
-   gerechnet in js/sektionen-entwurf.js (uebergang). Bewegung reduzieren: alles steht. */
-.gxj__bild { transform-origin: 50% 100%; }
-html.gx-ue .gxs__in, html.gx-ue .gxj__bild, html.gx-ue .gxj__in > * { will-change: transform, opacity; }
+@media (max-width: 809px) { .gxj__bild { object-position: 46% 50%; } }
+@media (prefers-reduced-motion: reduce) { .gxj { height: 100vh; height: 100svh; } }

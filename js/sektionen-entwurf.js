@@ -1,4 +1,4 @@
-/* Entwürfe 2 (Services auf einem Bildschirm, Runde 3: Satz, Knopf, drei kleine 3D-Filme mit Titel, kein Nebentext) und 3 (Journey mit Gregor, Übergang 2 → 3) auf der 1:1-Kopie von griffner.com
+/* Entwürfe 2 (Services, Runde 4: Satz, Knopf, drei 3D-Filme mit Titel gestapelt links/rechts/links) und 3 (Journey mit Gregor, langer Übergang 2 → 3) auf der 1:1-Kopie von griffner.com
    (startseite-sektionen.html; tools/startseite-1zu1.mjs sektionen schreibt diese Datei in die Seite). Aussehen: css/sektionen-entwurf.css.
    Die Entwürfe kommen in die bestehenden Framer-Sektionen „Services Band“ und „Journey Brett“ (deren alter Inhalt ist per CSS aus).
    Framers gemeinsamer Zustand (window.__griffner.store): die alten Sektionen melden ein Andockfeld für das gelbe Feld an, das bei
@@ -15,7 +15,6 @@
   /* Texte von heute (Services Band und Journey Brett auf griffner.com) */
   var SERVICES = {
     titel: 'Hausbau ist komplex. Wir nehmen dir das ab.',
-    lead: 'Nicht nur für dein Haus, sondern für dein ganzes Projekt.',
     knopf: 'Services entdecken', ziel: './services',
     teile: [
       { wort: 'Besser planen.', film: 'ZJdT6FFnRy77UrjqsXZBAyOXB2o.mp4', bild: 'Nkso7TsZqomSvh7BBpUuI5ei1I.jpg', py: '14%', pym: '12%' },
@@ -28,8 +27,9 @@
   function servicesHtml() {
     var h = '<div class="gxs__in"><header class="gxs__head"><h2 class="gxs__h">' + SERVICES.titel + '</h2>' +
       '<a class="gx-cta" href="' + SERVICES.ziel + '">' + SERVICES.knopf + PF + '</a></header><ol class="gxs__cols">';
-    SERVICES.teile.forEach(function (t) {
-      h += '<li class="gxs__c"><div class="gxs__bild" aria-hidden="true" style="--py:' + t.py + ';--pym:' + t.pym + '">' +
+    // gestapelt und asymmetrisch: links, rechts, links (die dritte etwas eingerückt); jede kommt von ihrer Seite herein
+    SERVICES.teile.forEach(function (t, i) {
+      h += '<li class="gxs__c gxs__c--' + (i % 2 ? 'r' : 'l') + '" data-n="' + (i + 1) + '"><div class="gxs__bild" aria-hidden="true" style="--py:' + t.py + '">' +
         '<video muted loop playsinline preload="none" poster="' + IMG + t.bild + '" data-film="' + FILM + t.film + '"></video></div>' +
         '<h3 class="gxs__w">' + t.wort + '</h3></li>';
     });
@@ -46,9 +46,10 @@
   }, { threshold: 0.2 }) : null;
   function journeyHtml() {
     var u = IMG + JOURNEY.bild;
-    return '<img class="gxj__bild" src="' + u + '?scale-down-to=2048" srcset="' + u + '?scale-down-to=1024 1024w, ' + u + '?scale-down-to=2048 2048w, ' + u + ' 2400w" sizes="100vw" alt="' + JOURNEY.alt + '" loading="lazy" decoding="async">' +
-      '<div class="gxj__schatten" aria-hidden="true"></div>' +
-      '<div class="gxj__in"><h2 class="gxj__h">' + JOURNEY.titel + '</h2><a class="gx-cta" href="' + JOURNEY.ziel + '">' + JOURNEY.knopf + PF + '</a></div>';
+    // Laufstrecke (css .gxj) mit stehender Bühne: das Foto steigt langsam von unten herauf, dann Titel und Knopf
+    return '<div class="gxj__stage"><div class="gxj__foto"><img class="gxj__bild" src="' + u + '?scale-down-to=2048" srcset="' + u + '?scale-down-to=1024 1024w, ' + u + '?scale-down-to=2048 2048w, ' + u + ' 2400w" sizes="100vw" alt="' + JOURNEY.alt + '" decoding="async">' +
+      '<div class="gxj__schatten" aria-hidden="true"></div></div>' +
+      '<div class="gxj__in"><h2 class="gxj__h">' + JOURNEY.titel + '</h2><a class="gx-cta" href="' + JOURNEY.ziel + '">' + JOURNEY.knopf + PF + '</a></div></div>';
   }
 
   var TEILE = [];
@@ -88,37 +89,42 @@
     if (store.darkZones) store.darkZones.forEach(function (z) { if (z.el && z.el.classList && z.el.classList.contains('gx-neu') && !z.el.isConnected) store.darkZones.delete(z); });
   }
 
-  /* Übergang 2 → 3: Gregors Foto gleitet über die Services-Seite (css/sektionen-entwurf.css, „Übergang“).
-     p = wie weit die Journey-Sektion von unten hereingekommen ist (0 = Oberkante am unteren Rand, 1 = oben angekommen). */
+  /* Bewegung beim Scrollen (nur Transform und Deckkraft, ein Durchlauf je Bild):
+     - Services: jede der drei Zeilen gleitet von ihrer Seite herein (links, rechts, links), gekoppelt an die Scrollstelle
+     - Übergang 2 → 3 (Paul: länger, mehr Platz, ganz weich): die Journey-Sektion ist eine Laufstrecke von 2,6 Bildschirmen mit
+       stehender Bühne. Gregors Foto steigt vom Hereinkommen der Sektion an mit gut halber Scrollgeschwindigkeit von unten herauf
+       (deckt nach 1,8 Bildschirmen), setzt sich dabei von 114 % auf 100 %, danach kommen Titel und Knopf hoch, dann Ruhe. */
   var ease = function (x) { return 1 - Math.pow(1 - x, 3); };
   var cl = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; };
-  var letzt = -1, geplant = false;
-  function uebergang() {
-    geplant = false;
-    var j = [].slice.call(document.querySelectorAll('.gxj')).find(sichtbarEl), s = [].slice.call(document.querySelectorAll('.gxs')).find(sichtbarEl);
-    if (!j) return;
-    var vh = innerHeight, r = j.getBoundingClientRect();
-    var p = cl((vh - r.top) / vh);
-    if (p === letzt) return; letzt = p;
-    document.documentElement.classList.toggle('gx-ue', p > 0 && p < 1);
-    var e = ease(p);
-    if (s) {
-      var si = s.querySelector('.gxs__in');
-      // läuft nur mit 40 % mit (bleibt fast stehen), wird etwas kleiner und dunkler
-      si.style.transform = p > 0 ? 'translate3d(0,' + (p * vh * 0.6).toFixed(1) + 'px,0) scale(' + (1 - 0.06 * e).toFixed(4) + ')' : '';
-      si.style.opacity = p > 0 ? (1 - 0.75 * e).toFixed(3) : '';
-    }
-    var img = j.querySelector('.gxj__bild');
-    if (img) img.style.transform = p < 1 ? 'scale(' + (1.12 - 0.12 * e).toFixed(4) + ')' : '';
-    // Titel und Knopf kommen im letzten Drittel hoch
-    [].forEach.call(j.querySelectorAll('.gxj__in > *'), function (el, i) {
-      var qi = ease(cl((p - 0.55 - i * 0.08) / 0.4));
-      el.style.opacity = qi < 1 ? qi.toFixed(3) : '';
-      el.style.transform = qi < 1 ? 'translate3d(0,' + ((1 - qi) * 28).toFixed(1) + 'px,0)' : '';
-    });
-  }
+  var geplant = false;
   function sichtbarEl(e) { return e.getClientRects().length > 0; }
-  function plane() { if (!geplant) { geplant = true; requestAnimationFrame(uebergang); } }
+  function finde(sel) { return [].slice.call(document.querySelectorAll(sel)).find(sichtbarEl); }
+  function setze(el, t, o) { if (el._t !== t) { el.style.transform = t; el._t = t; } if (el._o !== o) { el.style.opacity = o; el._o = o; } }
+  function bewegung() {
+    geplant = false;
+    var vh = innerHeight, mobil = innerWidth < 810;
+    var s = finde('.gxs');
+    if (s) [].forEach.call(s.querySelectorAll('.gxs__c'), function (li, i) {
+      var r = li.getBoundingClientRect();
+      var k = ease(cl((vh - r.top) / (vh * 0.7)));
+      var weit = mobil ? 64 : Math.min(innerWidth * 0.14, 220);
+      setze(li, k < 1 ? 'translate3d(' + ((1 - k) * weit * (i % 2 ? 1 : -1)).toFixed(1) + 'px,0,0)' : '', k < 1 ? k.toFixed(3) : '');
+    });
+    var j = finde('.gxj');
+    if (j) {
+      var rj = j.getBoundingClientRect(), sc = vh - rj.top, S = 1.8 * vh;
+      var foto = j.querySelector('.gxj__foto'), img = j.querySelector('.gxj__bild');
+      var off = Math.max(0, vh * (1 - sc / S) - Math.max(0, rj.top));
+      setze(foto, off > 0 ? 'translate3d(0,' + off.toFixed(1) + 'px,0)' : '', '');
+      var z = ease(cl((sc - 0.35 * S) / (0.65 * S + 0.25 * vh)));
+      setze(img, z < 1 ? 'scale(' + (1.14 - 0.14 * z).toFixed(4) + ')' : '', '');
+      [].forEach.call(j.querySelectorAll('.gxj__in > *'), function (el, i) {
+        var q = ease(cl((sc - S - i * 0.1 * vh) / (0.4 * vh)));
+        setze(el, q < 1 ? 'translate3d(0,' + ((1 - q) * 32).toFixed(1) + 'px,0)' : '', q < 1 ? q.toFixed(3) : '');
+      });
+    }
+  }
+  function plane() { if (!geplant) { geplant = true; requestAnimationFrame(bewegung); } }
 
   var t0 = Date.now();
   (function warte() {
@@ -128,7 +134,7 @@
     if ((da && store && document.getElementById('top')) || Date.now() - t0 > 15000) {
       setTimeout(function () {
         pruefe(); setInterval(pruefe, 500);
-        if (bis >= 2 && !still) { addEventListener('scroll', plane, { passive: true }); addEventListener('resize', function () { letzt = -1; plane(); }); setInterval(plane, 400); plane(); }
+        if (!still) { addEventListener('scroll', plane, { passive: true }); addEventListener('resize', plane); setInterval(plane, 400); plane(); }
       }, 300);
       return;
     }
