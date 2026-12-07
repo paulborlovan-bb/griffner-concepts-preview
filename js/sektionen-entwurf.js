@@ -1,4 +1,4 @@
-/* Entwürfe 2 (Services auf einem Bildschirm, Runde 2: nur Satz, Knopf, drei Zeilen) und 3 (Journey mit Gregor, Übergang 2 → 3) auf der 1:1-Kopie von griffner.com
+/* Entwürfe 2 (Services auf einem Bildschirm, Runde 3: Satz, Knopf, drei kleine 3D-Filme mit Titel, kein Nebentext) und 3 (Journey mit Gregor, Übergang 2 → 3) auf der 1:1-Kopie von griffner.com
    (startseite-sektionen.html; tools/startseite-1zu1.mjs sektionen schreibt diese Datei in die Seite). Aussehen: css/sektionen-entwurf.css.
    Die Entwürfe kommen in die bestehenden Framer-Sektionen „Services Band“ und „Journey Brett“ (deren alter Inhalt ist per CSS aus).
    Framers gemeinsamer Zustand (window.__griffner.store): die alten Sektionen melden ein Andockfeld für das gelbe Feld an, das bei
@@ -9,7 +9,7 @@
   var bis = (window.__g1 && window.__g1.schritt) || 0;
   if (!bis) return;
   var PF = '<svg viewBox="0 0 14 10" aria-hidden="true"><path d="M0 5h12.5M8.5 1l4 4-4 4"/></svg>';
-  var IMG = 'https://framerusercontent.com/images/';
+  var IMG = 'https://framerusercontent.com/images/', FILM = 'https://framerusercontent.com/assets/';
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* Texte von heute (Services Band und Journey Brett auf griffner.com) */
@@ -18,9 +18,9 @@
     lead: 'Nicht nur für dein Haus, sondern für dein ganzes Projekt.',
     knopf: 'Services entdecken', ziel: './services',
     teile: [
-      { wort: 'Besser planen.', satz: 'Bevor gebaut wird, weißt du, was möglich ist und was dein Projekt kostet.' },
-      { wort: 'Besser bauen.', satz: 'Wir steuern dein Projekt und die Baustelle, mit einem persönlichen Ansprechpartner an deiner Seite.' },
-      { wort: 'Besser leben.', satz: 'Ein Zuhause, das sich jeden Tag gut anfühlt, und ein Service, der auch nach dem Einzug bleibt.' },
+      { wort: 'Besser planen.', film: 'ZJdT6FFnRy77UrjqsXZBAyOXB2o.mp4', bild: 'Nkso7TsZqomSvh7BBpUuI5ei1I.jpg', py: '14%', pym: '12%' },
+      { wort: 'Besser bauen.', film: 'ykwwwLvnp30SaExr6UrOC87jA.mp4', bild: 'RmMh3KQ2YSn3JUMcnwLi3YMnt0.jpg', py: '2%', pym: '0%' },
+      { wort: 'Besser leben.', film: 'gqSv81ui39uSxjBjVkYdvZGUlPk.mp4', bild: 'UTtPRwJyFAre7dEWirxBkLDwWTw.jpg', py: '24%', pym: '14%' },
     ],
   };
   var JOURNEY = { titel: 'Das ist die GRIFFNER Journey.', knopf: 'Journey entdecken', ziel: './journey', bild: 'OnyU0vHMXRCLs7597ROVJY7K9A.jpg', alt: 'Gregor auf dem Weg bei GRIFFNER' };
@@ -28,9 +28,22 @@
   function servicesHtml() {
     var h = '<div class="gxs__in"><header class="gxs__head"><h2 class="gxs__h">' + SERVICES.titel + '</h2>' +
       '<a class="gx-cta" href="' + SERVICES.ziel + '">' + SERVICES.knopf + PF + '</a></header><ol class="gxs__cols">';
-    SERVICES.teile.forEach(function (t) { h += '<li class="gxs__c"><h3 class="gxs__w">' + t.wort + '</h3><p class="gxs__x">' + t.satz + '</p></li>'; });
+    SERVICES.teile.forEach(function (t) {
+      h += '<li class="gxs__c"><div class="gxs__bild" aria-hidden="true" style="--py:' + t.py + ';--pym:' + t.pym + '">' +
+        '<video muted loop playsinline preload="none" poster="' + IMG + t.bild + '" data-film="' + FILM + t.film + '"></video></div>' +
+        '<h3 class="gxs__w">' + t.wort + '</h3></li>';
+    });
     return h + '</ol></div>';
   }
+
+  /* Die drei Filme laufen nur, solange sie im Bild sind (laden erst dann); Bewegung reduzieren: nur Standbilder */
+  var io = !still && 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      var v = e.target;
+      if (e.isIntersecting) { if (!v.src) { v.src = v.dataset.film; v.preload = 'auto'; } var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+      else if (!v.paused) v.pause();
+    });
+  }, { threshold: 0.2 }) : null;
   function journeyHtml() {
     var u = IMG + JOURNEY.bild;
     return '<img class="gxj__bild" src="' + u + '?scale-down-to=2048" srcset="' + u + '?scale-down-to=1024 1024w, ' + u + '?scale-down-to=2048 2048w, ' + u + ' 2400w" sizes="100vw" alt="' + JOURNEY.alt + '" loading="lazy" decoding="async">' +
@@ -53,6 +66,7 @@
         if (!neu) {
           neu = document.createElement('div'); neu.className = t.cls; neu.setAttribute('data-gx', t.name); neu.innerHTML = t.html();
           sec.appendChild(neu);
+          if (io) [].forEach.call(neu.querySelectorAll('video[data-film]'), function (v) { io.observe(v); });
         }
         if (!neu._gx && sichtbar(sec)) {
           var z = { el: neu, on: function () { return true; } };
