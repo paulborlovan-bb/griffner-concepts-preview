@@ -4,7 +4,7 @@
    einen Raum in Liste und Plan zusammen hervor.
    root: Abschnitt mit [data-ff-draw], [data-ff-list="eg|og"] ol, [data-ff-floor] Knöpfen und .ff-rooms li. */
 import { $, $$ } from './core.js';
-import { planRooms, fmtM2 } from './plan2d-rooms.js';
+import { planRooms, roomM2 } from './plan2d-rooms.js';
 
 const N2 = n => String(n).padStart(2, '0');
 
@@ -16,7 +16,7 @@ export async function initPlan(F, { root = document, src = 'assets/img/plan2d-fr
   host.innerHTML = await fetch(src).then(r => r.text());
   const svg = $('svg', host), V = JSON.parse(svg.dataset.views);
   const rooms = planRooms(F).filter(r => !r.part);
-  const row = r => `<span class="info">${N2(r.i)}</span><b>${r.list}</b><span>${fmtM2(r.area)}</span>`;
+  const row = r => `<span class="info">${N2(r.i)}</span><b>${r.list}</b><span>${roomM2(r)}</span>`;
   ['eg', 'og'].forEach(fl => {
     const ol = $(`[data-ff-list="${fl}"] ol`, root);
     if (ol) ol.innerHTML = rooms.filter(r => r.floor === fl)
@@ -57,7 +57,7 @@ export async function initPlan(F, { root = document, src = 'assets/img/plan2d-fr
       $$('.ff-rooms li', root).forEach(l => $('button', l).setAttribute('aria-pressed', String(l.dataset.i === sel)));
       const r = rooms.find(x => String(x.i) === sel);
       if (r && phone.matches && r.floor !== cur) { cur = r.floor; view(); }
-      if (out) out.innerHTML = r ? `<span class="info">${FL[r.floor]}</span><b>${r.list}</b><span>${fmtM2(r.area)}</span>` : hint;
+      if (out) out.innerHTML = r ? `<span class="info">${FL[r.floor]}</span><b>${r.list}</b><span>${roomM2(r)}</span>` : hint;
       root.classList.toggle('has-pick', !!r);
       hl(null);
     };
