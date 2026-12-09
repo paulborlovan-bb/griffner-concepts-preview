@@ -119,5 +119,99 @@ function steckbrief(el) {
   </li>`).join('')}</ul>`;
 }
 
-const V = { liste, raster, index, vergleich, steckbrief };
+// ---------- Runde 2 (09.12., Paul: „scroll based, simpler, clean, modern“): 06 Bühne, 07 Querfahrt, 08 Zeilen ----------
+// Ein Takt für alle: ein requestAnimationFrame je Scroll, jede Variante meldet ihre Funktion an
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const barH = () => document.querySelector('.vb')?.offsetHeight || 0;
+const TICKS = []; let tRaf = 0;
+const run = () => { tRaf = 0; TICKS.forEach((f) => f()); };
+const onScroll = (f) => {
+  if (!TICKS.length) { const q = () => { if (!tRaf) tRaf = requestAnimationFrame(run); }; addEventListener('scroll', q, { passive: true }); addEventListener('resize', q); }
+  TICKS.push(f); f();
+};
+const fz = (a) => a.fakten.map(esc).join('<i aria-hidden="true"> / </i>');
+
+// 06 Bühne: die Seite bleibt stehen, Scrollen schaltet die acht Merkmale weiter (Liste links, Bild rechts)
+function buehne(el) {
+  el.innerHTML = `<div class="a6"><div class="a6__pin">
+  <div class="a6__l">
+    <p class="a6__k inf dim">${esc(UMFANG.acht.info)}</p>
+    <h2 class="a6__h dsp">${esc(UMFANG.acht.h)}</h2>
+    <ol class="a6__nav" aria-label="Die acht Merkmale">${ACHT.map((a, i) => `<li><button type="button" data-i="${i}" aria-current="${!i}"><span class="inf">${a.nr}</span><span class="dsp">${titel(a)}</span></button></li>`).join('')}</ol>
+  </div>
+  <div class="a6__r">
+    <div class="a6__ph">${ACHT.map((a, i) => `<img src="${foto(a, 2048)}" alt="${esc(a.alt)}"${i ? ' loading="lazy"' : ' class="is-on"'} decoding="async">`).join('')}</div>
+    <div class="a6__cap" aria-live="polite"><p class="a6__nr inf"><span data-nr>01</span> / 08</p><div><p class="a6__nm dsp" data-nm>${titel(ACHT[0])}</p><p class="a6__claim" data-claim>${esc(ACHT[0].claim)}</p></div><p class="a6__fk" data-fk>${fz(ACHT[0])}</p></div>
+    <div class="a6__bar" aria-hidden="true"><span></span></div>
+  </div>
+</div></div>`;
+  const sec = el.querySelector('.a6'), pin = el.querySelector('.a6__pin'), btn = [...el.querySelectorAll('.a6__nav button')];
+  const ph = [...el.querySelectorAll('.a6__ph img')], bar = el.querySelector('.a6__bar span');
+  const nr = el.querySelector('[data-nr]'), nm = el.querySelector('[data-nm]'), claim = el.querySelector('[data-claim]'), fkb = el.querySelector('[data-fk]');
+  const runLen = () => sec.offsetHeight - pin.offsetHeight;
+  let cur = 0;
+  const go = (i) => {
+    if (i === cur) return; cur = i; const a = ACHT[i];
+    btn.forEach((b, k) => b.setAttribute('aria-current', String(k === i)));
+    ph.forEach((p, k) => { p.classList.toggle('is-on', k === i); if (Math.abs(k - i) === 1) p.loading = 'eager'; });
+    nr.textContent = a.nr; nm.textContent = a.name + '.'; claim.textContent = a.claim; fkb.innerHTML = fz(a);
+  };
+  btn.forEach((b, i) => b.addEventListener('click', () => {
+    const top = scrollY + sec.getBoundingClientRect().top - barH();
+    scrollTo({ top: top + ((i + 0.5) / 8) * runLen(), behavior: reduce ? 'auto' : 'smooth' });
+  }));
+  onScroll(() => {
+    const p = clamp((barH() - sec.getBoundingClientRect().top) / Math.max(1, runLen()));
+    bar.style.transform = `scaleX(${p.toFixed(4)})`;
+    go(Math.min(7, Math.floor(p * 8)));
+  });
+}
+
+// 07 Querfahrt: die Seite bleibt stehen, Scrollen schiebt eine Reihe aus acht Karten nach links
+function quer(el) {
+  el.innerHTML = `<div class="a7"><div class="a7__pin">
+  <div class="a7__tr">
+    <div class="a7__intro"><p class="inf dim">${esc(UMFANG.acht.info)}</p><h2 class="dsp">${esc(UMFANG.acht.h)}</h2><p>${esc(UMFANG.acht.txt)}</p></div>
+    ${ACHT.map((a) => `<article class="a7__c"><figure><img src="${foto(a, 1024)}" srcset="${foto(a, 512)} 512w, ${foto(a, 1024)} 1024w" sizes="(max-width:760px) 72vw, 24vw" alt="${esc(a.alt)}" decoding="async"></figure><p class="inf">${a.nr}</p><h3 class="dsp">${titel(a)}</h3><p class="a7__cl">${esc(a.claim)}</p></article>`).join('')}
+  </div>
+  <div class="a7__foot"><span class="inf" data-cnt>01 / 08</span><div class="a7__bar" aria-hidden="true"><span></span></div></div>
+</div></div>`;
+  const sec = el.querySelector('.a7'), pin = el.querySelector('.a7__pin'), tr = el.querySelector('.a7__tr'), bar = el.querySelector('.a7__bar span'), cnt = el.querySelector('[data-cnt]');
+  const cards = [...el.querySelectorAll('.a7__c')];
+  let over = 0, pos = [];
+  const size = () => { over = Math.max(0, tr.scrollWidth - innerWidth); sec.style.height = pin.offsetHeight + over + 'px'; pos = cards.map((c) => c.offsetLeft + c.offsetWidth / 2); };
+  size(); addEventListener('resize', size);
+  onScroll(() => {
+    const p = clamp((barH() - sec.getBoundingClientRect().top) / Math.max(1, over));
+    tr.style.transform = `translate3d(${(-p * over).toFixed(1)}px,0,0)`;
+    bar.style.transform = `scaleX(${p.toFixed(4)})`;
+    // Zähler: die Karte, die der Bildmitte am nächsten ist (am Anfang die erste)
+    let best = 0, d = 1e9; pos.forEach((x, i) => { const m = Math.abs(x - p * over - innerWidth * 0.55); if (m < d) { d = m; best = i; } });
+    cnt.textContent = `${ACHT[best].nr} / 08`;
+  });
+}
+
+// 08 Zeilen: acht große Namen untereinander; die Zeile in der Bildmitte füllt sich, zeigt ihren Satz und ihr Bild
+function zeilen(el) {
+  el.innerHTML = `<div class="a8">${KOPF}<div class="a8__g">
+  <ol class="a8__l">${ACHT.map((a, i) => `<li class="a8__r${i ? '' : ' is-on'}"><span class="a8__nr inf">${a.nr}</span><div><h3 class="a8__n dsp">${titel(a)}</h3><p class="a8__c">${esc(a.claim)}</p></div><img class="a8__th" src="${foto(a, 512)}" alt="" loading="lazy" decoding="async"></li>`).join('')}</ol>
+  <div class="a8__side" aria-hidden="true"><div class="a8__ph">${ACHT.map((a, i) => `<img src="${foto(a, 1024)}" alt=""${i ? '' : ' class="is-on"'} decoding="async">`).join('')}</div></div>
+</div></div>`;
+  const rows = [...el.querySelectorAll('.a8__r')], ph = [...el.querySelectorAll('.a8__ph img')];
+  let cur = 0;
+  onScroll(() => {
+    const mid = barH() + (innerHeight - barH()) * 0.5;
+    let best = cur, d = 1e9;
+    rows.forEach((r, i) => {
+      const b = r.getBoundingClientRect(), c = b.top + b.height / 2, dist = Math.abs(c - mid);
+      r.style.setProperty('--o', (0.16 + 0.84 * clamp(1 - dist / (innerHeight * 0.32))).toFixed(3));
+      if (dist < d) { d = dist; best = i; }
+    });
+    if (best === cur) return; cur = best;
+    rows.forEach((r, i) => r.classList.toggle('is-on', i === best));
+    ph.forEach((p, i) => p.classList.toggle('is-on', i === best));
+  });
+}
+
+const V = { liste, raster, index, vergleich, steckbrief, buehne, quer, zeilen };
 document.querySelectorAll('[data-acht]').forEach((el) => V[el.dataset.acht]?.(el));

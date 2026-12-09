@@ -237,5 +237,93 @@ function v5() {
   onFilter = (f) => { typ = f; row.scrollLeft = 0; upd(); wall(-1); };
 }
 
-({ 1: v1, 2: v2, 3: v3, 4: v4, 5: v5 })[V]?.();
+// ---------- Runde 2 (09.12., Paul: „scroll based, simpler, clean, modern“): 6 Folge · 7 Querfahrt · 8 Geteilt ----------
+// Nur die neun Häuser groß; Wohnbau und Büro (kleine Bilder im CMS) als ruhige Reihe darunter. Kein Filter.
+const HAUS = ALL.filter((p) => p.typ === 'haus');
+const BAU = ALL.filter((p) => p.typ === 'bau');
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const barH = () => $('.vb')?.offsetHeight || 0;
+const TICKS = []; let tRaf = 0;
+const run = () => { tRaf = 0; TICKS.forEach((f) => f()); };
+const onScroll = (f) => {
+  if (!TICKS.length) { const q = () => { if (!tRaf) tRaf = requestAnimationFrame(run); }; addEventListener('scroll', q, { passive: true }); addEventListener('resize', q); }
+  TICKS.push(f); f();
+};
+const kopfS = (sub, cls = '') => `<header class="ph wrap ${cls}"><div><p class="inf dim" style="margin:0 0 18px">Das hier ist kein Rendering.</p><h1 class="ph__h dsp">Projects<sup>(${N.alle})</sup></h1></div>${sub ? `<p class="ph__sub">${sub}</p>` : ''}</header>`;
+const weitere = () => `<section class="pw wrap" aria-label="Wohnbau und Büro"><div class="pw__h"><h2 class="inf">Wohnbau und Büro</h2><span class="inf dim">(${String(BAU.length).padStart(2, '0')})</span></div>
+  <div class="pw__g">${BAU.map((p) => `<a class="pw__it" href="#" data-p="${ALL.indexOf(p)}"><figure>${pic(p, 0, 1024, '', '(max-width:760px) 50vw, 25vw')}</figure><span class="dsp">${esc(p.name)}</span><small>${esc(p.region)}</small></a>`).join('')}</div></section>`;
+const bindOpen = (sel) => $$(sel).forEach((a) => a.addEventListener('click', opener(ALL[+a.dataset.p])));
+
+// 6 Folge: ein Haus nach dem anderen, groß. Das Bild öffnet sich beim Hereinscrollen (Rand geht auf, Zoom geht zurück)
+function v6() {
+  app.innerHTML = kopfS('Neun Häuser, eins nach dem anderen. Ein Klick zeigt alle Bilder.') + `<div class="wrap p6">${HAUS.map((p) => `<a class="p6__it" href="${url(p)}" data-p="${ALL.indexOf(p)}">
+    <figure class="p6__f">${pic(p, 0, 2048, '', '(max-width:760px) 100vw, 94vw')}</figure>
+    <div class="p6__c"><span class="inf dim">${esc(p.nr)}</span><h2 class="p6__n dsp">${esc(p.name)}</h2><span class="p6__r">${esc(p.region)}</span><span class="p6__k">${esc(key(p))}</span></div></a>`).join('')}</div>` + weitere() + ENDE;
+  bindOpen('.p6__it'); bindOpen('.pw__it');
+  if (reduce) return;
+  const fs = $$('.p6__f');
+  onScroll(() => { const vh = innerHeight; fs.forEach((f) => { const r = f.getBoundingClientRect(); f.style.setProperty('--q', clamp((vh - r.top) / (vh * 0.7)).toFixed(3)); }); });
+}
+
+// 7 Querfahrt: die Seite bleibt stehen, Scrollen fährt die Reihe der Häuser entlang; Bilder leicht gegenläufig
+function v7() {
+  app.innerHTML = `<section class="p7" aria-label="Die neun Häuser in einer Reihe"><div class="p7__pin"><div class="p7__tr">
+    <div class="p7__intro"><p class="inf dim" style="margin:0 0 18px">Das hier ist kein Rendering.</p><h1 class="ph__h dsp">Projects<sup>(${N.alle})</sup></h1><p class="p7__sub">Neun Häuser von Kärnten bis Bayern. Scrollen fährt die Reihe entlang, ein Klick zeigt alle Bilder.</p></div>
+    ${HAUS.map((p) => `<a class="p7__c" href="${url(p)}" data-p="${ALL.indexOf(p)}"><figure class="p7__f">${pic(p, 0, 2048, '', '(max-width:760px) 80vw, 64vw').replace(' loading="lazy"', '')}</figure><div class="p7__cap"><span class="inf dim">${esc(p.nr)}</span><span class="dsp">${esc(p.name)}</span><span class="p7__k">${esc(key(p))}</span></div></a>`).join('')}
+  </div><div class="p7__foot"><span class="inf" data-cnt></span><div class="p7__bar" aria-hidden="true"><span></span></div><span class="inf dim" data-nm></span></div></div></section>` + weitere() + ENDE;
+  bindOpen('.p7__c'); bindOpen('.pw__it');
+  const sec = $('.p7'), pin = $('.p7__pin'), tr = $('.p7__tr'), bar = $('.p7__bar span'), cnt = $('[data-cnt]'), nm = $('[data-nm]');
+  const cards = $$('.p7__c'), imgs = $$('.p7__f img');
+  let over = 0, runLen = 1, pos = [];
+  // höchstens etwa vier Bildschirme Scrollweg; ist die Reihe länger, fährt sie etwas schneller als der Finger
+  const size = () => { over = Math.max(0, tr.scrollWidth - innerWidth); runLen = Math.max(1, over / Math.max(1, over / (innerHeight * 4))); sec.style.height = pin.offsetHeight + runLen + 'px'; pos = cards.map((c) => [c.offsetLeft, c.offsetWidth]); };
+  size(); addEventListener('resize', size);
+  // Tastatur: ein Haus mit Fokus wird in die Mitte gefahren
+  cards.forEach((c, i) => c.addEventListener('focus', () => {
+    const [l, w] = pos[i]; const p = clamp((l + w / 2 - innerWidth / 2) / Math.max(1, over));
+    scrollTo({ top: scrollY + sec.getBoundingClientRect().top - barH() + p * runLen, behavior: 'auto' });
+  }));
+  let shown = -1;
+  onScroll(() => {
+    const p = clamp((barH() - sec.getBoundingClientRect().top) / runLen), x = p * over;
+    tr.style.transform = `translate3d(${(-x).toFixed(1)}px,0,0)`;
+    bar.style.transform = `scaleX(${p.toFixed(4)})`;
+    let best = 0, d = 1e9;
+    pos.forEach(([l, w], i) => {
+      const c = (l + w / 2 - x - innerWidth / 2) / innerWidth;
+      if (Math.abs(c) < d) { d = Math.abs(c); best = i; }
+      if (!reduce && Math.abs(c) < 1.4) imgs[i].style.transform = `translate3d(${(-c * 5).toFixed(2)}%,0,0)`;
+    });
+    if (best !== shown) { shown = best; cnt.textContent = `${String(best + 1).padStart(2, '0')} / ${String(cards.length).padStart(2, '0')}`; nm.textContent = HAUS[best].name; }
+  });
+}
+
+// 8 Geteilt: links stehen Titel, Liste und das aktuelle Haus; rechts laufen die Bilder. Das Bild in der Mitte bestimmt links
+function v8() {
+  app.innerHTML = kopfS('', 'p8__kopf') + `<div class="wrap p8"><aside class="p8__l"><div class="p8__st">
+    <div class="p8__top"><p class="inf dim" style="margin:0 0 18px">Das hier ist kein Rendering.</p><h1 class="p8__h dsp">Projects<sup>(${N.alle})</sup></h1></div>
+    <ol class="p8__nav" aria-label="Häuser">${HAUS.map((p, i) => `<li><button type="button" data-i="${i}" aria-current="${!i}"><span class="inf">${esc(p.nr)}</span><span>${esc(p.name)}</span></button></li>`).join('')}</ol>
+    <div class="p8__in" aria-live="polite"><p class="p8__now"><span class="inf" data-nr></span><span class="dsp" data-n></span></p><p class="p8__r" data-r></p><p class="p8__k" data-k></p><a class="btn inf p8__go" data-go target="_blank" rel="noopener">Projekt ansehen</a></div>
+  </div></aside>
+  <div class="p8__list">${HAUS.map((p, i) => `<a class="p8__it" href="${url(p)}" data-p="${ALL.indexOf(p)}" data-i="${i}"><figure style="aspect-ratio:${p.img[0].w}/${p.img[0].h}">${pic(p, 0, 2048, '', '(max-width:760px) 100vw, 62vw')}</figure><p class="p8__cap"><span class="inf dim">${esc(p.nr)}</span><span>${esc(p.name)}</span></p></a>`).join('')}</div></div>` + weitere() + ENDE;
+  bindOpen('.p8__it'); bindOpen('.pw__it');
+  const its = $$('.p8__it'), btn = $$('.p8__nav button');
+  let cur = -1;
+  const go = (i) => {
+    if (i === cur) return; cur = i; const p = HAUS[i];
+    btn.forEach((b, k) => b.setAttribute('aria-current', String(k === i)));
+    its.forEach((a, k) => a.classList.toggle('is-on', k === i));
+    $('[data-nr]').textContent = p.nr; $('[data-n]').textContent = p.name; $('[data-r]').textContent = p.region;
+    $('[data-k]').textContent = key(p); $('[data-go]').href = url(p);
+  };
+  btn.forEach((b, i) => b.addEventListener('click', () => its[i].scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' })));
+  onScroll(() => {
+    const mid = barH() + (innerHeight - barH()) * 0.5;
+    let best = 0, d = 1e9;
+    its.forEach((a, i) => { const b = a.getBoundingClientRect(); const m = Math.abs(b.top + b.height / 2 - mid); if (m < d) { d = m; best = i; } });
+    go(best);
+  });
+}
+
+({ 1: v1, 2: v2, 3: v3, 4: v4, 5: v5, 6: v6, 7: v7, 8: v8 })[V]?.();
 filter();

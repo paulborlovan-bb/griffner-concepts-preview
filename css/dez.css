@@ -390,4 +390,183 @@ figure{margin:0}
 }
 html.is-lb{overflow:hidden}
 
+/* ---------- Runde 2: mit Scroll (09.12., Paul: „scroll based, simpler, clean, modern“) ----------
+   Acht Merkmale 06 Bühne · 07 Querfahrt · 08 Zeilen (umfang-scroll.html), Projects 6 Folge · 7 Querfahrt · 8 Geteilt.
+   Kleben mit position:sticky unter der Leiste; JS (ein rAF je Scroll) setzt nur transform, opacity und --q / --o. */
+.as{border-top:1px solid rgba(255,255,255,.14);padding-top:clamp(48px,6vw,96px)}
+.as .av__lab{padding:0 var(--m);margin-bottom:clamp(24px,3vw,48px)}
+.as + .as{margin-top:0}
+.pin-gap{height:clamp(48px,8vh,96px)}
+
+/* 06 Bühne */
+.a6{position:relative;height:calc(100svh - var(--bar) + 210vh)}
+.a6__pin{position:sticky;top:var(--bar);height:calc(100svh - var(--bar));display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4.4vw,80px);padding:clamp(20px,4vh,48px) var(--m)}
+.a6__l{display:flex;flex-direction:column;min-height:0}
+.a6__k{margin:0 0 16px}
+.a6__h{margin:0;font-size:clamp(24px,2.5vw,42px);line-height:1.04;max-width:12em}
+.a6__nav{margin-top:auto;border-top:1px solid var(--line)}
+.a6__nav button{width:100%;display:grid;grid-template-columns:52px minmax(0,1fr);align-items:baseline;gap:12px;padding:clamp(7px,1.35vh,14px) 0;border-bottom:1px solid var(--line);opacity:.3;transition:opacity .4s var(--ease)}
+.a6__nav .dsp{font-size:clamp(17px,1.65vw,28px)}
+.a6__nav button:hover{opacity:.75}
+.a6__nav button[aria-current="true"]{opacity:1}
+.a6__nav button[aria-current="true"] .inf{color:var(--g)}
+.a6__r{display:grid;grid-template-rows:minmax(0,1fr) auto auto;min-height:0}
+.a6__ph{position:relative;min-height:0;overflow:hidden;background:#111}
+.a6__ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.05);transition:opacity .8s var(--ease),transform 1.4s var(--ease)}
+.a6__ph img.is-on{opacity:1;transform:none}
+.a6__cap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(16px,2.4vw,40px);align-items:baseline;padding-top:18px}
+.a6__nr{margin:0;font-variant-numeric:tabular-nums}
+.a6__nm{display:none;margin:0 0 10px}
+.a6__claim{margin:0;font-size:16px;line-height:1.45;max-width:34em}
+.a6__fk{margin:0;font-size:13px;line-height:1.4;opacity:.55;text-align:right;max-width:20em}
+.a6__fk i{font-style:normal;opacity:.5}
+.a6__bar,.a7__bar,.p7__bar{position:relative;height:1px;background:var(--line,rgba(255,255,255,.2))}
+.a6__bar{margin-top:18px}
+.a6__bar span,.a7__bar span,.p7__bar span{position:absolute;inset:0;background:var(--g);transform-origin:left;transform:scaleX(0)}
+@media (max-width:760px){
+  .a6{height:calc(100svh - var(--bar) + 190vh)}
+  .a6__pin{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);gap:14px;padding:14px var(--m) 18px}
+  .a6__k,.a6__h,.a6__nav .dsp{display:none}
+  .a6__nav{display:flex;gap:4px;margin:0;border:0}
+  .a6__nav li{flex:1}
+  .a6__nav button{grid-template-columns:1fr;padding:6px 0 8px;border-bottom:2px solid var(--line);opacity:.45}
+  .a6__nav button[aria-current="true"]{border-bottom-color:var(--g)}
+  .a6__nav .inf{font-size:10px;letter-spacing:.08em}
+  .a6__cap{grid-template-columns:1fr;gap:6px;padding-top:14px}
+  .a6__nm{display:block;font-size:clamp(26px,7.4vw,36px);line-height:1}
+  .a6__claim{font-size:15px}
+  .a6__fk{text-align:left;max-width:none}
+  .a6__bar{display:none}
+}
+
+/* 07 Querfahrt (Acht) */
+.a7{position:relative}
+.a7__pin{position:sticky;top:var(--bar);height:calc(100svh - var(--bar));overflow:hidden;overflow:clip;display:grid;grid-template-rows:minmax(0,1fr) auto}
+.a7__tr{display:flex;align-items:flex-start;align-self:center;gap:clamp(16px,2vw,32px);width:max-content;padding:0 var(--m);will-change:transform}
+.a7__intro{flex:none;align-self:center;width:clamp(280px,34vw,560px);padding-right:clamp(8px,4vw,72px)}
+.a7__intro h2{margin:18px 0 22px;font-size:clamp(30px,3.4vw,58px);line-height:1.02}
+.a7__intro p{margin:0;font-size:16px;line-height:1.5;opacity:.7;max-width:26em}
+.a7__c{flex:none;width:clamp(240px,23vw,390px)}
+.a7__c figure{aspect-ratio:4/5;max-height:calc(100svh - var(--bar) - 250px);overflow:hidden;background:#111}
+.a7__c img{width:100%;height:100%;object-fit:cover}
+.a7__c .inf{margin:18px 0 8px;opacity:.55}
+.a7__c h3{margin:0 0 10px;font-size:clamp(20px,1.7vw,28px)}
+.a7__cl{margin:0;font-size:15px;line-height:1.45;opacity:.7}
+.a7__foot{display:flex;align-items:center;gap:20px;padding:0 var(--m) clamp(18px,3vh,32px)}
+.a7__foot .inf{font-variant-numeric:tabular-nums;min-width:5.5em}
+.a7__bar{flex:1}
+@media (max-width:760px){.a7__intro{width:80vw}.a7__c{width:72vw}.a7__c figure{max-height:calc(100svh - var(--bar) - 280px)}}
+
+/* 08 Zeilen */
+.a8{padding:0 var(--m) 24vh}
+.a8__g{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(24px,5vw,96px)}
+.a8__l{border-bottom:1px solid var(--line)}
+.a8__r{display:grid;grid-template-columns:clamp(40px,5vw,80px) minmax(0,1fr);gap:16px;padding:clamp(16px,2.2vw,34px) 0;border-top:1px solid var(--line)}
+.a8__nr{padding-top:.7em;opacity:.45;transition:color .4s,opacity .4s}
+.a8__n{margin:0;font-size:clamp(32px,4.6vw,80px);line-height:.95;opacity:var(--o,.16)}
+.a8__c{margin:14px 0 0;font-size:16px;line-height:1.45;max-width:32em;opacity:0;transform:translateY(6px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.a8__r.is-on .a8__c{opacity:.75;transform:none}
+.a8__r.is-on .a8__nr{color:var(--g);opacity:1}
+.a8__th{display:none}
+.a8__ph{position:sticky;top:calc(var(--bar) + 7vh);aspect-ratio:4/5;max-height:calc(100svh - var(--bar) - 14vh);overflow:hidden;background:#111}
+.a8__ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .7s var(--ease),transform 1.2s var(--ease)}
+.a8__ph img.is-on{opacity:1;transform:none}
+@media (max-width:760px){
+  .a8__g{grid-template-columns:1fr}
+  .a8__side{display:none}
+  .a8__r{grid-template-columns:30px minmax(0,1fr) 64px;gap:12px;align-items:start}
+  .a8__n{font-size:clamp(23px,6.3vw,36px)}
+  .a8__c{font-size:15px}
+  .a8__th{display:block;width:64px;aspect-ratio:4/5;object-fit:cover;opacity:0;transition:opacity .5s var(--ease)}
+  .a8__r.is-on .a8__th{opacity:1}
+}
+
+/* Projects, gemeinsam */
+.ph__sub{margin:0;max-width:22em;font-size:16px;line-height:1.5;opacity:.65;justify-self:end}
+.pw{padding-top:clamp(72px,9vw,140px)}
+.pw__h{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--ln);padding-top:20px;margin-bottom:28px}
+.pw__h h2{margin:0}
+.pw__g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,24px)}
+.pw__it figure{aspect-ratio:3/2;overflow:hidden;background:var(--ln)}
+.pw__it img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.pw__it:hover img{transform:scale(1.03)}
+.pw__it .dsp{display:block;margin:14px 0 6px;font-size:clamp(17px,1.4vw,22px)}
+.pw__it small{display:block;font-size:13px;opacity:.6}
+.pw + .pp-end{margin-top:clamp(56px,7vw,110px)}
+@media (max-width:760px){.pw__g{grid-template-columns:repeat(2,minmax(0,1fr))}.ph__sub{justify-self:start}}
+
+/* 6 Folge */
+.p6{display:grid;gap:clamp(72px,13vh,170px)}
+.p6__f{position:relative;width:100%;aspect-ratio:16/10;max-height:calc(100svh - var(--bar) - 150px);overflow:hidden;background:var(--ln);clip-path:inset(calc((1 - var(--q,1)) * 8%) calc((1 - var(--q,1)) * 14%))}
+.p6__f img{width:100%;height:100%;object-fit:cover;transform:scale(calc(1.16 - .16 * var(--q,1)))}
+.p6__c{display:grid;grid-template-columns:clamp(44px,6vw,96px) minmax(0,1fr) auto auto;gap:10px clamp(20px,3vw,48px);align-items:baseline;padding-top:22px}
+.p6__n{margin:0;font-size:clamp(28px,3.4vw,60px);transition:opacity .3s}
+.p6__r,.p6__k{font-size:15px}
+.p6__r{opacity:.6}
+.p6__it:hover .p6__n{opacity:.6}
+@media (max-width:760px){
+  .p6{gap:64px}
+  .p6__f{aspect-ratio:4/5;max-height:none}
+  .p6__c{grid-template-columns:36px minmax(0,1fr);padding-top:16px}
+  .p6__r,.p6__k{grid-column:2}
+  .p6__n{font-size:clamp(26px,7.8vw,40px)}
+}
+
+/* 7 Querfahrt (Projects) */
+.p7{position:relative}
+.p7__pin{position:sticky;top:var(--bar);height:calc(100svh - var(--bar));overflow:hidden;overflow:clip;display:grid;grid-template-rows:minmax(0,1fr) auto}
+.p7__tr{display:flex;align-items:center;gap:clamp(20px,2.4vw,40px);width:max-content;padding:0 var(--m);will-change:transform}
+.p7__intro{flex:none;width:clamp(280px,34vw,560px);padding-right:clamp(8px,3vw,48px)}
+.p7__intro .ph__h{font-size:clamp(44px,5.2vw,92px)}
+.p7__sub{margin:24px 0 0;font-size:16px;line-height:1.5;opacity:.65;max-width:22em}
+.p7__c{flex:none;display:block}
+.p7__f{height:calc(100svh - var(--bar) - 210px);max-height:64vw;aspect-ratio:3/2;overflow:hidden;background:#111}
+.p7__f img{width:112%;max-width:none;height:100%;margin-left:-6%;object-fit:cover;will-change:transform}
+.p7__cap{display:flex;gap:16px;align-items:baseline;padding-top:16px}
+.p7__cap .dsp{font-size:clamp(20px,1.8vw,30px)}
+.p7__k{margin-left:auto;font-size:14px;opacity:.6}
+.p7__c:hover .p7__cap .dsp{color:var(--g)}
+.p7__foot{display:flex;align-items:center;gap:20px;padding:0 var(--m) clamp(18px,3vh,32px)}
+.p7__foot .inf{font-variant-numeric:tabular-nums;white-space:nowrap}
+.p7__foot [data-cnt]{min-width:5.5em}
+.p7__foot [data-nm]{min-width:12em;text-align:right}
+.p7__bar{flex:1}
+@media (max-width:760px){.p7__f{height:auto;width:78vw;max-height:calc(100svh - var(--bar) - 220px);aspect-ratio:4/5}.p7__intro{width:82vw}.p7__k{display:none}.p7__foot [data-nm]{display:none}}
+
+/* 8 Geteilt */
+.p8__kopf{display:none}
+.p8{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,72px);padding-top:clamp(32px,5vw,72px)}
+.p8__st{position:sticky;top:calc(var(--bar) + 32px);height:calc(100svh - var(--bar) - 64px);display:flex;flex-direction:column}
+.p8__h{margin:0;font-size:clamp(40px,5vw,88px);line-height:.9}
+.p8__h sup{font-family:var(--font-text);font-weight:400;font-size:.2em;vertical-align:top;margin-left:.3em;position:relative;top:.35em}
+.p8__nav{margin-top:auto;border-top:1px solid var(--ln)}
+.p8__nav button{width:100%;display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:baseline;padding:clamp(5px,1vh,9px) 0;font-size:15px;opacity:.4;transition:opacity .35s}
+.p8__nav button:hover{opacity:.8}
+.p8__nav button[aria-current="true"]{opacity:1}
+.p8__in{border-top:1px solid var(--ln);padding-top:20px;margin-top:20px;display:grid;gap:8px;justify-items:start}
+.p8__now{margin:0;display:flex;gap:12px;align-items:baseline}
+.p8__now .dsp{font-size:clamp(22px,2vw,34px)}
+.p8__r,.p8__k{margin:0;font-size:15px}
+.p8__r{opacity:.6}
+.p8__go{margin-top:12px}
+.p8__list{display:grid;gap:clamp(56px,11vh,130px);padding-bottom:28vh}
+.p8__it figure{overflow:hidden;background:var(--ln)}
+.p8__it img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.p8__it:hover img{transform:scale(1.02)}
+.p8__cap{display:none}
+@media (max-width:760px){
+  .p8__kopf{display:grid}
+  .p8{grid-template-columns:1fr;gap:0;padding-top:0}
+  .p8__l{position:sticky;top:var(--bar);z-index:5;background:var(--bg);margin:0 calc(-1 * var(--m));padding:0 var(--m)}
+  .p8__st{position:static;height:auto}
+  .p8__top,.p8__nav,.p8__r,.p8__k,.p8__go{display:none}
+  .p8__in{border:0;margin:0;padding:12px 0;border-bottom:1px solid var(--ln)}
+  .p8__now .dsp{font-size:22px}
+  .p8__list{gap:40px;padding:24px 0 8vh}
+}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+.hub__r{color:var(--g);margin:0 0 20px}
+.hub__g + .hub__r{margin-top:72px}
+.ai__l--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:900px){.ai__l--3{grid-template-columns:1fr}}
