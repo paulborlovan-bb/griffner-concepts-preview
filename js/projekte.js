@@ -141,7 +141,7 @@ const secBauherren = (cls = 'on-weiss') => `<section class="s sbh ${cls}"><div c
 const formKontakt = () => `<form class="sko__f on-gelb" novalidate>${KONTAKT.felder.map(([l, a]) => `<label><span class="inf">${esc(l)}</span><input name="${a}" autocomplete="${a}" placeholder="${esc(l)}"></label>`).join('')}
     <label class="sko__w"><span class="inf">Nachricht</span><textarea rows="3" placeholder="Grundstück, Zeitplan, Fragen"></textarea></label>
     <button type="submit" class="btn inf sko__s">Anfrage senden</button><p class="sko__n inf" role="status" hidden>Vorschau: Hier sendet das echte Formular von griffner.com.</p></form>`;
-const secKontakt = () => `<section class="s sko on-weiss"><div class="wrap sko__g">
+const secKontakt = (cls = 'on-weiss') => `<section class="s sko ${cls}"><div class="wrap sko__g">
   <div><h2 class="s__h dsp">${esc(KONTAKT.h)}</h2><p class="s__p">${esc(KONTAKT.txt)}</p></div>
   ${formKontakt()}
 </div></section>`;
@@ -455,13 +455,15 @@ function growInline(sel) {
   $$(sel).forEach((el) => { el.classList.add('ii-wait'); io.observe(el); });
 }
 // Reihe mit Pfeilen, Linie und Zähler; Maus zieht, Touch wischt
-function rowCtl(row, root) {
+function rowCtl(row, root, opt = {}) {
   const prev = $('[data-p]', root), next = $('[data-n]', root), fill = $('[data-f]', root), cnt = $('[data-c]', root), dots = $$('[data-dot]', root);
   const n = row.children.length;
   const step = () => { const a = row.children[0], b = row.children[1]; return a && b ? b.getBoundingClientRect().left - a.getBoundingClientRect().left : 300; };
-  const go = (d) => row.scrollBy({ left: d * step(), behavior: reduce ? 'auto' : 'smooth' });
-  prev?.addEventListener('click', () => go(-1)); next?.addEventListener('click', () => go(1));
-  dots.forEach((d) => d.addEventListener('click', () => row.scrollTo({ left: +d.dataset.dot * step(), behavior: reduce ? 'auto' : 'smooth' })));
+  const toK = opt.toK || ((k) => row.scrollTo({ left: clamp(k, 0, n - 1) * step(), behavior: reduce ? 'auto' : 'smooth' }));
+  const at = () => Math.round(row.scrollLeft / step());
+  prev?.addEventListener('click', () => toK(Math.max(0, at() - 1))); next?.addEventListener('click', () => toK(Math.min(n - 1, at() + 1)));
+  dots.forEach((d) => d.addEventListener('click', () => toK(+d.dataset.dot)));
+  if (opt.toK) row.addEventListener('focusin', (e) => { const it = e.target.closest('.rw > *'); if (it) toK([...row.children].indexOf(it)); });
   const upd = () => {
     const max = row.scrollWidth - row.clientWidth, x = row.scrollLeft, q = max > 0 ? x / max : 0;
     const k = x > max - 4 ? n - 1 : Math.min(n - 1, Math.round(x / step()));
@@ -471,7 +473,41 @@ function rowCtl(row, root) {
     dots.forEach((d, i) => d.setAttribute('aria-current', String(i === k)));
   };
   row.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
-  dragRow(row);
+  if (!opt.noDrag) dragRow(row);
+  return { step, n };
+}
+// Bild im Satz wächst mit dem Scrollen (nicht mit der Zeit), eines nach dem anderen
+function growScroll(sel) {
+  if (STATIC) return;
+  const L = $$(sel).map((el) => ({ el, ii: $$('.ii', el), last: -1 }));
+  L.forEach((o) => o.el.classList.add('ii-s'));
+  onScroll(() => {
+    const vh = innerHeight;
+    L.forEach((o) => {
+      const r = o.el.getBoundingClientRect(); if (r.bottom < -200 || r.top > vh + 200) return;
+      const q = Math.round(clamp((vh * 0.94 - r.top) / (vh * 0.45)) * 200) / 200; if (q === o.last) return; o.last = q;
+      const n = o.ii.length, st = n > 1 ? 0.5 / n : 0, den = 1 - (n - 1) * st;
+      o.ii.forEach((x, k) => x.style.setProperty('--g', clamp((q - k * st) / den).toFixed(3)));
+    });
+  });
+}
+// Riesenwort steigt beim Scrollen aus seiner Linie
+function riseWord(el) {
+  if (STATIC) return;
+  const sp = el.firstElementChild;
+  onScroll(() => { const r = el.getBoundingClientRect(); const q = clamp((innerHeight * 0.98 - r.top) / (innerHeight * 0.55)); sp.style.transform = `translate3d(0,${((1 - (1 - Math.pow(1 - q, 3))) * 68).toFixed(2)}%,0)`; });
+}
+// Reihe hängt am Scrollen: die Seite steht kurz, die Reihe fährt seitwärts (09)
+function pinRow(sec, row, run, pin, f = 0.75) {
+  const max = () => row.scrollWidth - row.clientWidth;
+  const size = () => { run.style.height = `${Math.round(max() * f + pin.offsetHeight)}px`; };
+  size(); addEventListener('resize', size); document.fonts?.ready.then(size);
+  const span = () => Math.max(1, run.offsetHeight - pin.offsetHeight);
+  const top = () => run.getBoundingClientRect().top + scrollY - barH();
+  let ctl;
+  const toK = (k) => { const q = clamp((k * ctl.step()) / max()); scrollTo({ top: top() + q * span(), behavior: reduce ? 'auto' : 'smooth' }); };
+  ctl = rowCtl(row, sec, { noDrag: true, toK });
+  onScroll(() => { const q = clamp((barH() - run.getBoundingClientRect().top) / span()); row.scrollLeft = q * max(); });
 }
 const ctl = (extra = '') => `<div class="ctl"><div class="ctl__ar"><button type="button" class="ar" data-p aria-label="Zurück">←</button><button type="button" class="ar" data-n aria-label="Weiter">→</button></div>${extra}</div>`;
 // Zahl zählt beim Hereinscrollen hoch (nur Scroll-Modus)
@@ -507,10 +543,11 @@ function v9() {
   <section class="v9w on-schwarz" aria-hidden="true"><p class="v9w__w dsp"><span>GRIFFNER</span></p><figure class="v9w__f">${pic(HERO.bild, '100vw')}</figure></section>
   <section class="s v9s on-schwarz"><div class="wrap v9s__g"><p class="inf dim">Projects / Über uns</p><p class="v9s__t dsp">${W.map((w, k) => `<span${k < 5 ? ' class="is-a"' : ''}>${esc(w)}</span>`).join(' ')}</p></div></section>
   <section class="s v9c on-schwarz" id="haeuser"><div class="wrap">${kopf('Projects / GRIFFNER Living', 'Kein Haus gleicht dem anderen.', 'Eine Auswahl aus über 10.000 Projekten. Jedes frei geplant, keines zweimal gebaut.')}</div>
-    <div class="v9c__row rw" tabindex="0" aria-label="Häuser, zum Blättern wischen">${H.map((p) => `<a class="v9c__it" href="${url(p)}" data-open="h${p.i}" draggable="false"><figure>${pic(p.img[0], '(max-width:760px) 82vw, 36vw')}</figure><p class="inf dim">${esc(p.label)}</p><p class="v9c__n dsp">${esc(p.name)}</p><p class="v9c__z">${esc(p.zeile)}</p></a>`).join('')}</div>
-    <div class="wrap">${ctl('<span class="ctl__ln"><i data-f></i></span><span class="inf ctl__c" data-c>01 / 09</span>')}</div></section>
-  ${secFloating('on-schwarz')}${secMehrRaster('on-schwarz')}${secBuilding('on-schwarz')}${secBauherren('on-schwarz')}${secKontakt()}`;
-  rowCtl($('.v9c__row'), $('.v9c'));
+    <div class="v9c__run"><div class="v9c__pin"><div class="v9c__row rw" tabindex="0" aria-label="Häuser, zum Blättern wischen">${H.map((p) => `<a class="v9c__it" href="${url(p)}" data-open="h${p.i}" draggable="false"><figure>${pic(p.img[0], '(max-width:760px) 82vw, 36vw')}</figure><p class="inf dim">${esc(p.label)}</p><p class="v9c__n dsp">${esc(p.name)}</p><p class="v9c__z">${esc(p.zeile)}</p></a>`).join('')}</div>
+    <div class="wrap">${ctl('<span class="ctl__ln"><i data-f></i></span><span class="inf ctl__c" data-c>01 / 09</span>')}</div></div></div></section>
+  ${secFloating('on-schwarz')}${secMehrRaster('on-schwarz')}${secBuilding('on-schwarz')}${secBauherren('on-schwarz')}${secKontakt('on-schwarz')}`;
+  // Scroll: die Häuser-Reihe hängt am Scrollen; Statisch: Pfeile und Ziehen
+  if (STATIC) rowCtl($('.v9c__row'), $('.v9c')); else pinRow($('.v9c'), $('.v9c__row'), $('.v9c__run'), $('.v9c__pin'));
   fitWord($('.v9w__w'));
 
   // Bildfenster: Pfeile und Leiste; im Scroll-Modus läuft es alle 5 Sekunden weiter (Pause bei Maus oder Fokus)
@@ -529,6 +566,8 @@ function v9() {
   if (!STATIC) { $('.v9h').classList.add('is-auto'); show(0); }
   if (STATIC) return;
   // GRIFFNER über dem Bild: Bild und Wort laufen gegeneinander
+  const hs = $('.v9h'), hk = $('.v9h__ph');
+  onScroll(() => { const q = clamp(-hs.getBoundingClientRect().top / hs.offsetHeight); hk.style.transform = `scale(${(1 + q * 0.08).toFixed(4)})`; });
   const ws = $('.v9w'), wi = $('.v9w__f img'), ww = $('.v9w__w');
   onScroll(() => { const r = ws.getBoundingClientRect(); const q = clamp((innerHeight - r.top) / (innerHeight + r.height)); wi.style.transform = `translate3d(0,${((q - 0.5) * -10).toFixed(2)}%,0) scale(1.14)`; ww.style.transform = `translate3d(0,${((q - 0.5) * 70).toFixed(1)}px,0)`; });
   // Satz: Wort für Wort hell
@@ -541,54 +580,65 @@ function v9() {
 // Ein Satz mit kleinen Bildern zwischen den Wörtern, die Häuser als große Namen mit Bild. Floating House mit sechs Karten.
 function v10() {
   const fhBig = H[0].img.find((m) => m.w >= 1600 && m.s !== HERO.bild.s) || H[0].img[0];
-  app.innerHTML = `<section class="v10h on-weiss"><div class="v10h__f on-schwarz">
+  app.innerHTML = `<section class="v10h on-schwarz"><div class="v10h__f on-schwarz">
       <figure>${pic(HERO.bild, '100vw', '', true)}</figure>
       <p class="v10h__w dsp" aria-hidden="true"><span>GRIFFNER</span><span>Projects</span></p>
       <div class="v10h__t"><p class="inf">${esc(HERO.info)} / GRIFFNER</p><h1 class="v10h__h dsp">${esc(HERO.h)}</h1></div>
       <ul class="v10h__z">${[['Seit', '1950'], ['Bis auf', '1.966 m']].map(([a, b]) => `<li><span class="inf">${a}</span><span class="dsp">${b}</span></li>`).join('')}</ul>
     </div></section>
-  <section class="v10a on-weiss"><p class="v10a__w dsp" aria-hidden="true"><span>10.000</span></p><div class="wrap v10a__l inf dim"><span>Projekte</span><span>seit 1950</span></div></section>
-  <section class="s v10t on-weiss"><div class="wrap">
+  <section class="v10a on-schwarz"><p class="v10a__w dsp" aria-hidden="true"><span>10.000</span></p><div class="wrap v10a__l inf dim"><span>Projekte</span><span>seit 1950</span></div></section>
+  <section class="s v10t on-schwarz"><div class="wrap">
     <p class="v10t__p dsp"><span class="dim">Jedes Haus frei geplant, keines zweimal gebaut.</span> Am See ${ii(by('grundlsee').img[0])} und am Hang ${ii(by('hang').img[0])}, auf 1.966 Metern ${ii(BUILDING.liste[0])} und mitten in der Stadt ${ii(by('wien').img[0])}.</p>
     <div class="v10t__s"><p>Einfamilienhäuser, Wohnbauten, Büros und Berghütten.</p><p>Keines gleicht dem anderen, und jedes wurde in Griffen gefertigt.</p></div></div></section>
-  <section class="s v10l on-weiss"><div class="wrap">${kopf('Projects / GRIFFNER Living', 'Kein Haus gleicht dem anderen.')}
+  <section class="s v10l on-schwarz"><div class="wrap">${kopf('Projects / GRIFFNER Living', 'Kein Haus gleicht dem anderen.')}
     <ol class="v10l__l">${H.map((p) => `<li><a href="${url(p)}" data-open="h${p.i}"><span class="inf dim">${esc(p.nr)}</span><span class="v10l__n dsp">${esc(p.name)} ${ii(p.img[0])}</span><span class="v10l__r inf dim">${esc(p.region)}</span></a></li>`).join('')}</ol></div></section>
   <section class="v10f on-schwarz"><figure class="v10f__f">${pic(fhBig, '100vw')}</figure>
     <div class="wrap v10f__g"><div class="v10f__t"><p class="inf">Floating House / Griffen / Kärnten / AT</p><h2 class="s__h dsp">${esc(FLOATING.h)}</h2>
       <div class="s__b"><a class="btn btn--g inf" href="https://griffner.com/visit">Besuch anfragen</a><a class="btn inf" href="${url(H[0])}" data-open="fh0">Alle Bilder</a></div></div>
-      <ol class="v10f__c">${FHP.map((m, k) => `<li class="on-weiss"><span class="inf">0${k + 1}</span><p>${esc(m.t)}</p></li>`).join('')}</ol></div></section>
-  ${secMehrRaster('on-sand')}${secBuilding()}${secBauherren('on-schwarz')}${secKontakt()}`;
+      <ol class="v10f__c">${FHP.map((m, k) => `<li class="on-schwarz"><span class="inf">0${k + 1}</span><p>${esc(m.t)}</p></li>`).join('')}</ol></div></section>
+  ${secMehrRaster('on-schwarz')}${secBuilding('on-schwarz')}${secBauherren('on-schwarz')}${secKontakt('on-schwarz')}`;
   fitWord($('.v10a__w'));
-  growInline('.v10t__p, .v10l__l li');
-  reveal('.v10f__c li');
+  growScroll('.v10t__p, .v10l__l li');
   if (STATIC) return;
+  riseWord($('.v10a__w'));
   const sec = $('.v10h'), w = $$('.v10h__w span'), im = $('.v10h__f img');
-  onScroll(() => { const q = clamp(-sec.getBoundingClientRect().top / innerHeight); w[0].style.transform = `translate3d(${(-q * 6).toFixed(2)}vw,0,0)`; w[1].style.transform = `translate3d(${(q * 6).toFixed(2)}vw,0,0)`; im.style.transform = `scale(${(1 + q * 0.06).toFixed(4)})`; });
+  onScroll(() => { const q = clamp(-sec.getBoundingClientRect().top / innerHeight); w[0].style.transform = `translate3d(${(-q * 9).toFixed(2)}vw,0,0)`; w[1].style.transform = `translate3d(${(q * 9).toFixed(2)}vw,0,0)`; im.style.transform = `scale(${(1 + q * 0.08).toFixed(4)})`; });
+  // Floating House: Bild wird ruhiger, die sechs Karten kommen in drei Tempi an ihren Platz
+  const fs = $('.v10f'), fi = $('.v10f__f img'), fc = $$('.v10f__c li');
+  onScroll(() => { const r = fs.getBoundingClientRect(); const q = clamp((innerHeight - r.top) / (innerHeight * 0.95)); const e = 1 - Math.pow(1 - q, 3);
+    fi.style.transform = `scale(${(1.12 - 0.12 * e).toFixed(4)})`;
+    fc.forEach((c, k) => { const z = clamp(e * 1.25 - (k % 3) * 0.12); c.style.transform = `translate3d(0,${((1 - z) * (90 + 70 * (k % 3))).toFixed(1)}px,0)`; c.style.opacity = (0.15 + 0.85 * z).toFixed(3); }); });
 }
 
 // ---------- 11 Ruhe (LUMIN) ----------
 // Weiß und still. Titel klein oben, das Bild darunter wird beim Scrollen ruhiger. Drei Zahlen neben einem Bild,
 // die Häuser als großer Bildwechsler mit Pfeilen und Punkten, die weiteren Häuser als Reihe mit einem großen Bild vorn.
 function v11() {
-  app.innerHTML = `<section class="v11h on-weiss"><div class="wrap v11h__top"><h1 class="v11h__h dsp">${esc(HERO.h)}</h1><p class="s__p">${esc(HERO.txt)}</p></div>
+  app.innerHTML = `<section class="v11h on-schwarz"><div class="wrap v11h__top"><h1 class="v11h__h dsp">${esc(HERO.h)}</h1><p class="s__p">${esc(HERO.txt)}</p></div>
     <figure class="v11h__f">${pic(HERO.bild, '100vw', '', true)}</figure></section>
-  <section class="s v11z on-weiss"><div class="v11z__g"><figure class="v11z__f">${pic(by('grundlsee').img[0], '(max-width:760px) 100vw, 46vw')}</figure>
+  <section class="s v11z on-schwarz"><div class="v11z__g"><figure class="v11z__f">${pic(by('grundlsee').img[0], '(max-width:760px) 100vw, 46vw')}</figure>
     <div class="v11z__t"><p class="inf dim">GRIFFNER / in Zahlen</p><h2 class="s__h dsp">Am See und am Hang.</h2><p class="s__p">Einfamilienhäuser, Wohnbauten, Büros und Berghütten. Keines gleicht dem anderen, und jedes wurde in Griffen gefertigt.</p>
       <ul class="v11z__n">${[['10000', '', 'Projekte'], ['1950', '', 'Seit'], ['1966', ' m', 'Schutzhaus Koralpe']].map(([z, suf, l], k) => `<li><span class="dsp"${k === 1 ? '' : ` data-z="${z}" data-suf="${suf}"`}>${Number(z).toLocaleString('de-DE', { useGrouping: k !== 1 })}${suf}</span><span class="inf dim">${l}</span></li>`).join('')}</ul></div></div></section>
-  <section class="s v11s on-weiss"><div class="wrap">${kopf('Projects / GRIFFNER Living', 'Kein Haus gleicht dem anderen.', 'Eine Auswahl aus über 10.000 Projekten. Jedes frei geplant, keines zweimal gebaut.')}</div>
+  <section class="s v11s on-schwarz"><div class="wrap">${kopf('Projects / GRIFFNER Living', 'Kein Haus gleicht dem anderen.', 'Eine Auswahl aus über 10.000 Projekten. Jedes frei geplant, keines zweimal gebaut.')}</div>
     <div class="v11s__row rw" tabindex="0" aria-label="Häuser, zum Blättern wischen">${H.map((p) => `<a class="v11s__it" href="${url(p)}" data-open="h${p.i}" draggable="false"><figure>${pic(p.img[0], '(max-width:760px) 88vw, 64vw')}</figure><div class="v11s__c"><p class="inf dim">${esc(p.label)}</p><p class="v11s__n dsp">${esc(p.name)}</p><p class="v11s__z">${esc(p.zeile)}</p></div></a>`).join('')}</div>
     <div class="wrap">${ctl(`<div class="ctl__dots">${H.map((p, k) => `<button type="button" data-dot="${k}" aria-label="${esc(p.name)}"><i></i></button>`).join('')}</div>`)}</div></section>
-  ${secFloating('on-sand')}
-  <section class="s v11m on-weiss"><div class="wrap">${kopf(MEHR.info, MEHR.h, MEHR.txt)}</div>
-    <div class="v11m__row rw" tabindex="0" aria-label="Weitere Häuser, zum Blättern wischen">${WALL.map((m, k) => `<a class="v11m__it${k % 4 === 0 ? ' is-g' : ''}" href="#" data-open="w${k}" draggable="false"><figure>${pic(m, '(max-width:760px) 60vw, 24vw')}</figure></a>`).join('')}</div>
-    <div class="wrap">${ctl('<span class="ctl__ln"><i data-f></i></span>')}</div></section>
-  ${secBuilding()}${secBauherren('on-schwarz')}${secKontakt()}`;
-  rowCtl($('.v11s__row'), $('.v11s')); rowCtl($('.v11m__row'), $('.v11m'));
-  countUp('.v11z__n [data-z]');
-  reveal('.v11z__f, .v11z__n li');
+  ${secFloating('on-schwarz')}
+  <section class="s v11m on-schwarz"><div class="wrap">${kopf(MEHR.info, MEHR.h, MEHR.txt)}</div>
+    <div class="v11m__row rw" tabindex="0" aria-label="Weitere Häuser, zum Blättern wischen">${WALL.slice(0, 12).map((m, k) => `<a class="v11m__it${k % 4 === 0 ? ' is-g' : ''}" href="#" data-open="w${k}" draggable="false"><figure>${pic(m, '(max-width:760px) 60vw, 24vw')}</figure></a>`).join('')}</div>
+    <div class="wrap">${ctl(`<span class="ctl__ln"><i data-f></i></span><a class="lk inf" href="#" data-open="w12">Alle ${WALL.length} Bilder ansehen</a>`)}</div></section>
+  ${secBuilding('on-schwarz')}${secBauherren('on-schwarz')}${secKontakt('on-schwarz')}`;
+  rowCtl($('.v11s__row'), $('.v11s')); const mr = rowCtl($('.v11m__row'), $('.v11m'), STATIC ? {} : { noDrag: true });
   if (STATIC) return;
   const f = $('.v11h__f'), fi = $('.v11h__f img');
   onScroll(() => { const r = f.getBoundingClientRect(); const q = clamp((innerHeight - r.top) / (innerHeight + r.height * 0.5)); fi.style.transform = `scale(${(1.16 - 0.16 * q).toFixed(4)})`; });
+  // Zahlen zählen mit dem Scrollen hoch, das Bild daneben öffnet sich mit
+  const zs = $('.v11z__g'), zf = $('.v11z__f'), zn = $$('.v11z__n [data-z]').map((z) => ({ z, ziel: +z.dataset.z, suf: z.dataset.suf || '' }));
+  onScroll(() => { const r = zs.getBoundingClientRect(); const q = clamp((innerHeight * 0.95 - r.top) / (innerHeight * 0.6)); const e = 1 - Math.pow(1 - q, 3);
+    zf.style.clipPath = `inset(0 ${((1 - e) * 100).toFixed(2)}% 0 0)`;
+    zn.forEach(({ z, ziel, suf }) => { z.textContent = Math.round(ziel * e).toLocaleString('de-DE') + suf; }); });
+  // Weitere Häuser: die Reihe fährt beim Vorbeiscrollen seitwärts
+  const ms = $('.v11m'), mrow = $('.v11m__row');
+  onScroll(() => { const r = ms.getBoundingClientRect(); const q = clamp((innerHeight * 0.9 - r.top) / (r.height + innerHeight * 0.3)); mrow.scrollLeft = q * (mrow.scrollWidth - mrow.clientWidth); });
 }
 
 // ---------- 12 Horizont (Haven + Aera) ----------
@@ -597,22 +647,29 @@ function v11() {
 function v12() {
   app.innerHTML = `<section class="v12h on-schwarz"><figure class="v12h__f">${pic(HERO.bild, '100vw', '', true)}</figure>
     <div class="wrap v12h__t"><p class="inf">${esc(HERO.zahl)} ${esc(HERO.zahlTxt)}</p><h1 class="v12h__h dsp">${esc(HERO.h)}</h1></div></section>
-  <section class="s v12a on-weiss"><div class="wrap v12a__c"><h2 class="v12a__h dsp">Kein Haus gleicht ${ii(by('waldviertel').img[0])} dem anderen.</h2><p class="s__p">${esc(HERO.txt)}</p>
+  <section class="s v12a on-schwarz"><div class="wrap v12a__c"><h2 class="v12a__h dsp">Kein Haus gleicht ${ii(by('waldviertel').img[0])} dem anderen.</h2><p class="s__p">${esc(HERO.txt)}</p>
     <div class="s__b"><a class="btn btn--g inf" href="https://griffner.com/visit">Besuch anfragen</a><a class="btn inf" href="#alle">Alle Häuser</a></div></div></section>
-  <section class="s v12g on-weiss" id="alle"><div class="wrap"><div class="v12g__k"><h2 class="v12g__h dsp">Alle Häuser<sup class="inf">${String(H.length).padStart(2, '0')}</sup></h2><p class="s__p">Eine Auswahl aus über 10.000 Projekten. Jedes frei geplant, keines zweimal gebaut.</p></div>
+  <section class="s v12g on-schwarz" id="alle"><div class="wrap"><div class="v12g__k"><h2 class="v12g__h dsp">Alle Häuser<sup class="inf">${String(H.length).padStart(2, '0')}</sup></h2><p class="s__p">Eine Auswahl aus über 10.000 Projekten. Jedes frei geplant, keines zweimal gebaut.</p></div>
     <div class="v12g__g">${H.map((p) => `<a class="v12g__it" href="${url(p)}" data-open="h${p.i}"><figure>${pic(p.img[0], '(max-width:760px) 100vw, 30vw')}</figure><span class="inf dim">${esc(p.label)}</span><span class="v12g__n dsp">${esc(p.name)}</span></a>`).join('')}</div></div></section>
-  <section class="s v12f on-sand"><div class="wrap v12f__g">
+  <section class="s v12f on-schwarz"><div class="wrap v12f__g">
     <a class="v12f__a" href="${url(H[0])}" data-open="h0"><figure>${pic(H[0].img[2], '(max-width:760px) 60vw, 24vw')}</figure><span class="v12f__l inf">Design by Studio F. A. Porsche</span></a>
     <div class="v12f__c"><p class="inf dim">Floating House / Griffen / Kärnten / AT</p><h2 class="s__h dsp">${esc(FLOATING.h)}</h2><p class="s__p">${esc(FLOATING.txt)}</p>
       <div class="s__b"><a class="btn btn--g inf" href="https://griffner.com/visit">Besuch anfragen</a><a class="btn inf" href="${url(H[0])}" data-open="fh0">Alle Bilder</a></div></div>
     <a class="v12f__b" href="${url(H[0])}" data-open="h0"><figure>${pic(H[0].img[3], '(max-width:760px) 70vw, 28vw')}</figure><span class="v12f__l inf">Gefertigt in Griffen</span></a>
   </div></section>
-  ${secMehrRaster()}${secBuilding()}${secBauherren('on-schwarz')}
+  ${secMehrRaster('on-schwarz')}${secBuilding('on-schwarz')}${secBauherren('on-schwarz')}
   <section class="v12k on-schwarz"><figure class="v12k__f">${pic(by('grundlsee').img[0], '100vw')}</figure><div class="wrap v12k__g">
     <div class="v12k__t"><h2 class="s__h dsp">${esc(KONTAKT.h)}</h2><p class="s__p">${esc(KONTAKT.txt)}</p></div>${formKontakt()}</div></section>`;
-  growInline('.v12a__h');
-  reveal('.v12g__it');
+  growScroll('.v12a__h');
   if (STATIC) return;
+  // Alle Häuser: die mittlere Spalte läuft langsamer; Kontakt: Bild läuft gegen
+  const gs = $('.v12g__g'), mid = $$('.v12g__it').filter((_, k) => k % 3 === 1), ks = $('.v12k'), ki = $('.v12k__f img'), wide = matchMedia('(min-width:861px)');
+  onScroll(() => {
+    const r = gs.getBoundingClientRect(), q = clamp((innerHeight - r.top) / (innerHeight + r.height));
+    mid.forEach((x) => { x.style.transform = wide.matches ? `translate3d(0,${((0.5 - q) * 220).toFixed(1)}px,0)` : ''; });
+    const kr = ks.getBoundingClientRect(), kq = clamp((innerHeight - kr.top) / (innerHeight + kr.height));
+    ki.style.transform = `translate3d(0,${((kq - 0.5) * -12).toFixed(2)}%,0) scale(1.16)`;
+  });
   const h = $('.v12h'), t = $('.v12h__t'), im = $('.v12h__f img'), fa = $('.v12f__a'), fb = $('.v12f__b');
   onScroll(() => {
     const q = clamp(-h.getBoundingClientRect().top / h.offsetHeight);
@@ -626,26 +683,27 @@ function v12() {
 // Weiß. Oben geteilt: links Titel, kleines Bild und Link, rechts das große Bild mit drei Zahlen. Danach alle Häuser im Wechsel
 // links und rechts; im Scroll-Modus wischt jedes Bild beim Hereinkommen auf. „Mehr.“ riesig und angeschnitten.
 function v13() {
-  app.innerHTML = `<section class="v13h on-weiss"><div class="v13h__g">
+  app.innerHTML = `<section class="v13h on-schwarz"><div class="v13h__run"><div class="v13h__g">
       <div class="v13h__t"><p class="inf dim">${esc(HERO.info)} / GRIFFNER</p><h1 class="v13h__h dsp">${esc(HERO.h)}</h1>
         <div class="v13h__s"><a class="lk inf" href="#auswahl">Häuser ansehen</a><a class="v13h__sm" href="${url(H[0])}" data-open="h0"><figure>${pic(H[0].img[2], '(max-width:760px) 40vw, 16vw')}</figure></a></div></div>
       <div class="v13h__r on-schwarz"><figure class="v13h__f">${pic(HERO.bild, '(max-width:760px) 100vw, 60vw', '', true)}</figure>
         <ul class="v13h__z">${[['10.000', 'Projekte'], ['1950', 'Seit'], ['1.966 m', 'Schutzhaus Koralpe']].map(([z, l]) => `<li><span class="dsp">${z}</span><span class="inf">${l}</span></li>`).join('')}</ul></div>
-    </div></section>
-  <section class="s v13z on-weiss" id="auswahl"><div class="wrap">${kopf('Projects / GRIFFNER Living', 'Kein Haus gleicht dem anderen.', HERO.txt)}
+    </div></div></section>
+  <section class="s v13z on-schwarz" id="auswahl"><div class="wrap">${kopf('Projects / GRIFFNER Living', 'Kein Haus gleicht dem anderen.', HERO.txt)}
     <div class="v13z__l">${H.map((p, k) => `<article class="v13z__r${k % 2 ? ' is-r' : ''}"><a class="v13z__f" href="${url(p)}" data-open="h${p.i}"><figure>${pic(p.img[0], '(max-width:760px) 100vw, 46vw')}</figure></a>
       <div class="v13z__t"><p class="inf dim">${esc(p.label)}</p><h3 class="v13z__n dsp">${esc(p.name)}</h3><p class="v13z__p">${esc(p.zeile)}</p><a class="lk inf" href="${url(p)}" target="_blank" rel="noopener">Project ansehen</a></div></article>`).join('')}</div></div></section>
-  ${secFloating('on-sand')}
-  <section class="v13m on-weiss"><p class="v10a__w dsp" aria-hidden="true"><span>Mehr.</span></p></section>
-  ${secMehrRaster().replace('class="s smr on-weiss"', 'class="s smr on-weiss v13mr"')}${secBuilding()}${secBauherren('on-schwarz')}${secKontakt()}`;
+  ${secFloating('on-schwarz')}
+  <section class="v13m on-schwarz"><p class="v10a__w dsp" aria-hidden="true"><span>Mehr.</span></p></section>
+  ${secMehrRaster('on-schwarz').replace('class="s smr on-schwarz"', 'class="s smr on-schwarz v13mr"')}${secBuilding('on-schwarz')}${secBauherren('on-schwarz')}${secKontakt('on-schwarz')}`;
   fitWord($('.v13m .v10a__w'));
   if (STATIC) return;
-  // Bilder wischen auf (Seite je nach Zeile), oben wird das große Bild ruhiger
-  const rs = $$('.v13z__r'), hi = $('.v13h__f img');
-  onScroll(() => {
-    rs.forEach((r) => { const b = r.getBoundingClientRect(); const q = clamp((innerHeight - b.top) / (innerHeight * 0.55)); r.style.setProperty('--w', (1 - q).toFixed(4)); });
-    hi.style.transform = `scale(${(1 + 0.1 * clamp(scrollY / innerHeight)).toFixed(4)})`;
-  });
+  riseWord($('.v13m .v10a__w'));
+  // Oben (breite Fenster): die Seite steht kurz, das Bild schiebt sich über die ganze Breite
+  const run = $('.v13h__run'), g = $('.v13h__g'), wide = matchMedia('(min-width:861px)');
+  onScroll(() => { const sp = Math.max(1, run.offsetHeight - g.offsetHeight); const q = wide.matches ? clamp((barH() - run.getBoundingClientRect().top) / sp) : 0; const e = q * q * (3 - 2 * q); g.style.setProperty('--q', e.toFixed(4)); });
+  // Bilder wischen auf (Seite je nach Zeile)
+  const rs = $$('.v13z__r');
+  onScroll(() => { rs.forEach((r) => { const b = r.getBoundingClientRect(); const q = clamp((innerHeight - b.top) / (innerHeight * 0.55)); r.style.setProperty('--w', (1 - q).toFixed(4)); }); });
 }
 
 // Leiste: Modus anzeigen, Varianten-Links behalten den Modus

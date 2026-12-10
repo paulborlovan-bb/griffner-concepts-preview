@@ -537,8 +537,8 @@ html[data-m="scroll"] .v9s__t span.is-on{opacity:1}
 }
 
 /* ---------- 10 Wortbild ---------- */
-.v10h{padding:12px var(--m) 0}
-.v10h__f{position:relative;height:calc(100svh - var(--bar) - 12px);min-height:540px;overflow:hidden}
+.v10h{padding:0}
+.v10h__f{position:relative;height:calc(100svh - var(--bar));min-height:540px;overflow:hidden}
 .v10h__f figure{position:absolute;inset:0}
 .v10h__f figure::after{content:"";position:absolute;inset:0;background:#000;opacity:.16}
 .v10h__f img{transform-origin:50% 60%}
@@ -549,7 +549,7 @@ html[data-m="scroll"] .v9s__t span.is-on{opacity:1}
 .v10h__t .inf{margin:0 0 14px}
 .v10h__h{margin:0;font-size:clamp(24px,2.4vw,42px);line-height:1}
 .v10h__z{position:absolute;right:clamp(20px,3vw,48px);bottom:clamp(24px,4vh,48px);display:flex;gap:8px}
-.v10h__z li{display:grid;gap:12px;min-width:clamp(130px,11vw,180px);padding:18px 20px;background:#fff;color:#000}
+.v10h__z li{display:grid;gap:12px;min-width:clamp(130px,11vw,180px);padding:18px 20px;background:#000;color:#fff;border:1px solid rgba(255,255,255,.22)}
 .v10h__z .dsp{font-size:clamp(24px,2.2vw,38px);white-space:nowrap}
 .v10a__l{margin:0 var(--m);padding-left:0;padding-right:0}
 .v10t__p{margin:0 0 clamp(56px,7vw,112px);font-size:clamp(30px,3.6vw,66px);line-height:1.14;max-width:19em}
@@ -568,7 +568,7 @@ html[data-m="scroll"] .v9s__t span.is-on{opacity:1}
 .v10f__t{align-self:start}
 .v10f__t .s__h{margin:20px 0 36px;font-size:clamp(32px,3.6vw,64px)}
 .v10f__c{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%;max-width:660px;margin-left:auto;align-items:start}
-.v10f__c li{aspect-ratio:1;padding:18px;display:flex;flex-direction:column;justify-content:space-between;font-size:14px;line-height:1.45}
+.v10f__c li{aspect-ratio:1;padding:18px;border:1px solid rgba(255,255,255,.2);will-change:transform;display:flex;flex-direction:column;justify-content:space-between;font-size:14px;line-height:1.45}
 .v10f__c li:nth-child(3n+2){margin-top:56px}
 .v10f__c li:nth-child(3n){margin-top:112px}
 .v10f__c p{margin:0}
@@ -591,7 +591,7 @@ html[data-m="scroll"] .v9s__t span.is-on{opacity:1}
 .v11h{padding-top:clamp(48px,7vw,120px)}
 .v11h__top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px clamp(32px,6vw,120px);align-items:end;padding-bottom:clamp(48px,6vw,96px)}
 .v11h__h{margin:0;font-size:clamp(40px,5vw,92px);line-height:.92}
-.v11h__f{margin-left:var(--m);aspect-ratio:21/9;overflow:hidden;background:var(--ln)}
+.v11h__f{aspect-ratio:21/9;overflow:hidden;background:var(--ln)}
 .v11h__f img{transform:scale(1.16);transform-origin:50% 70%}
 html[data-m="statisch"] .v11h__f img{transform:none}
 .v11z__g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(40px,7vw,140px);align-items:center;padding-right:var(--m)}
@@ -703,3 +703,30 @@ html[data-m="statisch"] .v13z__f img{transform:none}
 }
 /* Telefon: nur die Nummern der eigenen Runde */
 @media (max-width:760px){.q .vb__nav a.vb__o{display:none}}
+
+/* ---------- Runde 3, Fassung 2 (Paul: nur dunkel, mehr am Scrollen, volle Bilder ohne Rand) ---------- */
+/* Linie zwischen zwei schwarzen Abschnitten, damit sie nicht ineinanderlaufen */
+body:is([data-v="9"],[data-v="10"],[data-v="11"],[data-v="12"],[data-v="13"]) .s.on-schwarz + .s.on-schwarz{position:relative}
+body:is([data-v="9"],[data-v="10"],[data-v="11"],[data-v="12"],[data-v="13"]) .s.on-schwarz + .s.on-schwarz::before{content:"";position:absolute;top:0;left:var(--m);right:var(--m);height:1px;background:rgba(255,255,255,.14)}
+/* Bild im Satz am Scrollen */
+.ii-s .ii{width:calc(2.3em * var(--g,0));margin:0 calc(.06em * var(--g,0));transition:none}
+.v10l__l a:hover .ii{width:3.8em;transition:width .5s var(--ease)}
+.v10a__w span,.v13m .v10a__w span{will-change:transform}
+/* 09: Häuser-Reihe hängt am Scrollen */
+html[data-m="scroll"] .v9c__pin{position:sticky;top:var(--bar);height:calc(100svh - var(--bar));display:flex;flex-direction:column;justify-content:center;overflow:hidden;overflow:clip}
+html[data-m="scroll"] .v9c__row{overflow:hidden;scroll-snap-type:none;cursor:default}
+.v9h__ph{transform-origin:50% 100%;will-change:transform}
+/* 11: Weitere Häuser fahren mit, Pfeile nur in Statisch */
+html[data-m="scroll"] .v11m__row{overflow:hidden;scroll-snap-type:none;cursor:default}
+html[data-m="scroll"] .v11m .ctl__ar{display:none}
+.v11m .ctl .lk{flex:none}
+.v11z__f{will-change:clip-path}
+/* 13: oben schiebt sich das Bild über die ganze Breite */
+@media (min-width:861px){
+  html[data-m="scroll"] .v13h__run{height:calc(185svh - var(--bar))}
+  html[data-m="scroll"] .v13h__g{position:sticky;top:var(--bar);height:calc(100svh - var(--bar));min-height:0;overflow:hidden;overflow:clip}
+  html[data-m="scroll"] .v13h__r{position:absolute;inset:0;min-height:0;clip-path:inset(0 0 0 calc(41.667% * (1 - var(--q,0))))}
+  html[data-m="scroll"] .v13h__f img{transform:translate3d(calc(20.833% * (1 - var(--q,0))),0,0) scale(calc(1.05 - .05 * var(--q,0)))}
+  html[data-m="scroll"] .v13h__t{opacity:calc(1 - var(--q,0) * 1.8)}
+}
+html[data-m="scroll"] .v9c{padding-bottom:0}
