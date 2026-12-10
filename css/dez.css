@@ -570,3 +570,6 @@ html.is-lb{overflow:hidden}
 .hub__g + .hub__r{margin-top:72px}
 .ai__l--3{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (max-width:900px){.ai__l--3{grid-template-columns:1fr}}
+.hub__l--1{margin-bottom:96px}
+.hub__l--1 .dsp{font-size:clamp(24px,2.4vw,40px)}
+.hub__st{display:block;margin-top:6px;opacity:.6;font-size:13px}
