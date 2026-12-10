@@ -939,7 +939,7 @@ function vSlider(nr) {
   const grid = big
     ? secGrid(gItems, headK('GRIFFNER Living / Häuser', 'Alle Häuser', 'Eine Auswahl aus über 10.000 Projekten. Jedes frei geplant, keines zweimal gebaut.', pad2(gItems.length)), 'alle', ' v15h--fh')
     : secGrid(gItems, headK(MEHR.info, MEHR.h, 'Was du oben siehst, ist nur eine Auswahl. Hier sind weitere Häuser, die wir geplant, gefertigt und gebaut haben.'), 'mehr');
-  app.innerHTML = s14Hero() + s14Intro() + slider + (big ? grid + s14FH() : s14FH() + grid + s14Bau()) + secBauherren('on-schwarz') + secKontaktLive();
+  app.innerHTML = s14Hero() + s14Intro() + slider + grid + s14FH() + (big ? '' : s14Bau()) + secBauherren('on-schwarz') + secKontaktLive(); // 16: „Wir bauen noch viel mehr.“ direkt nach dem Slider (Paul, 10.12.)
   growScroll('.v14a__h');
   const S = initSlider($('.v15s'));
   initGrid($('.v15h'), 6, 6);
@@ -955,8 +955,7 @@ function vSlider(nr) {
     { id: 'd', trg: $('.v14d__run'), key: dFirst, rect: () => edgeOf(dIts[dFirst()].getBoundingClientRect()) },
     { id: 'form', trg: $('.v14k'), lim: 0.85, stage: true, rect: () => { const r = $('.v14k__f').getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height, top: 1 }; } },
   ];
-  // Reihenfolge der Abschnitte: 15 Raster vor Floating House, 16 danach (der Connector nimmt den letzten erreichten)
-  connector(big ? docks : [docks[0], docks[1], docks[3], docks[4], docks[2], docks[5]], $('.v14k__f'));
+  connector(docks, $('.v14k__f')); // Reihenfolge wie auf der Seite: Titel, Slider, Raster, Floating House, Details, Formular
   pinRow($('.v14d__run'), $('.v14d__row'), $('.v14d__run'), $('.v14d__pin'));
   const run = $('.v1h__run'), f = $('.v1h__f');
   onScroll(() => { const r = run.getBoundingClientRect(), len = Math.max(1, r.height - (innerHeight - barH())); f.style.setProperty('--q', clamp((barH() - r.top) / len).toFixed(4)); });
