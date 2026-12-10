@@ -897,6 +897,9 @@ body:is([data-v="14"],[data-v="15"],[data-v="16"]) .lb .btn:hover{opacity:.6;bac
 .v15s__ov .v15s__n{font-size:clamp(24px,2.8vw,50px)}
 .v15s__ov .cta{margin-top:6px;pointer-events:auto}
 .v15s__sl:not([data-o="0"]) .v15s__ov{opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
-.v15s--ov .v15s__sl[data-o="0"] figure::after{opacity:.28}
+.v15s--ov .v15s__sl[data-o="0"] figure::after{opacity:.06}
+/* Paul, 10.12.: „some discreet layer on bottom to read easily the text“: weicher dunkler Auslauf nur unten (statt das ganze Bild abzudunkeln) */
+.v15s--ov figure::before{content:"";position:absolute;z-index:1;left:0;right:0;bottom:0;height:58%;background:linear-gradient(to top,rgba(0,0,0,.66) 0%,rgba(0,0,0,.42) 32%,rgba(0,0,0,.14) 68%,rgba(0,0,0,0) 100%);opacity:0;transition:opacity .8s var(--ease);pointer-events:none}
+.v15s--ov .v15s__sl[data-o="0"] figure::before{opacity:1}
 .v15s--ov .v12f__l{top:12px;bottom:auto}
-@media (max-width:760px){.v15s__ov{gap:8px;padding:0 14px 18px}.v15s__ov .inf:first-child{display:none}.v15s__ov .v15s__n{font-size:22px}}
+@media (max-width:760px){.v15s--ov figure::before{height:70%}.v15s__ov{gap:8px;padding:0 14px 18px}.v15s__ov .inf:first-child{display:none}.v15s__ov .v15s__n{font-size:22px}}
