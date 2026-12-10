@@ -912,7 +912,9 @@ body:is([data-v="14"],[data-v="15"],[data-v="16"]) .lb .btn:hover{opacity:.6;bac
 body:is([data-v="16"]) .s.on-schwarz + .s.on-schwarz.s--nl::before{content:none}
 /* 16: keine Trennlinien zwischen Sektionen und in den Listen (Paul, 10.12.: „delete all these separator lines“); Fortschrittslinien der Slider bleiben */
 body[data-v="16"] .s.on-schwarz + .s.on-schwarz::before{content:none}
-body[data-v="16"] .v16b__l,body[data-v="16"] .v16b__l a,body[data-v="16"] .sbh__l{border:0}
+body[data-v="16"] .v16b__l,body[data-v="16"] .sbh__l{border:0}
+/* Große Projekte: Linien nur zwischen den Projekten (Paul, 10.12.: „on Große Projekte between them keep them“) */
+body[data-v="16"] .v16b__l li:last-child a{border-bottom:0}
 .v15s.s--nl{padding-top:clamp(8px,1.4vw,24px);padding-bottom:0}
 .v15s.s--nl + .v15h.s--nl{padding-top:clamp(120px,11vw,208px)} /* mehr Luft zwischen Slider und Raster (Paul, 10.12.) */
 /* Große Projekte: Bild gut ein Drittel der Zeile, Name und Satz daneben */
