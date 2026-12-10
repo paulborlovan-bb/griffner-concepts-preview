@@ -802,8 +802,7 @@ html[data-m="statisch"] .v14d__run{padding-bottom:var(--sp)}
 .v14k__c{grid-column:1/-1;display:grid;grid-template-columns:18px minmax(0,1fr);gap:12px;align-items:start;font-size:14px;line-height:1.45}
 .v14k__c input{width:16px;height:16px;margin:2px 0 0;accent-color:#000;border:1px solid #000}
 .v14k__c a{text-decoration:underline;text-underline-offset:3px}
-.v14k__s{justify-self:start;margin-top:8px;background:#000;border-color:#000;color:#fff}
-.v14k__s:hover{background:#fff;border-color:#000;color:#000}
+.v14k__s{justify-self:start;margin-top:8px}
 @media (max-width:900px){.v14k__g{grid-template-columns:1fr;padding-right:var(--m)}.v14k__f{margin-right:calc(-1 * var(--m));padding-right:var(--m)}}
 @media (max-width:760px){
   .v14f .v12f__g{align-items:end}
@@ -827,3 +826,17 @@ html.is-lb .cn{opacity:0!important}
 .v14a__h.ii-s .ii{margin:0 calc(.22em * var(--g,0)) 0 0}
 .v14a__h.ii-wait .ii.is-in{margin:0 .22em 0 0}
 @media (max-width:760px){.v14a__h{font-size:clamp(26px,8.2vw,40px)}}
+/* 14: Knöpfe wie auf griffner.com (gemessen 10.12.: Ofelia Text Medium .6875rem, .2em, Großbuchstaben, keine Rundung)
+   gelb = Fläche 16/24 px ohne Pfeil („Katalog kostenlos bestellen“); Textlink = Linie 1 px, 6 px Abstand, Pfeil 13 px, beim
+   Darüberfahren blasser („Project ansehen“, „Alle Projects“); Absenden = schwarz 21/30 px, Pfeil, darüber Anthrazit */
+.cta{display:inline-flex;align-items:center;gap:10px;margin:0;font-size:clamp(11px,.8274vw,12.5px);letter-spacing:.2em;line-height:1.2;color:inherit;background:none;border:0;border-radius:0;text-decoration:none;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cta__p{display:block;width:13px;height:13px;flex:none;fill:none;stroke:currentColor;stroke-width:1.2}
+.cta--g{padding:16px 24px;background:var(--g);color:#000}
+.cta--l{padding:0 0 6px;border-bottom:1px solid currentColor;transition:opacity .3s}
+.cta--l:hover{opacity:.6}
+.cta--s{gap:14px;padding:21px 30px;min-height:56px;background:#000;color:#fff;transition:background-color .3s}
+.cta--s:hover{background:#444442}
+.pb-more__b .cta__p{transform:rotate(90deg)}
+body[data-v="14"] .s__b{gap:20px 36px;align-items:center}
+body[data-v="14"] .lb .btn{padding:0 0 6px;border:0;border-bottom:1px solid currentColor;background:none;color:#fff;transition:opacity .3s}
+body[data-v="14"] .lb .btn:hover{opacity:.6;background:none;color:#fff}

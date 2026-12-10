@@ -726,6 +726,8 @@ function slots(pi, all) {
   return S.map((x, k) => ({ x, k: put[k] }));
 }
 const gHaus = (pi) => { const h = BENTO_HAEUSER[pi]; return `<div class="pb__h">${slots(pi, h.b).map(({ x, k }) => { const m = h.b[k]; return `<a class="pb__c" href="#" data-open="g${pi}.${k}" aria-label="${esc(h.n)}, Bild ${k + 1} von ${h.b.length}" style="grid-column:${x[0]} / span ${x[2]};grid-row:${x[1]} / span ${x[3]}" draggable="false"><img src="${img(m.s, 1024)}" srcset="${img(m.s, 512)} 512w, ${img(m.s, 1024)} 1024w, ${img(m.s, 0)} 1920w" sizes="(max-width:760px) ${x[2] * 25}vw, ${x[2] * 260}px" alt="" loading="lazy" decoding="async"${m.p ? ` style="object-position:${m.p}"` : ''}></a>`; }).join('')}</div>`; };
+// Knöpfe wie auf griffner.com (Paul, 10.12.): gelb als Fläche ohne Pfeil, sonst Textlink mit Linie und Pfeil, Absenden schwarz
+const PF = '<svg class="cta__p" viewBox="0 0 14 10" aria-hidden="true"><path d="M0 5h12.5M8.5 1l4 4-4 4"/></svg>'; // Pfeil wie live (StartseiteJourney.tsx)
 // Kontakt wie live: Titel links, gelbes Formular bis zum Rand, alle Felder und beide Häkchen; sendet in der Vorschau nichts.
 // Schwarz (Paul, 10.12.); die gelbe Fläche entsteht aus dem gelben Feld (connector), wie auf den anderen Seiten.
 const LIVE_FELDER = [['Vorname', 'Vorname', 'given-name'], ['Nachname', 'Nachname', 'family-name'], ['E-Mail', 'name@mail.at', 'email', 'email'], ['Telefon', '+43 664 123 45 67', 'tel', 'tel'], ['Postleitzahl', 'z. B. 9112', 'postal-code'], ['Wohnort', 'z. B. Griffen', 'address-level2'], ['Land', 'z. B. Österreich', 'country-name']];
@@ -735,7 +737,7 @@ const secKontaktLive = () => `<section class="s v14k on-schwarz"><div class="wra
     <label class="sko__w"><span class="inf">Nachricht</span><textarea name="Nachricht" rows="3" placeholder="Grundstück, Zeitplan, Fragen, Besichtigungstermine anfragen" required></textarea></label>
     <label class="v14k__c"><input type="checkbox" name="Einwilligung" required><span>Ich bin einverstanden, dass GRIFFNER meine Angaben verwendet, um mich zu kontaktieren. <a href="https://griffner.com/privacy" target="_blank" rel="noopener">Datenschutz</a></span></label>
     <label class="v14k__c"><input type="checkbox" name="Newsletter"><span>Ich möchte den GRIFFNER Newsletter mit Projekten, Angeboten und Terminen erhalten. Abmeldung jederzeit möglich.</span></label>
-    <button type="submit" class="btn inf v14k__s">Anfrage senden</button><p class="sko__n inf" role="status" hidden>Vorschau: Hier sendet das echte Formular von griffner.com.</p></form>
+    <button type="submit" class="cta cta--s inf v14k__s">Anfrage senden${PF}</button><p class="sko__n inf" role="status" hidden>Vorschau: Hier sendet das echte Formular von griffner.com.</p></form>
 </div></section>`;
 // Gelbes Feld wie live (framer-code/Connector.tsx): oben ruht es im Logo, beim Scrollen gleitet es von Bildkante zu Bildkante
 // (5:4, obere Hälfte halb durchsichtig, 1,3 s), an der Formularfläche wird es ganz gelb und füllt sie aus (schneller, 0,55 × 1,3 s).
@@ -775,7 +777,7 @@ function v14() {
   app.innerHTML = `<section class="v1h on-schwarz"><div class="wrap v1h__t"><p class="inf dim">${esc(HERO.info)} / GRIFFNER</p><h1 class="v1h__h dsp"><span>Das hier ist</span><span>kein Rendering.</span></h1></div>
     <div class="v1h__run"><div class="v1h__pin"><figure class="v1h__f">${pic(HERO.bild, '100vw', '', true)}</figure></div></div></section>
   <section class="s v12a on-schwarz"><div class="wrap v12a__c"><h2 class="v12a__h v14a__h dsp"><span>Kein Haus gleicht</span> <span>${ii(by('waldviertel').img[0])}dem anderen.</span></h2><p class="s__p">${esc(HERO.txt)}</p>
-    <div class="s__b"><a class="btn btn--g inf" href="https://griffner.com/visit">Besuch anfragen</a><a class="btn inf" href="#alle">Alle Häuser</a></div></div></section>
+    <div class="s__b"><a class="cta cta--g inf" href="https://griffner.com/visit">Besuch anfragen</a><a class="cta cta--l inf" href="#alle">Alle Häuser${PF}</a></div></div></section>
   <section class="s v14g on-schwarz" id="alle"><div class="wrap"><div class="v12g__k"><h2 class="v12g__h dsp">Alle Häuser<sup class="inf">${pad(H.length)}</sup></h2><p class="s__p">Eine Auswahl aus über 10.000 Projekten. Jedes frei geplant, keines zweimal gebaut.</p></div>
     <div class="v14g__g">
       <a class="v14g__fh" href="${url(H[0])}" data-open="h0"><figure>${pic(H[0].img[0], '(max-width:860px) 100vw, 64vw')}<span class="v12f__l inf">${esc(H[0].extra)}</span></figure>
@@ -785,13 +787,13 @@ function v14() {
   <section class="s v14f on-schwarz"><div class="wrap v12f__g">
     <a class="v12f__a" href="${url(H[0])}" data-open="fh0"><figure>${pic(H[0].img[2], '(max-width:760px) 60vw, 24vw')}</figure><span class="v12f__l inf">Design by Studio F. A. Porsche</span></a>
     <div class="v12f__c"><p class="inf dim">Floating House / Griffen / Kärnten / AT</p><h2 class="s__h dsp">${esc(FLOATING.h)}</h2><p class="s__p">${esc(FLOATING.txt)}</p>
-      <div class="s__b"><a class="btn btn--g inf" href="https://griffner.com/visit">Besuch anfragen</a><a class="btn inf" href="${url(H[0])}" data-open="fh0">Alle Bilder</a></div></div>
+      <div class="s__b"><a class="cta cta--g inf" href="https://griffner.com/visit">Besuch anfragen</a><a class="cta cta--l inf" href="${url(H[0])}" data-open="fh0">Alle Bilder${PF}</a></div></div>
     <a class="v12f__b" href="${url(H[0])}" data-open="fh0"><figure>${pic(H[0].img[3], '(max-width:760px) 70vw, 28vw')}</figure><span class="v12f__l inf">Gefertigt in Griffen</span></a></div>
     <div class="v14d__run"><div class="v14d__pin"><div class="v14d__row rw" tabindex="0" aria-label="Floating House, sechs Details, zum Blättern wischen">${FHP.map((m, k) => `<a class="v14d__it" href="${url(H[0])}" data-open="fh${k}" draggable="false"><figure>${pic(m, '(max-width:760px) 80vw, 34vw')}</figure><p class="v14d__c"><span class="inf dim">${pad(k + 1)} / ${pad(FHP.length)}</span><span>${esc(m.t)}</span></p></a>`).join('')}</div>
       <div class="wrap">${ctl('<div class="ctl__ln"><i data-f></i></div><span class="ctl__c inf" data-c>01 / 06</span>')}</div></div></div></section>
   <section class="s v14m on-schwarz"><div class="wrap">${kopf(MEHR.info, MEHR.h, MEHR.txt)}
     <div class="pb"><div class="pb__g">${BENTO_HAEUSER.slice(0, G0).map((_, pi) => gHaus(pi)).join('')}</div>
-      <div class="pb-more"><span class="pb-more__bar" aria-hidden="true"><i></i></span><span class="pb-more__n inf" aria-live="polite"></span><button type="button" class="btn inf pb-more__b">Mehr laden</button></div></div></div></section>
+      <div class="pb-more"><span class="pb-more__bar" aria-hidden="true"><i></i></span><span class="pb-more__n inf" aria-live="polite"></span><button type="button" class="cta cta--l inf pb-more__b">Mehr laden${PF}</button></div></div></div></section>
   <section class="s v14b on-schwarz"><div class="wrap">${kopf(BUILDING.info, BUILDING.h, BUILDING.txt)}
     <ul class="v14b__l">${BUILDING.liste.map((b, k) => `<li><a href="#" data-open="b${k}"><figure class="v14b__f">${pic(b, '(max-width:760px) 28vw, 12vw')}</figure><span class="inf dim">${esc(b.kat)} / ${esc(b.region)}</span><span class="v14b__n dsp">${esc(b.name)}</span><span class="v14b__t">${esc(b.txt)}</span><span class="v14b__ar" aria-hidden="true">→</span></a></li>`).join('')}</ul></div></section>
   ${secBauherren('on-schwarz')}${secKontaktLive()}`;
