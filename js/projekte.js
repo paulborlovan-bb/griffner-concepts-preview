@@ -726,9 +726,10 @@ function slots(pi, all) {
   return S.map((x, k) => ({ x, k: put[k] }));
 }
 const gHaus = (pi) => { const h = BENTO_HAEUSER[pi]; return `<div class="pb__h">${slots(pi, h.b).map(({ x, k }) => { const m = h.b[k]; return `<a class="pb__c" href="#" data-open="g${pi}.${k}" aria-label="${esc(h.n)}, Bild ${k + 1} von ${h.b.length}" style="grid-column:${x[0]} / span ${x[2]};grid-row:${x[1]} / span ${x[3]}" draggable="false"><img src="${img(m.s, 1024)}" srcset="${img(m.s, 512)} 512w, ${img(m.s, 1024)} 1024w, ${img(m.s, 0)} 1920w" sizes="(max-width:760px) ${x[2] * 25}vw, ${x[2] * 260}px" alt="" loading="lazy" decoding="async"${m.p ? ` style="object-position:${m.p}"` : ''}></a>`; }).join('')}</div>`; };
-// Kontakt wie live: Titel links, gelbes Formular bis zum Rand, alle Felder und beide Häkchen; sendet in der Vorschau nichts
+// Kontakt wie live: Titel links, gelbes Formular bis zum Rand, alle Felder und beide Häkchen; sendet in der Vorschau nichts.
+// Schwarz (Paul, 10.12.); die gelbe Fläche entsteht aus dem gelben Feld (connector), wie auf den anderen Seiten.
 const LIVE_FELDER = [['Vorname', 'Vorname', 'given-name'], ['Nachname', 'Nachname', 'family-name'], ['E-Mail', 'name@mail.at', 'email', 'email'], ['Telefon', '+43 664 123 45 67', 'tel', 'tel'], ['Postleitzahl', 'z. B. 9112', 'postal-code'], ['Wohnort', 'z. B. Griffen', 'address-level2'], ['Land', 'z. B. Österreich', 'country-name']];
-const secKontaktLive = () => `<section class="s v14k on-weiss"><div class="wrap v14k__g">
+const secKontaktLive = () => `<section class="s v14k on-schwarz"><div class="wrap v14k__g">
   <div class="v14k__t"><h2 class="s__h dsp">${esc(KONTAKT.h)}</h2><p class="s__p">${esc(KONTAKT.txt)}</p></div>
   <form class="sko__f v14k__f on-gelb" novalidate>${LIVE_FELDER.map(([l, ph, a, t]) => `<label><span class="inf">${esc(l)}</span><input name="${esc(l)}" type="${t || 'text'}" autocomplete="${a}" placeholder="${esc(ph)}" required></label>`).join('')}
     <label class="sko__w"><span class="inf">Nachricht</span><textarea name="Nachricht" rows="3" placeholder="Grundstück, Zeitplan, Fragen, Besichtigungstermine anfragen" required></textarea></label>
@@ -736,6 +737,38 @@ const secKontaktLive = () => `<section class="s v14k on-weiss"><div class="wrap 
     <label class="v14k__c"><input type="checkbox" name="Newsletter"><span>Ich möchte den GRIFFNER Newsletter mit Projekten, Angeboten und Terminen erhalten. Abmeldung jederzeit möglich.</span></label>
     <button type="submit" class="btn inf v14k__s">Anfrage senden</button><p class="sko__n inf" role="status" hidden>Vorschau: Hier sendet das echte Formular von griffner.com.</p></form>
 </div></section>`;
+// Gelbes Feld wie live (framer-code/Connector.tsx): oben ruht es im Logo, beim Scrollen gleitet es von Bildkante zu Bildkante
+// (5:4, obere Hälfte halb durchsichtig, 1,3 s), an der Formularfläche wird es ganz gelb und füllt sie aus (schneller, 0,55 × 1,3 s).
+// Erst wenn es ganz angekommen ist, übernimmt die Fläche (gelb) und das Formular blendet ein; gelb bleibt sie, bis sie aus dem Bild ist.
+function connector(docks, stage) {
+  const el = document.createElement('div'); el.className = 'cn'; el.setAttribute('aria-hidden', 'true'); el.innerHTML = '<span></span><span></span>';
+  document.body.appendChild(el); document.documentElement.classList.add('has-cn');
+  const tp = el.firstElementChild, logo = $('.vb__sq'), GLIDE = 1300, ease = (t) => 1 - Math.pow(1 - t, 4);
+  let cur = null, from = null, t0 = 0, mode = '', latched = false, lastF = null;
+  const pick = () => { if (scrollY < innerHeight * 0.2) return null; let act = null; for (const d of docks) if (d.trg.getBoundingClientRect().top <= innerHeight * (d.lim || 0.5)) act = d; return act; };
+  const frame = () => {
+    requestAnimationFrame(frame);
+    if (document.documentElement.classList.contains('is-lb')) return;
+    const act = pick(); let tgt, key;
+    if (!act) { const r = logo.getBoundingClientRect(); tgt = { x: r.left, y: r.top, w: r.width, h: r.height, top: 1 }; key = 'logo'; }
+    else { tgt = act.rect(); key = act.id + (act.key ? act.key() : ''); }
+    const now = performance.now();
+    if (key !== mode) { from = cur || tgt; t0 = now; mode = key; }
+    const k = ease(Math.min(1, (now - t0) / (act && act.stage ? GLIDE * 0.55 : GLIDE))), L = (a, b) => a + (b - a) * k;
+    cur = { x: L(from.x, tgt.x), y: L(from.y, tgt.y), w: L(from.w, tgt.w), h: L(from.h, tgt.h), top: L(from.top, tgt.top) };
+    const filledNow = !!act && !!act.stage && k >= 0.995;
+    if (filledNow) latched = true;
+    if (latched) { const r = stage.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) latched = false; }
+    el.style.transform = `translate3d(${cur.x.toFixed(2)}px,${cur.y.toFixed(2)}px,0)`;
+    el.style.width = `${cur.w.toFixed(2)}px`; el.style.height = `${cur.h.toFixed(2)}px`;
+    tp.style.opacity = cur.top.toFixed(3);
+    el.style.opacity = filledNow ? '0' : '1';
+    const f = filledNow || latched; if (f !== lastF) { lastF = f; stage.classList.toggle('is-filled', f); }
+  };
+  requestAnimationFrame(frame);
+}
+// Andockpunkt an der Unterkante eines Bildes (wie live: 14 % der Bildbreite, zwischen 1/12 und 1/5, Mitte bei 72 %)
+const edgeOf = (r, x = 0.72) => { const w = Math.min(Math.max(r.width * 0.14, r.width / 12), r.width / 5, innerWidth / 5), h = w * 0.8, cx = r.left + r.width * x; return { x: cx - w / 2, y: r.bottom - h / 2, w, h, top: 0.5 }; };
 function v14() {
   const G0 = 2, GN = BENTO_HAEUSER.length, pad = (n) => String(n).padStart(2, '0');
   const rest = H.slice(1);
@@ -779,7 +812,19 @@ function v14() {
   updMore();
   reveal('.v14b__l li');
   // Floating House: sechs Details als Reihe (Scroll: Seite steht, Reihe fährt seitwärts; Statisch: Pfeile und Wischen)
-  if (STATIC) { rowCtl($('.v14d__row'), $('.v14d__run')); return; }
+  if (STATIC) { $('.v14k__f').classList.add('is-filled'); rowCtl($('.v14d__row'), $('.v14d__run')); return; }
+  // Gelbes Feld: Titelbild (sichtbarer Ausschnitt), Floating House groß, Bild rechts im Floating House, das Detail vorne in der Reihe,
+  // erstes Galeriebild, am Ende die Formularfläche
+  const heroF = $('.v1h__f'), dIts = $$('.v14d__it figure'), dRow = $('.v14d__row');
+  const dFirst = () => { let best = 0, bv = -1; dIts.forEach((f, k) => { const r = f.getBoundingClientRect(), v = Math.min(r.right, innerWidth) - Math.max(r.left, 0); if (v > bv + 1) { bv = v; best = k; } }); return best; };
+  connector([
+    { id: 'hero', trg: $('.v1h'), rect: () => { const r = heroF.getBoundingClientRect(), q = parseFloat(heroF.style.getPropertyValue('--q')) || 0, ix = r.width * (1 - q) * 0.21, iy = r.height * (1 - q) * 0.13; return edgeOf({ left: r.left + ix, width: r.width - 2 * ix, bottom: r.bottom - iy }); } },
+    { id: 'fh', trg: $('.v14g'), rect: () => edgeOf($('.v14g__fh figure').getBoundingClientRect()) },
+    { id: 'fhb', trg: $('.v14f'), rect: () => edgeOf($('.v14f .v12f__b figure').getBoundingClientRect(), 0.8) },
+    { id: 'd', trg: $('.v14d__run'), key: dFirst, rect: () => edgeOf(dIts[dFirst()].getBoundingClientRect()) },
+    { id: 'g', trg: $('.v14m'), rect: () => edgeOf($('.v14m .pb__c').getBoundingClientRect()) },
+    { id: 'form', trg: $('.v14k'), lim: 0.85, stage: true, rect: () => { const r = $('.v14k__f').getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height, top: 1 }; } },
+  ], $('.v14k__f'));
   pinRow($('.v14d__run'), $('.v14d__row'), $('.v14d__run'), $('.v14d__pin'));
   const run = $('.v1h__run'), f = $('.v1h__f');
   onScroll(() => { const r = run.getBoundingClientRect(), len = Math.max(1, r.height - (innerHeight - barH())); f.style.setProperty('--q', clamp((barH() - r.top) / len).toFixed(4)); });

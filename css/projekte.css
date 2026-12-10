@@ -810,3 +810,13 @@ html[data-m="statisch"] .v14d__run{padding-bottom:var(--sp)}
   .v14f .v12f__l{left:6px;right:6px;bottom:6px;padding:6px 7px;font-size:9px;letter-spacing:.14em;line-height:1.3}
   .v14f .v12f__a figure{aspect-ratio:3/4}
 }
+/* 14: gelbes Feld wie live (Connector) und schwarzer Kontakt, dessen gelbe Fläche aus dem Feld entsteht */
+.cn{position:fixed;left:0;top:0;z-index:61;width:0;height:0;display:grid;grid-template-rows:1fr 1fr;pointer-events:none;will-change:transform;transform-origin:0 0;transition:opacity .6s var(--ease)}
+.cn span{display:block;background:var(--g)}
+html.has-cn .vb__sq{visibility:hidden}
+html.is-lb .cn{opacity:0!important}
+.v14k.on-schwarz .v14k__t .s__p{opacity:.72}
+.v14k__f{background:rgba(255,178,0,0);transition:background-color 220ms ease-out}
+.v14k__f > *{opacity:0;transition:opacity .7s cubic-bezier(.22,1,.36,1) .12s}
+.v14k__f.is-filled,.v14k__f:focus-within{background:var(--g)}
+.v14k__f.is-filled > *,.v14k__f:focus-within > *{opacity:1}
