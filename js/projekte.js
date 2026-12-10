@@ -876,10 +876,10 @@ const secSlider = (items, head, id, aria, over = false) => `<section class="s v1
       ${over ? `<div class="v15s__ov"><p class="inf">${esc(it.label)}</p><h3 class="v15s__n dsp">${esc(it.name)}</h3>${it.href ? `<a class="cta cta--l inf" href="${it.href}">Project ansehen${PF}</a>` : ''}</div>` : `<div class="v15s__cap"><p class="inf dim">${esc(it.label)}</p><h3 class="v15s__n dsp">${esc(it.name)}</h3>${it.txt ? `<p class="v15s__t">${esc(it.txt)}</p>` : ''}${it.href ? `<a class="cta cta--l inf" href="${it.href}">Project ansehen${PF}</a>` : ''}</div>`}
     </div>`).join('')}</div></div>
   <div class="wrap v15s__ctl">${ctl(`<div class="ctl__ln"><i data-f></i></div><span class="ctl__c inf" data-c aria-live="polite">01 / ${pad2(items.length)}</span>`)}</div></section>`;
-const secGrid = (items, head, id, cls = '') => `<section class="s v15h on-schwarz${cls}${head ? '' : ' s--nl'}" id="${id}"><div class="wrap">${head}
+const secGrid = (items, head, id, cls = '', zahl = true) => `<section class="s v15h on-schwarz${cls}${head ? '' : ' s--nl'}" id="${id}"><div class="wrap">${head}
   <ul class="v15h__g">${items.map((t) => `<li class="v15h__it${t.big ? ' is-fh' : ''}"><a class="v15h__f" href="${t.href || '#'}" data-open="${t.open}" aria-label="${esc(t.name)}, alle Bilder" draggable="false"><figure>${pic(t.m, t.big ? '(max-width:860px) 100vw, 64vw' : '(max-width:860px) 100vw, 30vw')}${t.extra ? `<span class="v12f__l inf">${esc(t.extra)}</span>` : ''}</figure></a>
     ${t.label ? `<p class="inf dim">${esc(t.label)}</p>` : ''}<h3 class="v15h__n dsp">${esc(t.name)}</h3>${t.txt ? `<p class="v15h__z">${esc(t.txt)}</p>` : ''}${t.href ? `<a class="cta cta--l inf" href="${t.href}">Project ansehen${PF}</a>` : `<a class="cta cta--l inf" href="#" data-open="${t.open}">Alle Bilder${PF}</a>`}</li>`).join('')}</ul>
-  <div class="pb-more"><span class="pb-more__bar" aria-hidden="true"><i></i></span><span class="pb-more__n inf" aria-live="polite"></span><button type="button" class="cta cta--l inf pb-more__b">Mehr laden${PF}</button></div></div></section>`;
+  <div class="pb-more"><span class="pb-more__bar" aria-hidden="true"><i></i></span>${zahl ? '<span class="pb-more__n inf" aria-live="polite"></span>' : ''}<button type="button" class="cta cta--l inf pb-more__b">Mehr laden${PF}</button></div></div></section>`;
 const headK = (info, h, txt, sup = '') => `<div class="v15k"><div><p class="inf dim">${esc(info)}</p><h2 class="v15k__h dsp">${esc(h)}${sup ? `<sup class="inf">${sup}</sup>` : ''}</h2></div>${txt ? `<p class="s__p">${esc(txt)}</p>` : ''}</div>`;
 // 16 (Paul, 10.12.): Raster ohne Kopf, beginnt mit dem Floating House (anderes Bild als im Slider, gleich groß wie alle); die acht anderen Häuser
 // mit eigener Seite (je ein anderes Bild als oben, nicht in Slider-Reihenfolge) stehen verstreut zwischen den Galerie-Häusern
@@ -949,7 +949,8 @@ function initSlider(root) {
 function initGrid(sec, first, step) {
   const its = $$('.v15h__it', sec), N = its.length, more = $('.pb-more', sec), mb = $('.pb-more__b', sec), mn = $('.pb-more__n', sec), bar = $('.pb-more__bar i', sec);
   let shown = Math.min(first, N);
-  const upd = () => { its.forEach((x, k) => { x.hidden = k >= shown; }); bar.style.transform = `scaleX(${(shown / N).toFixed(3)})`; mn.textContent = shown < N ? `${pad2(shown)} / ${pad2(N)} Häuser` : `Alle ${pad2(N)} Häuser`; mb.hidden = shown >= N; more.classList.toggle('is-end', shown >= N); };
+  // ohne Zähler (16, Paul 10.12.: „delete … the text with all 60 houses“): sind alle Häuser da, verschwindet die ganze Zeile
+  const upd = () => { its.forEach((x, k) => { x.hidden = k >= shown; }); bar.style.transform = `scaleX(${(shown / N).toFixed(3)})`; if (mn) mn.textContent = shown < N ? `${pad2(shown)} / ${pad2(N)} Häuser` : `Alle ${pad2(N)} Häuser`; mb.hidden = shown >= N; more.classList.toggle('is-end', shown >= N); if (!mn) more.hidden = shown >= N; };
   mb.addEventListener('click', () => {
     const from = shown; shown = Math.min(N, shown + step); upd();
     const neu = its.slice(from, shown);
@@ -968,7 +969,7 @@ function vSlider(nr) {
     : secSlider(sItems, '', 'alle', 'Alle Häuser', true); // 16: ohne Kopf und Linie (Paul, 10.12.)
   const grid = big
     ? secGrid(gItems, headK('GRIFFNER Living / Häuser', 'Alle Häuser', 'Eine Auswahl aus über 10.000 Projekten. Jedes frei geplant, keines zweimal gebaut.', pad2(gItems.length)), 'alle', ' v15h--fh')
-    : secGrid(gItems, '', 'mehr'); // 16: Raster schließt ohne Kopf direkt an den Slider an
+    : secGrid(gItems, '', 'mehr', '', false); // 16: Raster schließt ohne Kopf direkt an den Slider an, ohne Zähler unten
   app.innerHTML = s14Hero() + s14Intro(big) + slider + grid + s14FH() + (big ? '' : s16Bau()) + secBauherren('on-schwarz') + secKontaktLive(); // 16: Intro ohne Knöpfe
   growScroll('.v14a__h');
   const S = initSlider($('.v15s'));
