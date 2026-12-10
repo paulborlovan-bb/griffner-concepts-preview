@@ -3,7 +3,8 @@
 // 1 Galerie · 2 Bühne · 3 Kapitel · 4 Zoom · 5 Archiv; Runde 2 (Paul mag 02 und 04): 6 Blende · 7 Raster · 8 Lamellen.
 // Runde 3 (Vorlagen gemischt): 9 Monolith · 10 Wortbild · 11 Ruhe · 12 Horizont · 13 Studio. Runde 4: 14 Auswahl (Pauls Lieblingsteile), 15 + 16 Slider wie Minotti.
 // Gestaltung css/projekte.css (auf css/dez.css).
-import { HAEUSER, img } from '../data/dez-projekte.js';
+import { HAEUSER, img as imgF } from '../data/dez-projekte.js';
+import { KUNDENHAEUSER } from '../data/kundenhaeuser.js';
 import { HERO, ZEILE, EXTRA, VISION, FLOATING, MEHR, BUILDING, BAUHERREN, KONTAKT } from '../data/projekte-seite.js';
 import { BENTO_HAEUSER, BENTO } from '../data/projekte-bento.js';
 
@@ -27,6 +28,10 @@ const onScroll = (f) => {
 };
 
 // ---------- Daten ----------
+// Kundenhäuser liegen lokal (assets/kh/…-s 800 px, -l 1600 px), alle anderen Bilder bei Framer
+const LOK = (s) => s.startsWith('assets/');
+const img = (s, w = 1024) => (LOK(s) ? `${s}-${w && w <= 1024 ? 's' : 'l'}.jpg` : imgF(s, w));
+const KH = KUNDENHAEUSER.map((h, ki) => ({ ...h, ki, imgs: h.b.map(([s, w, hh], k) => ({ s, w, h: hh, alt: `${h.n}, Bild ${k + 1}` })) }));
 const url = (p) => `https://griffner.com/projects/${p.slug}`;
 const H = HAEUSER.map((p, i) => ({
   ...p, i,
@@ -41,6 +46,7 @@ const FHP = FLOATING.punkte.map(([t, s, w, h, alt]) => ({ t, s, w, h, alt }));
 
 // Bild mit srcset; große Bilder bis 2048
 const pic = (m, sizes, cls = '', eager = false) => {
+  if (LOK(m.s)) return `<img${cls ? ` class="${cls}"` : ''} src="${m.s}-s.jpg" srcset="${m.s}-s.jpg 800w, ${m.s}-l.jpg 1600w" sizes="${sizes}" alt="${esc(m.alt)}"${eager ? '' : ' loading="lazy"'} decoding="async" width="${m.w}" height="${m.h}">`;
   const set = [512, 1024].concat(m.w >= 1300 ? [2048] : []).map((x) => `${img(m.s, x)} ${x}w`).join(', ');
   return `<img${cls ? ` class="${cls}"` : ''} src="${img(m.s, 1024)}" srcset="${set}" sizes="${sizes}" alt="${esc(m.alt)}"${eager ? '' : ' loading="lazy"'} decoding="async" width="${m.w}" height="${m.h}">`;
 };
@@ -50,6 +56,7 @@ const itemHaus = (p) => ({ name: p.name, label: p.label, text: p.zeile, extra: p
 const itemBau = (b) => ({ name: b.name, label: `${b.kat} / ${b.region}`, text: b.txt, imgs: [b] });
 const itemWand = () => ({ name: 'Weitere Häuser', label: MEHR.info, text: MEHR.txt, imgs: WALL });
 const itemGal = (pi) => { const h = BENTO_HAEUSER[pi]; return { name: h.n, label: MEHR.info, text: '', imgs: h.b.map((m) => ({ s: m.s, alt: m.a })) }; };
+const itemKunde = (ki) => ({ name: KH[ki].n, label: 'GRIFFNER Living / Kundenhaus', text: '', imgs: KH[ki].imgs });
 const itemFH = () => ({ name: 'Floating House', label: H[0].label, text: FLOATING.txt, extra: H[0].extra, href: url(H[0]), imgs: FHP });
 let lb, lbIt, lbI = 0, lbBack = null;
 function lbBuild() {
@@ -104,6 +111,7 @@ function bindOpen(root = document) {
     e.preventDefault();
     const o = a.dataset.open, n = parseInt(o.replace(/\D/g, '') || '0', 10);
     if (o[0] === 'g') { const [pi, k] = o.slice(1).split('.').map(Number); lbOpen(itemGal(pi), k); return; }
+    if (o[0] === 'k') { const [ki, k] = o.slice(1).split('.').map(Number); lbOpen(itemKunde(ki), k); return; }
     if (o[0] === 'h') lbOpen(itemHaus(H[n]), 0);
     else if (o[0] === 'b') lbOpen(itemBau(BUILDING.liste[n]), 0);
     else if (o[0] === 'w') lbOpen(itemWand(), n);
@@ -775,8 +783,8 @@ const edgeOf = (r, x = 0.72) => { const w = Math.min(Math.max(r.width * 0.14, r.
 const pad2 = (n) => String(n).padStart(2, '0');
 const s14Hero = () => `<section class="v1h on-schwarz"><div class="wrap v1h__t"><p class="inf dim">${esc(HERO.info)} / GRIFFNER</p><h1 class="v1h__h dsp"><span>Das hier ist</span><span>kein Rendering.</span></h1></div>
     <div class="v1h__run"><div class="v1h__pin"><figure class="v1h__f">${pic(HERO.bild, '100vw', '', true)}</figure></div></div></section>`;
-const s14Intro = () => `<section class="s v12a on-schwarz"><div class="wrap v12a__c"><h2 class="v12a__h v14a__h dsp"><span>Kein Haus gleicht</span> <span>${ii(by('waldviertel').img[0])}dem anderen.</span></h2><p class="s__p">${esc(HERO.txt)}</p>
-    <div class="s__b"><a class="cta cta--g inf" href="https://griffner.com/visit">Besuch anfragen</a><a class="cta cta--l inf" href="#alle">Alle Häuser${PF}</a></div></div></section>`;
+const s14Intro = (knoepfe = true) => `<section class="s v12a on-schwarz"><div class="wrap v12a__c"><h2 class="v12a__h v14a__h dsp"><span>Kein Haus gleicht</span> <span>${ii(by('waldviertel').img[0])}dem anderen.</span></h2><p class="s__p">${esc(HERO.txt)}</p>
+    ${knoepfe ? `<div class="s__b"><a class="cta cta--g inf" href="https://griffner.com/visit">Besuch anfragen</a><a class="cta cta--l inf" href="#alle">Alle Häuser${PF}</a></div>` : ''}</div></section>`;
 const s14FH = () => `<section class="s v14f on-schwarz"><div class="wrap v12f__g">
     <a class="v12f__a" href="${url(H[0])}" data-open="fh0"><figure>${pic(H[0].img[2], '(max-width:760px) 60vw, 24vw')}</figure><span class="v12f__l inf">Design by Studio F. A. Porsche</span></a>
     <div class="v12f__c"><p class="inf dim">Floating House / Griffen / Kärnten / AT</p><h2 class="s__h dsp">${esc(FLOATING.h)}</h2><p class="s__p">${esc(FLOATING.txt)}</p>
@@ -861,18 +869,39 @@ const sItemHaus = (p) => ({ m: p.img[0], label: p.label, name: p.name, txt: p.ze
 const gItemHaus = (p) => ({ m: p.img[0], label: p.label, name: p.name, txt: p.i === 0 ? p.zeile : '', open: `h${p.i}`, href: url(p), extra: p.i === 0 ? p.extra : '', big: p.i === 0 });
 const gItemGal = (pi) => ({ m: galPic(pi), label: `Weiteres Haus / ${pad2(BENTO_HAEUSER[pi].b.length)} Bilder`, name: BENTO_HAEUSER[pi].n, open: `g${pi}.0` });
 // over: Name und „Project ansehen“ liegen unten mittig im Bild (16, Paul 10.12.: „add the text in the image like in this image“, Minotti)
-const secSlider = (items, head, id, aria, over = false) => `<section class="s v15s${over ? ' v15s--ov' : ''} on-schwarz" id="${id}"><div class="wrap">${head}</div>
+const secSlider = (items, head, id, aria, over = false) => `<section class="s v15s${over ? ' v15s--ov' : ''}${head ? '' : ' s--nl'} on-schwarz" id="${id}">${head ? `<div class="wrap">${head}</div>` : ''}
   <div class="v15s__vp" role="region" aria-roledescription="Karussell" aria-label="${esc(aria)}">
     <div class="v15s__tr">${items.map((it, k) => `<div class="v15s__sl" role="group" aria-roledescription="Folie" aria-label="${k + 1} von ${items.length}: ${esc(it.name)}" data-o="${k === 0 ? 0 : 'x'}">
       <a class="v15s__f" href="${it.href || '#'}" data-open="${it.open}" draggable="false"><figure>${pic(it.m, '(max-width:760px) 86vw, 66vw', '', k < 2 || k === items.length - 1)}${it.extra ? `<span class="v12f__l inf">${esc(it.extra)}</span>` : ''}</figure><span class="v15s__nb inf" aria-hidden="true"><i></i>${pad2(k + 1)}</span></a>
       ${over ? `<div class="v15s__ov"><p class="inf">${esc(it.label)}</p><h3 class="v15s__n dsp">${esc(it.name)}</h3>${it.href ? `<a class="cta cta--l inf" href="${it.href}">Project ansehen${PF}</a>` : ''}</div>` : `<div class="v15s__cap"><p class="inf dim">${esc(it.label)}</p><h3 class="v15s__n dsp">${esc(it.name)}</h3>${it.txt ? `<p class="v15s__t">${esc(it.txt)}</p>` : ''}${it.href ? `<a class="cta cta--l inf" href="${it.href}">Project ansehen${PF}</a>` : ''}</div>`}
     </div>`).join('')}</div></div>
   <div class="wrap v15s__ctl">${ctl(`<div class="ctl__ln"><i data-f></i></div><span class="ctl__c inf" data-c aria-live="polite">01 / ${pad2(items.length)}</span>`)}</div></section>`;
-const secGrid = (items, head, id, cls = '') => `<section class="s v15h on-schwarz${cls}" id="${id}"><div class="wrap">${head}
+const secGrid = (items, head, id, cls = '') => `<section class="s v15h on-schwarz${cls}${head ? '' : ' s--nl'}" id="${id}"><div class="wrap">${head}
   <ul class="v15h__g">${items.map((t) => `<li class="v15h__it${t.big ? ' is-fh' : ''}"><a class="v15h__f" href="${t.href || '#'}" data-open="${t.open}" aria-label="${esc(t.name)}, alle Bilder" draggable="false"><figure>${pic(t.m, t.big ? '(max-width:860px) 100vw, 64vw' : '(max-width:860px) 100vw, 30vw')}${t.extra ? `<span class="v12f__l inf">${esc(t.extra)}</span>` : ''}</figure></a>
-    <p class="inf dim">${esc(t.label)}</p><h3 class="v15h__n dsp">${esc(t.name)}</h3>${t.txt ? `<p class="v15h__z">${esc(t.txt)}</p>` : ''}${t.href ? `<a class="cta cta--l inf" href="${t.href}">Project ansehen${PF}</a>` : `<a class="cta cta--l inf" href="#" data-open="${t.open}">Alle Bilder${PF}</a>`}</li>`).join('')}</ul>
+    ${t.label ? `<p class="inf dim">${esc(t.label)}</p>` : ''}<h3 class="v15h__n dsp">${esc(t.name)}</h3>${t.txt ? `<p class="v15h__z">${esc(t.txt)}</p>` : ''}${t.href ? `<a class="cta cta--l inf" href="${t.href}">Project ansehen${PF}</a>` : `<a class="cta cta--l inf" href="#" data-open="${t.open}">Alle Bilder${PF}</a>`}</li>`).join('')}</ul>
   <div class="pb-more"><span class="pb-more__bar" aria-hidden="true"><i></i></span><span class="pb-more__n inf" aria-live="polite"></span><button type="button" class="cta cta--l inf pb-more__b">Mehr laden${PF}</button></div></div></section>`;
 const headK = (info, h, txt, sup = '') => `<div class="v15k"><div><p class="inf dim">${esc(info)}</p><h2 class="v15k__h dsp">${esc(h)}${sup ? `<sup class="inf">${sup}</sup>` : ''}</h2></div>${txt ? `<p class="s__p">${esc(txt)}</p>` : ''}</div>`;
+// 16 (Paul, 10.12.): Raster ohne Kopf, beginnt mit dem Floating House (anderes Bild als im Slider); die acht anderen Häuser
+// mit eigener Seite (je ein anderes Bild als oben, nicht in Slider-Reihenfolge) stehen verstreut zwischen den Galerie-Häusern
+// und den Kundenhäusern aus der GRIFFNER-Fotogalerie, damit nichts nach Wiederholung aussieht. Keine Zeile über dem Namen.
+const ALT16 = { 1: 1, 2: 1, 3: 1, 4: 3, 5: 1, 6: 3, 7: 1, 8: 3 };
+const mix16 = () => {
+  const fh = { m: H[0].img[4], label: '', name: H[0].name, txt: H[0].zeile, open: 'h0', href: url(H[0]), extra: H[0].extra, big: true };
+  const hs = [3, 6, 1, 8, 4, 7, 2, 5].map((i) => ({ m: H[i].img[ALT16[i]], label: '', name: H[i].name, open: `h${i}`, href: url(H[i]) }));
+  const gs = [0, 4, 1, 6, 2, 3, 5, 7].map((pi) => ({ ...gItemGal(pi), label: '' }));
+  // Kundenhäuser nach Bauart gleichmäßig verteilt (Reihenfolge der Daten: Pult 0–2, Classic 3–17, Box 18–30, Bungalow 31–38, Square 39–41, Freie Architektur 42)
+  const T = [[0, 3], [3, 18], [18, 31], [31, 39], [39, 42], [42, 43]];
+  const ks = T.flatMap(([a, z], t) => KH.slice(a, z).map((h, j) => ({ h, key: (j + 0.5) / (z - a), t }))).sort((x, y) => x.key - y.key || x.t - y.t)
+    .map(({ h }) => ({ m: h.imgs[0], label: '', name: h.n, open: `k${h.ki}.0` }));
+  const HP = [1, 5, 10, 14, 19, 24, 30, 36], GP = [3, 8, 12, 17, 22, 27, 33, 40], out = [];
+  let hi = 0, gi = 0, ki = 0;
+  for (let q = 1; q <= hs.length + gs.length + ks.length; q++) out.push(HP.includes(q) ? hs[hi++] : GP.includes(q) ? gs[gi++] : ks[ki++]);
+  return [fh, ...out];
+};
+// 16: Große Projekte kompakter, das Bild nimmt gut ein Drittel der Zeile ein (Paul, 10.12.: „image more bigger, like 30-40% of the row“)
+const s16Bau = () => `<section class="s v16b on-schwarz"><div class="wrap">${headK(BUILDING.info, BUILDING.h, BUILDING.txt)}
+  <ul class="v16b__l">${BUILDING.liste.map((b, k) => `<li><a href="#" data-open="b${k}" aria-label="${esc(b.name)}, Bild ansehen" draggable="false"><figure class="v16b__f">${pic({ ...b, w: 1600, h: Math.round((1600 * b.h) / b.w) }, '(max-width:760px) 100vw, 34vw')}</figure>
+    <div class="v16b__c"><p class="inf dim">${esc(b.kat)} / ${esc(b.region)}</p><h3 class="v16b__n dsp">${esc(b.name)}</h3><p class="v16b__t">${esc(b.txt)}</p></div><span class="v16b__ar" aria-hidden="true">${PF}</span></a></li>`).join('')}</ul></div></section>`;
 // Slider: Lage je Folie als --o (-1 links, 0 Mitte, 1 rechts, weiter weg außerhalb), endlos; wer über das Ende springt, springt ohne Fahrt
 function initSlider(root) {
   const vp = $('.v15s__vp', root), sl = $$('.v15s__sl', root), n = sl.length, c = $('[data-c]', root), f = $('[data-f]', root);
@@ -933,18 +962,18 @@ function initGrid(sec, first, step) {
 function vSlider(nr) {
   const big = nr === 15;
   const sItems = big ? BUILDING.liste.map(sItemBau) : H.map(sItemHaus);
-  const gItems = (big ? H.map(gItemHaus) : []).concat(BENTO_HAEUSER.map((_, pi) => gItemGal(pi)));
+  const gItems = big ? H.map(gItemHaus).concat(BENTO_HAEUSER.map((_, pi) => gItemGal(pi))) : mix16();
   const slider = big
     ? secSlider(sItems, headK(BUILDING.info, BUILDING.h, BUILDING.txt), 'gross', 'Große Projekte')
-    : secSlider(sItems, headK('GRIFFNER Living / Projekte mit eigener Seite', 'Alle Häuser', 'Eine Auswahl aus über 10.000 Projekten. Jedes frei geplant, keines zweimal gebaut.', pad2(H.length)), 'alle', 'Alle Häuser', true);
+    : secSlider(sItems, '', 'alle', 'Alle Häuser', true); // 16: ohne Kopf und Linie (Paul, 10.12.)
   const grid = big
     ? secGrid(gItems, headK('GRIFFNER Living / Häuser', 'Alle Häuser', 'Eine Auswahl aus über 10.000 Projekten. Jedes frei geplant, keines zweimal gebaut.', pad2(gItems.length)), 'alle', ' v15h--fh')
-    : secGrid(gItems, headK(MEHR.info, MEHR.h, 'Was du oben siehst, ist nur eine Auswahl. Hier sind weitere Häuser, die wir geplant, gefertigt und gebaut haben.'), 'mehr');
-  app.innerHTML = s14Hero() + s14Intro() + slider + grid + s14FH() + (big ? '' : s14Bau()) + secBauherren('on-schwarz') + secKontaktLive(); // 16: „Wir bauen noch viel mehr.“ direkt nach dem Slider (Paul, 10.12.)
+    : secGrid(gItems, '', 'mehr'); // 16: Raster schließt ohne Kopf direkt an den Slider an
+  app.innerHTML = s14Hero() + s14Intro(big) + slider + grid + s14FH() + (big ? '' : s16Bau()) + secBauherren('on-schwarz') + secKontaktLive(); // 16: Intro ohne Knöpfe
   growScroll('.v14a__h');
   const S = initSlider($('.v15s'));
-  initGrid($('.v15h'), 6, 6);
-  if (!big) reveal('.v14b__l li');
+  initGrid($('.v15h'), big ? 6 : 12, big ? 6 : 12);
+  if (!big) reveal('.v16b__l li');
   if (STATIC) { $('.v14k__f').classList.add('is-filled'); rowCtl($('.v14d__row'), $('.v14d__run')); return; }
   const heroF = $('.v1h__f'), dIts = $$('.v14d__it figure');
   const dFirst = () => { let best = 0, bv = -1; dIts.forEach((f, k) => { const r = f.getBoundingClientRect(), v = Math.min(r.right, innerWidth) - Math.max(r.left, 0); if (v > bv + 1) { bv = v; best = k; } }); return best; };
@@ -962,7 +991,7 @@ function vSlider(nr) {
   pinRow($('.v14d__run'), $('.v14d__row'), $('.v14d__run'), $('.v14d__pin'));
   const run = $('.v1h__run'), f = $('.v1h__f');
   onScroll(() => { const r = run.getBoundingClientRect(), len = Math.max(1, r.height - (innerHeight - barH())); f.style.setProperty('--q', clamp((barH() - r.top) / len).toFixed(4)); });
-  if (big) { const fhi = $('.v15h__it.is-fh img'); onScroll(() => { const fr = fhi.parentElement.getBoundingClientRect(), fq = clamp((innerHeight - fr.top) / (innerHeight + fr.height)); fhi.style.transform = `scale(${(1.12 - 0.12 * fq).toFixed(4)})`; }); }
+  const fhi = $('.v15h__it.is-fh img'); if (fhi) { onScroll(() => { const fr = fhi.parentElement.getBoundingClientRect(), fq = clamp((innerHeight - fr.top) / (innerHeight + fr.height)); fhi.style.transform = `scale(${(1.12 - 0.12 * fq).toFixed(4)})`; }); }
   const fs = $('.v14f .v12f__g'), fa = $('.v14f .v12f__a'), fb = $('.v14f .v12f__b');
   onScroll(() => { const r = fs.getBoundingClientRect(), z = clamp((innerHeight - r.top) / (innerHeight + r.height)) - 0.5; fa.style.transform = `translate3d(0,${(z * -80).toFixed(1)}px,0)`; fb.style.transform = `translate3d(0,${(z * 80).toFixed(1)}px,0)`; });
 }

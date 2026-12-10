@@ -903,3 +903,29 @@ body:is([data-v="14"],[data-v="15"],[data-v="16"]) .lb .btn:hover{opacity:.6;bac
 .v15s--ov .v15s__sl[data-o="0"] figure::before{opacity:1}
 .v15s--ov .v12f__l{top:12px;bottom:auto}
 @media (max-width:760px){.v15s--ov figure::before{height:70%}.v15s__ov{gap:8px;padding:0 14px 18px}.v15s__ov .inf:first-child{display:none}.v15s__ov .v15s__n{font-size:22px}}
+
+/* ---------- 16, Runde 8 (Paul, 10.12.) ---------- */
+/* Slider und Raster ohne Kopf und ohne Linie: der Slider folgt dem Intro, das Raster folgt dem Slider ohne Bruch */
+body:is([data-v="16"]) .s.on-schwarz + .s.on-schwarz.s--nl::before{content:none}
+.v15s.s--nl{padding-top:clamp(8px,1.4vw,24px);padding-bottom:0}
+.v15s.s--nl + .v15h.s--nl{padding-top:clamp(72px,7vw,128px)}
+/* Große Projekte: Bild gut ein Drittel der Zeile, Name und Satz daneben */
+.v16b__l{margin:0;padding:0;list-style:none;border-top:1px solid var(--ln)}
+.v16b__l a{display:grid;grid-template-columns:minmax(0,34fr) minmax(0,60fr) 24px;gap:clamp(24px,3.4vw,64px);align-items:center;padding:clamp(20px,2vw,32px) 0;border-bottom:1px solid var(--ln);color:inherit;text-decoration:none}
+.v16b__f{position:relative;margin:0;aspect-ratio:16/10;overflow:hidden;background:#111}
+.v16b__f img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.v16b__c{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:14px clamp(24px,3vw,56px);align-items:start}
+.v16b__c .inf{grid-column:1/-1;margin:0}
+.v16b__n{margin:0;font-size:clamp(24px,2.3vw,40px);line-height:1;transition:opacity .3s}
+.v16b__t{margin:0;max-width:30em;font-size:15px;line-height:1.55;opacity:.65}
+.v16b__ar{justify-self:end;opacity:.4;transition:opacity .3s,transform .3s var(--ease)}
+.v16b__l a:hover .v16b__f img{transform:scale(1.05)}
+.v16b__l a:hover .v16b__n{opacity:.6}
+.v16b__l a:hover .v16b__ar{opacity:1;transform:translateX(4px)}
+.v16b__l a:focus-visible{outline:1px solid #fff;outline-offset:6px}
+.v16b__l li.rv{transform:none}
+.v16b__l li.rv .v16b__f{clip-path:inset(0 100% 0 0);transition:clip-path 1.1s var(--ease) .1s}
+.v16b__l li.rv.is-in .v16b__f{clip-path:inset(0)}
+html[data-m="statisch"] .v16b__l li.rv .v16b__f{clip-path:none}
+@media (max-width:1024px){.v16b__c{grid-template-columns:1fr}.v16b__l a{grid-template-columns:minmax(0,40fr) minmax(0,60fr) 24px}}
+@media (max-width:760px){.v16b__l a{grid-template-columns:1fr;gap:18px;padding:28px 0}.v16b__ar{display:none}.v16b__t{font-size:14px}.v15s.s--nl + .v15h.s--nl{padding-top:72px}}
