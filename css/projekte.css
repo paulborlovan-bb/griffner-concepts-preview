@@ -890,3 +890,13 @@ body:is([data-v="14"],[data-v="15"],[data-v="16"]) .lb .btn:hover{opacity:.6;bac
 @media (max-width:1024px){.v15s{--W:72vw}}
 @media (max-width:860px){.v15h__g{grid-template-columns:1fr 1fr}.v15h__it.is-fh{grid-column:1/-1;grid-row:auto}.v15h__it.is-fh figure{flex:none;aspect-ratio:4/3;min-height:0}}
 @media (max-width:760px){.v15s{--W:84vw}.v15s__nb{display:none}.v15k{grid-template-columns:1fr}.v15k__h sup{top:-1.6em}.v15h__g{grid-template-columns:1fr;gap:56px}.v15h__it.is-fh figure{aspect-ratio:4/5}.v15s__t,.v15h__z{font-size:15px}}
+/* 16: Text im Bild wie bei Minotti (Name und „Project ansehen“ unten mittig, weiß); das Bild leicht abgedunkelt (flach, kein Verlauf) */
+.v15s__sl{position:relative}
+.v15s__ov{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:14px;padding:0 24px clamp(28px,7%,64px);color:#fff;text-align:center;pointer-events:none;transform:translate3d(calc(var(--o,0) * (1 - var(--in,1)) * 14vw),0,0);transition:opacity .7s var(--ease) .25s}
+.v15s__ov .inf{margin:0;opacity:.85}
+.v15s__ov .v15s__n{font-size:clamp(24px,2.8vw,50px)}
+.v15s__ov .cta{margin-top:6px;pointer-events:auto}
+.v15s__sl:not([data-o="0"]) .v15s__ov{opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.v15s--ov .v15s__sl[data-o="0"] figure::after{opacity:.28}
+.v15s--ov .v12f__l{top:12px;bottom:auto}
+@media (max-width:760px){.v15s__ov{gap:8px;padding:0 14px 18px}.v15s__ov .inf:first-child{display:none}.v15s__ov .v15s__n{font-size:22px}}

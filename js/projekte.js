@@ -860,11 +860,12 @@ const sItemBau = (b, k) => ({ m: b, label: `${b.kat} / ${b.region}`, name: b.nam
 const sItemHaus = (p) => ({ m: p.img[0], label: p.label, name: p.name, txt: p.zeile, open: `h${p.i}`, href: url(p), extra: p.extra });
 const gItemHaus = (p) => ({ m: p.img[0], label: p.label, name: p.name, txt: p.i === 0 ? p.zeile : '', open: `h${p.i}`, href: url(p), extra: p.i === 0 ? p.extra : '', big: p.i === 0 });
 const gItemGal = (pi) => ({ m: galPic(pi), label: `Weiteres Haus / ${pad2(BENTO_HAEUSER[pi].b.length)} Bilder`, name: BENTO_HAEUSER[pi].n, open: `g${pi}.0` });
-const secSlider = (items, head, id, aria) => `<section class="s v15s on-schwarz" id="${id}"><div class="wrap">${head}</div>
+// over: Name und „Project ansehen“ liegen unten mittig im Bild (16, Paul 10.12.: „add the text in the image like in this image“, Minotti)
+const secSlider = (items, head, id, aria, over = false) => `<section class="s v15s${over ? ' v15s--ov' : ''} on-schwarz" id="${id}"><div class="wrap">${head}</div>
   <div class="v15s__vp" role="region" aria-roledescription="Karussell" aria-label="${esc(aria)}">
     <div class="v15s__tr">${items.map((it, k) => `<div class="v15s__sl" role="group" aria-roledescription="Folie" aria-label="${k + 1} von ${items.length}: ${esc(it.name)}" data-o="${k === 0 ? 0 : 'x'}">
       <a class="v15s__f" href="${it.href || '#'}" data-open="${it.open}" draggable="false"><figure>${pic(it.m, '(max-width:760px) 86vw, 66vw', '', k < 2 || k === items.length - 1)}${it.extra ? `<span class="v12f__l inf">${esc(it.extra)}</span>` : ''}</figure><span class="v15s__nb inf" aria-hidden="true"><i></i>${pad2(k + 1)}</span></a>
-      <div class="v15s__cap"><p class="inf dim">${esc(it.label)}</p><h3 class="v15s__n dsp">${esc(it.name)}</h3>${it.txt ? `<p class="v15s__t">${esc(it.txt)}</p>` : ''}${it.href ? `<a class="cta cta--l inf" href="${it.href}">Project ansehen${PF}</a>` : ''}</div>
+      ${over ? `<div class="v15s__ov"><p class="inf">${esc(it.label)}</p><h3 class="v15s__n dsp">${esc(it.name)}</h3>${it.href ? `<a class="cta cta--l inf" href="${it.href}">Project ansehen${PF}</a>` : ''}</div>` : `<div class="v15s__cap"><p class="inf dim">${esc(it.label)}</p><h3 class="v15s__n dsp">${esc(it.name)}</h3>${it.txt ? `<p class="v15s__t">${esc(it.txt)}</p>` : ''}${it.href ? `<a class="cta cta--l inf" href="${it.href}">Project ansehen${PF}</a>` : ''}</div>`}
     </div>`).join('')}</div></div>
   <div class="wrap v15s__ctl">${ctl(`<div class="ctl__ln"><i data-f></i></div><span class="ctl__c inf" data-c aria-live="polite">01 / ${pad2(items.length)}</span>`)}</div></section>`;
 const secGrid = (items, head, id, cls = '') => `<section class="s v15h on-schwarz${cls}" id="${id}"><div class="wrap">${head}
@@ -935,7 +936,7 @@ function vSlider(nr) {
   const gItems = (big ? H.map(gItemHaus) : []).concat(BENTO_HAEUSER.map((_, pi) => gItemGal(pi)));
   const slider = big
     ? secSlider(sItems, headK(BUILDING.info, BUILDING.h, BUILDING.txt), 'gross', 'Große Projekte')
-    : secSlider(sItems, headK('GRIFFNER Living / Projekte mit eigener Seite', 'Alle Häuser', 'Eine Auswahl aus über 10.000 Projekten. Jedes frei geplant, keines zweimal gebaut.', pad2(H.length)), 'alle', 'Alle Häuser');
+    : secSlider(sItems, headK('GRIFFNER Living / Projekte mit eigener Seite', 'Alle Häuser', 'Eine Auswahl aus über 10.000 Projekten. Jedes frei geplant, keines zweimal gebaut.', pad2(H.length)), 'alle', 'Alle Häuser', true);
   const grid = big
     ? secGrid(gItems, headK('GRIFFNER Living / Häuser', 'Alle Häuser', 'Eine Auswahl aus über 10.000 Projekten. Jedes frei geplant, keines zweimal gebaut.', pad2(gItems.length)), 'alle', ' v15h--fh')
     : secGrid(gItems, headK(MEHR.info, MEHR.h, 'Was du oben siehst, ist nur eine Auswahl. Hier sind weitere Häuser, die wir geplant, gefertigt und gebaut haben.'), 'mehr');
