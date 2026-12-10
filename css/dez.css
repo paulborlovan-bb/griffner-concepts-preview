@@ -573,3 +573,4 @@ html.is-lb{overflow:hidden}
 .hub__l--1{margin-bottom:96px}
 .hub__l--1 .dsp{font-size:clamp(24px,2.4vw,40px)}
 .hub__st{display:block;margin-top:6px;opacity:.6;font-size:13px}
+.hub__ok{display:inline-block;vertical-align:middle;margin-left:14px;padding:4px 8px;background:var(--g);color:#000;font-size:11px;letter-spacing:.08em}

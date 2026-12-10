@@ -1,6 +1,6 @@
 // /projects neu gedacht (Paul, 10.12.2026): fünf ganze Seiten projekte-1 … 5.html (body data-v), je mit Scroll- und
 // Statisch-Modus (?m=statisch; bei „weniger Bewegung“ immer statisch). Gleiche Inhalte wie live, ruhig und mit viel Luft.
-// 1 Galerie · 2 Bühne · 3 Kapitel · 4 Zoom · 5 Archiv. Gestaltung css/projekte.css (auf css/dez.css).
+// 1 Galerie · 2 Bühne · 3 Kapitel · 4 Zoom · 5 Archiv; Runde 2 (Paul mag 02 und 04): 6 Blende · 7 Raster · 8 Lamellen. Gestaltung css/projekte.css (auf css/dez.css).
 import { HAEUSER, img } from '../data/dez-projekte.js';
 import { HERO, ZEILE, EXTRA, VISION, FLOATING, MEHR, BUILDING, BAUHERREN, KONTAKT } from '../data/projekte-seite.js';
 
@@ -122,6 +122,10 @@ const secMehrRaster = (cls = 'on-weiss') => `<section class="s smr ${cls}"><div 
   <div class="smr__g">${WALL.slice(0, 6).map((m, k) => `<a class="smr__it" href="#" data-open="w${k}"><figure>${pic(m, '(max-width:760px) 50vw, 30vw')}</figure></a>`).join('')}</div>
   <p class="smr__more"><a class="lk inf" href="#" data-open="w6">Alle ${WALL.length} Bilder ansehen</a></p></div></section>`;
 
+// Weitere Häuser als Reihe zum Ziehen/Wischen (02, 06)
+const secMehrReihe = (cls = 'on-schwarz') => `<section class="s v2m ${cls}"><div class="wrap">${kopf(MEHR.info, MEHR.h, MEHR.txt)}</div>
+    <div class="v2m__row" tabindex="0" aria-label="Weitere Häuser, zum Blättern wischen">${WALL.map((m, k) => `<a class="v2m__it" href="#" data-open="w${k}" draggable="false"><figure>${pic(m, '(max-width:760px) 70vw, 28vw')}</figure></a>`).join('')}</div></section>`;
+
 // Building: ruhige Zeilen ohne Bilder, Klick zeigt das Bild
 const secBuilding = (cls = 'on-weiss') => `<section class="s sbu ${cls}"><div class="wrap">${kopf(BUILDING.info, BUILDING.h, BUILDING.txt)}
   <ul class="sbu__l">${BUILDING.liste.map((b, k) => `<li><a href="#" data-open="b${k}"><span class="inf dim">${esc(b.kat)} / ${esc(b.region)}</span><span class="dsp">${esc(b.name)}</span><span class="sbu__t">${esc(b.txt)}</span></a></li>`).join('')}</ul></div></section>`;
@@ -188,8 +192,7 @@ function v2() {
     <div class="v2f__g"><div class="v2f__ph" aria-hidden="true">${FHP.map((m, k) => `<img src="${img(m.s, 1024)}" alt="" loading="lazy" decoding="async"${k ? '' : ' class="is-on"'}>`).join('')}</div>
     <ol class="v2f__l">${FHP.map((m, k) => `<li${k ? '' : ' class="is-on"'}><button type="button" data-k="${k}"><span class="inf">0${k + 1}</span><span>${esc(m.t)}</span></button></li>`).join('')}</ol></div>
     <div class="s__b"><a class="btn btn--g inf" href="https://griffner.com/visit">Besuch anfragen</a><a class="btn inf" href="${url(H[0])}" data-open="fh0">Alle Bilder</a></div></div></section>
-  <section class="s v2m on-schwarz"><div class="wrap">${kopf(MEHR.info, MEHR.h, MEHR.txt)}</div>
-    <div class="v2m__row" tabindex="0" aria-label="Weitere Häuser, zum Blättern wischen">${WALL.map((m, k) => `<a class="v2m__it" href="#" data-open="w${k}" draggable="false"><figure>${pic(m, '(max-width:760px) 70vw, 28vw')}</figure></a>`).join('')}</div></section>
+  ${secMehrReihe()}
   ${secBuilding('on-schwarz')}${secBauherren('on-schwarz')}${secKontakt()}`;
 
   // Vision: Scroll schaltet Wort und Bild; statisch wird daraus ein ruhiges Raster (CSS)
@@ -329,11 +332,122 @@ function v5() {
   new IntersectionObserver(([e], io) => { if (!e.isIntersecting) return; io.disconnect(); const t0 = performance.now(); const f = (t) => { const q = clamp((t - t0) / 1400); z.textContent = Math.round(10000 * (1 - Math.pow(1 - q, 3))).toLocaleString('de-DE'); if (q < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); }, { threshold: 0.6 }).observe(z);
 }
 
+// ---------- 6 Blende ----------
+// Schwarz. Scroll: ein schmaler Spalt öffnet sich zum ganzen Bild und schiebt die beiden Titelzeilen auseinander.
+// Danach die Häuser als große Namen; das Haus in der Bildmitte liegt groß und dunkel hinter der Liste.
+function v6() {
+  app.innerHTML = `<section class="v6h on-schwarz"><div class="v6h__pin">
+      <figure class="v6h__f">${pic(HERO.bild, '100vw', '', true)}</figure>
+      <p class="v6h__k inf">${esc(HERO.info)} / ${esc(HERO.zahl)} ${esc(HERO.zahlTxt)}</p>
+      <h1 class="v6h__h dsp"><span class="v6h__a">Das hier ist</span> <span class="v6h__b">kein Rendering.</span></h1>
+    </div></section>
+  <section class="v6s on-schwarz">
+    <div class="v6s__bg" aria-hidden="true">${H.map((p) => `<img src="${img(p.img[0].s, 1024)}" srcset="${img(p.img[0].s, 1024)} 1024w, ${img(p.img[0].s, 2048)} 2048w" sizes="100vw" alt="" loading="lazy" decoding="async">`).join('')}</div>
+    <div class="s wrap v6s__in">${kopf('Projects / GRIFFNER Living', 'Kein Haus gleicht dem anderen.', HERO.txt)}
+      <ol class="v6s__l">${H.map((p) => `<li><a href="${url(p)}" data-open="h${p.i}" data-k="${p.i}"><span class="inf v6s__nr">${esc(p.nr)}</span><figure class="v6s__th">${pic(p.img[0], '(max-width:760px) 30vw, 18vw')}</figure><span class="v6s__n dsp">${esc(p.name)}</span><span class="v6s__r inf">${esc(p.region)}</span><span class="v6s__go" aria-hidden="true">→</span></a></li>`).join('')}</ol></div>
+  </section>
+  ${secFloating('on-schwarz')}${secMehrReihe()}${secBuilding('on-schwarz')}${secBauherren('on-schwarz')}${secKontakt()}`;
+  dragRow($('.v2m__row'));
+
+  // Titel: wie weit die Zeilen auseinandergehen (bis knapp an Ober- und Unterkante)
+  const sec = $('.v6h'), pin = $('.v6h__pin'), a = $('.v6h__a'), b = $('.v6h__b');
+  const lay = () => { const h = pin.offsetHeight; pin.style.setProperty('--d', `${Math.max(0, h / 2 - Math.max(a.offsetHeight, b.offsetHeight) - h * 0.07).toFixed(0)}px`); };
+  lay(); addEventListener('resize', lay); document.fonts?.ready.then(lay);
+  if (STATIC) return;
+  onScroll(() => { const r = sec.getBoundingClientRect(), len = Math.max(1, r.height - pin.offsetHeight); pin.style.setProperty('--q', clamp((barH() - r.top) / len / 0.85).toFixed(4)); });
+
+  // Liste: die Zeile in der Bildmitte (oder unter der Maus) zeigt ihr Haus dahinter
+  const S = $('.v6s'), rows = $$('.v6s__l a'), bgs = $$('.v6s__bg img');
+  let on = -2;
+  const show = (k) => { if (k === on) return; on = k; rows.forEach((r, n) => r.classList.toggle('is-on', n === k)); bgs.forEach((x, n) => x.classList.toggle('is-on', n === k)); S.classList.toggle('is-bg', k >= 0); if (bgs[k + 1]) bgs[k + 1].loading = 'eager'; };
+  if (fine) rows.forEach((r) => r.addEventListener('mouseenter', () => show(+r.dataset.k)));
+  onScroll(() => { if (fine && $('.v6s__l:hover')) return; const mid = innerHeight * 0.5; let k = -1, d = 1e9; rows.forEach((r, n) => { const x = r.getBoundingClientRect(); const m = Math.abs(x.top + x.height / 2 - mid); if (m < d) { d = m; k = n; } }); show(d < innerHeight * 0.3 ? k : -1); });
+}
+
+// ---------- 7 Raster ----------
+// Scroll: neun Bilder als ruhiges Raster, das mittlere wächst auf die ganze Fläche. Danach jedes Haus einzeln auf dem
+// ganzen Bildschirm, mit Zähler und Leiste (Klick springt zum Haus).
+function v7() {
+  const um = H.filter((p) => p.i).slice(0, 8);
+  const cells = [...um.slice(0, 4), null, ...um.slice(4)];
+  app.innerHTML = `<section class="v7z on-schwarz"><div class="v7z__pin">
+      <div class="v7z__g">${cells.map((p) => (p ? `<figure>${pic(p.img[0], '(max-width:760px) 34vw, 32vw', '', true)}</figure>` : `<figure class="v7z__m">${pic(HERO.bild, '100vw', '', true)}</figure>`)).join('')}</div>
+      <p class="v7z__k inf">${esc(HERO.info)} / GRIFFNER</p>
+      <div class="wrap v7z__t"><p class="inf">${esc(HERO.zahl)} ${esc(HERO.zahlTxt)}</p><h1 class="v7z__h dsp">${esc(HERO.h)}</h1></div>
+    </div></section>
+  <section class="s on-schwarz v7i"><div class="wrap">${kopf('Projects / GRIFFNER Living', 'Kein Haus gleicht dem anderen.', HERO.txt)}</div></section>
+  <section class="v7b on-schwarz" aria-label="Häuser"><div class="v7b__pin">
+      <div class="v7b__ph">${H.map((p, k) => `<figure${k ? '' : ' class="is-on"'}>${pic(p.img[0], '100vw', '', k < 2)}</figure>`).join('')}</div>
+      <p class="v7b__c inf"><span data-c>01</span> / ${String(H.length).padStart(2, '0')}</p>
+      <div class="wrap v7b__t">
+        <div class="v7b__n" aria-live="polite">${H.map((p, k) => `<div class="v7b__it${k ? '' : ' is-on'}"><p class="inf">${esc(p.label)}</p><h2 class="v7b__h dsp">${esc(p.name)}</h2>
+          <div class="v7b__a"><a class="lk inf" href="${url(p)}" target="_blank" rel="noopener">Project ansehen</a><a class="lk inf" href="${url(p)}" data-open="h${p.i}">Alle ${p.img.length} Bilder</a></div></div>`).join('')}</div>
+        <div class="v7b__bar">${H.map((p, k) => `<button type="button" data-k="${k}" aria-label="${esc(p.name)}"${k ? '' : ' class="is-on"'}><i></i></button>`).join('')}</div>
+      </div>
+    </div></section>
+  ${secFloating('on-sand')}${secMehrRaster()}${secBuilding()}${secBauherren('on-schwarz')}${secKontakt()}`;
+
+  const bs = $('.v7b'), bp = $('.v7b__pin');
+  if (STATIC) {
+    bp.insertAdjacentHTML('afterend', `<div class="wrap v7b__s">${H.map((p) => `<a href="${url(p)}" data-open="h${p.i}"><figure>${pic(p.img[0], '(max-width:760px) 100vw, 45vw')}</figure><p class="inf dim">${esc(p.label)}</p><p class="dsp">${esc(p.name)}</p></a>`).join('')}</div>`);
+    reveal('.v7b__s a');
+    return;
+  }
+  // Raster: wächst um seine Mitte, bis das mittlere Bild den Bildschirm füllt
+  const zs = $('.v7z'), zp = $('.v7z__pin'), g = $('.v7z__g'), m = $('.v7z__m'), t = $('.v7z__t'), kl = $('.v7z__k');
+  onScroll(() => {
+    const r = zs.getBoundingClientRect(), len = Math.max(1, r.height - zp.offsetHeight), p = clamp((barH() - r.top) / len);
+    const k = Math.max(zp.offsetWidth / m.offsetWidth, zp.offsetHeight / m.offsetHeight) * 1.02;
+    const e = 1 - Math.pow(1 - clamp(p / 0.8), 3);
+    g.style.transform = `scale(${(1 + (k - 1) * e).toFixed(4)})`;
+    const o = clamp((p - 0.62) / 0.25); t.style.opacity = o.toFixed(3); kl.style.opacity = (0.7 * (1 - clamp(p / 0.2))).toFixed(3);
+  });
+  // Häuser: Scroll schaltet Bild, Name und Zähler; die Leiste springt
+  const ph = $$('.v7b__ph figure'), its = $$('.v7b__it'), bars = $$('.v7b__bar button'), c = $('[data-c]');
+  let cur = 0;
+  const go = (k) => { if (k === cur) return; cur = k; ph.forEach((x, n) => x.classList.toggle('is-on', n === k)); its.forEach((x, n) => x.classList.toggle('is-on', n === k)); bars.forEach((x, n) => x.classList.toggle('is-on', n <= k)); c.textContent = String(k + 1).padStart(2, '0'); const nx = ph[k + 1]?.querySelector('img'); if (nx) nx.loading = 'eager'; };
+  const len = () => Math.max(1, bs.offsetHeight - bp.offsetHeight);
+  onScroll(() => { const r = bs.getBoundingClientRect(); go(Math.min(H.length - 1, Math.floor(clamp((barH() - r.top) / len()) * H.length))); });
+  bars.forEach((b) => b.addEventListener('click', () => { const top = bs.getBoundingClientRect().top + scrollY - barH(); scrollTo({ top: top + ((+b.dataset.k + 0.5) / H.length) * len(), behavior: reduce ? 'auto' : 'smooth' }); }));
+}
+
+// ---------- 8 Lamellen ----------
+// Alle Häuser nebeneinander als schmale Streifen. Scroll: einer nach dem anderen öffnet sich (Telefon: übereinander).
+// Statisch: Maus oder Klick öffnet. Klick auf das offene Haus zeigt alle Bilder. Dazu „Deine Vision“ als Wortzeile.
+function v8() {
+  const VS = VISION.map(([w, slug]) => ({ w, p: H.find((h) => h.slug === slug) }));
+  app.innerHTML = `<section class="v8h on-schwarz"><div class="wrap v8h__g"><div><p class="inf dim">${esc(HERO.info)} / GRIFFNER</p><h1 class="v8h__h dsp">${esc(HERO.h)}</h1></div><p class="s__p">${esc(HERO.txt)}</p></div></section>
+  <section class="v8l on-schwarz" aria-label="Häuser"><div class="v8l__pin"><div class="v8l__g">${H.map((p, k) => `<a class="v8l__it${k ? '' : ' is-on'}" href="${url(p)}" data-k="${k}" aria-label="${esc(p.name)}, ${esc(p.region)}">
+      <figure>${pic(p.img[0], '(max-width:760px) 100vw, 66vw', '', k < 3)}</figure>
+      <span class="v8l__nr inf" aria-hidden="true">${esc(p.nr)}</span><span class="v8l__v inf" aria-hidden="true">${esc(p.name)}</span>
+      <span class="v8l__t" aria-hidden="true"><span class="inf">${esc(p.label)}</span><span class="v8l__n dsp">${esc(p.name)}</span><span class="lk inf">Alle ${p.img.length} Bilder</span></span></a>`).join('')}</div></div></section>
+  <section class="s v8v on-weiss"><div class="wrap"><p class="inf dim">Deine Vision.</p>
+    <p class="v8v__w dsp">${VS.map((v) => `<a href="${url(v.p)}" data-open="h${v.p.i}" title="${esc(v.p.name)}">${esc(v.w)}</a>`).join(' ')}</p>
+    <p class="s__p v8v__p">Sieben Wörter, sieben Häuser. Ein Klick zeigt das Haus dazu.</p></div></section>
+  ${secFloating('on-sand')}${secMehrRaster()}${secBuilding()}${secBauherren('on-schwarz')}${secKontakt()}`;
+
+  const sec = $('.v8l'), pin = $('.v8l__pin'), its = $$('.v8l__it');
+  let cur = 0;
+  const go = (k) => { if (k === cur) return; cur = k; its.forEach((x, n) => x.classList.toggle('is-on', n === k)); its.slice(k, k + 2).forEach((x) => { const i = $('img', x); if (i) i.loading = 'eager'; }); };
+  const len = () => Math.max(1, sec.offsetHeight - pin.offsetHeight);
+  const jump = (k) => { const top = sec.getBoundingClientRect().top + scrollY - barH(); scrollTo({ top: top + ((k + 0.5) / H.length) * len(), behavior: reduce ? 'auto' : 'smooth' }); };
+  its.forEach((a, k) => {
+    a.addEventListener('click', (e) => { e.preventDefault(); if (k === cur) lbOpen(itemHaus(H[k]), 0); else if (STATIC) go(k); else jump(k); });
+    a.addEventListener('focus', () => { if (STATIC) go(k); else if (k !== cur) jump(k); });
+    if (fine && STATIC) a.addEventListener('mouseenter', () => go(k));
+  });
+  if (STATIC) return;
+  onScroll(() => { const r = sec.getBoundingClientRect(); go(Math.min(H.length - 1, Math.floor(clamp((barH() - r.top) / len()) * H.length))); });
+  // Vision: die Wörter leuchten nacheinander auf, während die Zeile durch die Bildmitte läuft
+  const vw = $('.v8v__w'), ws = $$('a', vw);
+  onScroll(() => { const r = vw.getBoundingClientRect(); const q = clamp((innerHeight * 0.78 - r.top) / (r.height + innerHeight * 0.3)); ws.forEach((w, n) => w.classList.toggle('is-on', q * ws.length > n + 0.15)); });
+}
+
 // Leiste: Modus anzeigen, Varianten-Links behalten den Modus
 $$('.vb__m a').forEach((a) => { if ((a.dataset.m === 'statisch') === STATIC) a.setAttribute('aria-current', 'true'); });
 if (STATIC) $$('.vb__nav a[href^="projekte-"]').forEach((a) => { a.href += '?m=statisch'; });
 if (reduce) $('.vb__m')?.setAttribute('title', 'Weniger Bewegung ist eingestellt, darum statisch');
 
-({ 1: v1, 2: v2, 3: v3, 4: v4, 5: v5 })[V]?.();
+({ 1: v1, 2: v2, 3: v3, 4: v4, 5: v5, 6: v6, 7: v7, 8: v8 })[V]?.();
 bindOpen(app);
 bindForm();
