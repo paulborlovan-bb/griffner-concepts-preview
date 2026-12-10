@@ -855,7 +855,10 @@ body:is([data-v="14"],[data-v="15"],[data-v="16"]) .lb .btn:hover{opacity:.6;bac
 .v15s__f figure{position:relative;margin:0;aspect-ratio:3/2;overflow:hidden;background:var(--ln)}
 .v15s__f img{width:100%;height:100%;object-fit:cover;transform:scale(calc(1.08 - .08 * var(--in,1)));-webkit-user-drag:none}
 .v15s__f figure::after{content:"";position:absolute;inset:0;background:#000;opacity:0;transition:opacity 1s var(--ease);pointer-events:none}
-.v15s__sl:not([data-o="0"]) figure::after{opacity:.5}
+/* Seitenbilder: Foto auf Schwarz abgeblendet statt schwarzer Schicht darüber, damit die Kopfzeile (Helligkeit je Bildpunkt, Bilder unter 50 % zählen nicht) weiß bleibt */
+.v15s__f img{transition:opacity 1s var(--ease)}
+.v15s__sl:not([data-o="0"]) figure{background:#000}
+.v15s__sl:not([data-o="0"]) .v15s__f img{opacity:.45}
 .v15s__sl:not([data-o="0"]) .v12f__l{opacity:0}
 .v15s__nb{position:absolute;top:50%;z-index:2;display:flex;align-items:center;gap:14px;color:#fff;opacity:0;transition:opacity .6s;pointer-events:none;font-variant-numeric:tabular-nums}
 .v15s__nb i{display:block;width:clamp(20px,3.3vw,48px);height:1px;background:currentColor}
