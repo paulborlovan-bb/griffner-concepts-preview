@@ -956,7 +956,9 @@ function vSlider(nr) {
     { id: 'd', trg: $('.v14d__run'), key: dFirst, rect: () => edgeOf(dIts[dFirst()].getBoundingClientRect()) },
     { id: 'form', trg: $('.v14k'), lim: 0.85, stage: true, rect: () => { const r = $('.v14k__f').getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height, top: 1 }; } },
   ];
-  connector(docks, $('.v14k__f')); // Reihenfolge wie auf der Seite: Titel, Slider, Raster, Floating House, Details, Formular
+  // Reihenfolge wie auf der Seite: Titel, Slider, Raster, Floating House, Details, Formular.
+  // 16 ohne wanderndes gelbes Feld (Paul, 10.12.: „remove the yellow box moving along“): Logo-Quadrat bleibt, Formular ist gleich gelb
+  if (big) connector(docks, $('.v14k__f')); else $('.v14k__f').classList.add('is-filled');
   pinRow($('.v14d__run'), $('.v14d__row'), $('.v14d__run'), $('.v14d__pin'));
   const run = $('.v1h__run'), f = $('.v1h__f');
   onScroll(() => { const r = run.getBoundingClientRect(), len = Math.max(1, r.height - (innerHeight - barH())); f.style.setProperty('--q', clamp((barH() - r.top) / len).toFixed(4)); });
