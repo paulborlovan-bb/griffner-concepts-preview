@@ -1,7 +1,7 @@
 // /projects neu gedacht (Paul, 10.12.2026): fünf ganze Seiten projekte-1 … 5.html (body data-v), je mit Scroll- und
 // Statisch-Modus (?m=statisch; bei „weniger Bewegung“ immer statisch). Gleiche Inhalte wie live, ruhig und mit viel Luft.
 // 1 Galerie · 2 Bühne · 3 Kapitel · 4 Zoom · 5 Archiv; Runde 2 (Paul mag 02 und 04): 6 Blende · 7 Raster · 8 Lamellen.
-// Runde 3 (Vorlagen gemischt): 9 Monolith · 10 Wortbild · 11 Ruhe · 12 Horizont · 13 Studio. Runde 4: 14 Auswahl (Pauls Lieblingsteile).
+// Runde 3 (Vorlagen gemischt): 9 Monolith · 10 Wortbild · 11 Ruhe · 12 Horizont · 13 Studio. Runde 4: 14 Auswahl (Pauls Lieblingsteile), 15 + 16 Slider wie Minotti.
 // Gestaltung css/projekte.css (auf css/dez.css).
 import { HAEUSER, img } from '../data/dez-projekte.js';
 import { HERO, ZEILE, EXTRA, VISION, FLOATING, MEHR, BUILDING, BAUHERREN, KONTAKT } from '../data/projekte-seite.js';
@@ -771,31 +771,37 @@ function connector(docks, stage) {
 }
 // Andockpunkt an der Unterkante eines Bildes (wie live: 14 % der Bildbreite, zwischen 1/12 und 1/5, Mitte bei 72 %)
 const edgeOf = (r, x = 0.72) => { const w = Math.min(Math.max(r.width * 0.14, r.width / 12), r.width / 5, innerWidth / 5), h = w * 0.8, cx = r.left + r.width * x; return { x: cx - w / 2, y: r.bottom - h / 2, w, h, top: 0.5 }; };
+// Teile von 14, die 15 und 16 wiederverwenden (gleiches Markup)
+const pad2 = (n) => String(n).padStart(2, '0');
+const s14Hero = () => `<section class="v1h on-schwarz"><div class="wrap v1h__t"><p class="inf dim">${esc(HERO.info)} / GRIFFNER</p><h1 class="v1h__h dsp"><span>Das hier ist</span><span>kein Rendering.</span></h1></div>
+    <div class="v1h__run"><div class="v1h__pin"><figure class="v1h__f">${pic(HERO.bild, '100vw', '', true)}</figure></div></div></section>`;
+const s14Intro = () => `<section class="s v12a on-schwarz"><div class="wrap v12a__c"><h2 class="v12a__h v14a__h dsp"><span>Kein Haus gleicht</span> <span>${ii(by('waldviertel').img[0])}dem anderen.</span></h2><p class="s__p">${esc(HERO.txt)}</p>
+    <div class="s__b"><a class="cta cta--g inf" href="https://griffner.com/visit">Besuch anfragen</a><a class="cta cta--l inf" href="#alle">Alle Häuser${PF}</a></div></div></section>`;
+const s14FH = () => `<section class="s v14f on-schwarz"><div class="wrap v12f__g">
+    <a class="v12f__a" href="${url(H[0])}" data-open="fh0"><figure>${pic(H[0].img[2], '(max-width:760px) 60vw, 24vw')}</figure><span class="v12f__l inf">Design by Studio F. A. Porsche</span></a>
+    <div class="v12f__c"><p class="inf dim">Floating House / Griffen / Kärnten / AT</p><h2 class="s__h dsp">${esc(FLOATING.h)}</h2><p class="s__p">${esc(FLOATING.txt)}</p>
+      <div class="s__b"><a class="cta cta--g inf" href="https://griffner.com/visit">Besuch anfragen</a><a class="cta cta--l inf" href="${url(H[0])}" data-open="fh0">Alle Bilder${PF}</a></div></div>
+    <a class="v12f__b" href="${url(H[0])}" data-open="fh0"><figure>${pic(H[0].img[3], '(max-width:760px) 70vw, 28vw')}</figure><span class="v12f__l inf">Gefertigt in Griffen</span></a></div>
+    <div class="v14d__run"><div class="v14d__pin"><div class="v14d__row rw" tabindex="0" aria-label="Floating House, sechs Details, zum Blättern wischen">${FHP.map((m, k) => `<a class="v14d__it" href="${url(H[0])}" data-open="fh${k}" draggable="false"><figure>${pic(m, '(max-width:760px) 80vw, 34vw')}</figure><p class="v14d__c"><span class="inf dim">${pad2(k + 1)} / ${pad2(FHP.length)}</span><span>${esc(m.t)}</span></p></a>`).join('')}</div>
+      <div class="wrap">${ctl('<div class="ctl__ln"><i data-f></i></div><span class="ctl__c inf" data-c>01 / 06</span>')}</div></div></div></section>`;
+const s14Bau = () => `<section class="s v14b on-schwarz"><div class="wrap">${kopf(BUILDING.info, BUILDING.h, BUILDING.txt)}
+    <ul class="v14b__l">${BUILDING.liste.map((b, k) => `<li><a href="#" data-open="b${k}"><figure class="v14b__f">${pic(b, '(max-width:760px) 28vw, 12vw')}</figure><span class="inf dim">${esc(b.kat)} / ${esc(b.region)}</span><span class="v14b__n dsp">${esc(b.name)}</span><span class="v14b__t">${esc(b.txt)}</span><span class="v14b__ar" aria-hidden="true">→</span></a></li>`).join('')}</ul></div></section>`;
 function v14() {
   const G0 = 2, GN = BENTO_HAEUSER.length, pad = (n) => String(n).padStart(2, '0');
   const rest = H.slice(1);
-  app.innerHTML = `<section class="v1h on-schwarz"><div class="wrap v1h__t"><p class="inf dim">${esc(HERO.info)} / GRIFFNER</p><h1 class="v1h__h dsp"><span>Das hier ist</span><span>kein Rendering.</span></h1></div>
-    <div class="v1h__run"><div class="v1h__pin"><figure class="v1h__f">${pic(HERO.bild, '100vw', '', true)}</figure></div></div></section>
-  <section class="s v12a on-schwarz"><div class="wrap v12a__c"><h2 class="v12a__h v14a__h dsp"><span>Kein Haus gleicht</span> <span>${ii(by('waldviertel').img[0])}dem anderen.</span></h2><p class="s__p">${esc(HERO.txt)}</p>
-    <div class="s__b"><a class="cta cta--g inf" href="https://griffner.com/visit">Besuch anfragen</a><a class="cta cta--l inf" href="#alle">Alle Häuser${PF}</a></div></div></section>
+  app.innerHTML = `${s14Hero()}
+  ${s14Intro()}
   <section class="s v14g on-schwarz" id="alle"><div class="wrap"><div class="v12g__k"><h2 class="v12g__h dsp">Alle Häuser<sup class="inf">${pad(H.length)}</sup></h2><p class="s__p">Eine Auswahl aus über 10.000 Projekten. Jedes frei geplant, keines zweimal gebaut.</p></div>
     <div class="v14g__g">
       <a class="v14g__fh" href="${url(H[0])}" data-open="h0"><figure>${pic(H[0].img[0], '(max-width:860px) 100vw, 64vw')}<span class="v12f__l inf">${esc(H[0].extra)}</span></figure>
         <span class="inf dim">${esc(H[0].label)}</span><span class="v14g__fn dsp">${esc(H[0].name)}</span><span class="v14g__z">${esc(H[0].zeile)}</span></a>
       ${rest.map((p, k) => `<a class="v12g__it${[0, 1, 4, 7].includes(k) ? ' is-r' : ''}" href="${url(p)}" data-open="h${p.i}"><figure>${pic(p.img[0], '(max-width:860px) 100vw, 30vw')}</figure><span class="inf dim">${esc(p.label)}</span><span class="v12g__n dsp">${esc(p.name)}</span></a>`).join('')}
     </div></div></section>
-  <section class="s v14f on-schwarz"><div class="wrap v12f__g">
-    <a class="v12f__a" href="${url(H[0])}" data-open="fh0"><figure>${pic(H[0].img[2], '(max-width:760px) 60vw, 24vw')}</figure><span class="v12f__l inf">Design by Studio F. A. Porsche</span></a>
-    <div class="v12f__c"><p class="inf dim">Floating House / Griffen / Kärnten / AT</p><h2 class="s__h dsp">${esc(FLOATING.h)}</h2><p class="s__p">${esc(FLOATING.txt)}</p>
-      <div class="s__b"><a class="cta cta--g inf" href="https://griffner.com/visit">Besuch anfragen</a><a class="cta cta--l inf" href="${url(H[0])}" data-open="fh0">Alle Bilder${PF}</a></div></div>
-    <a class="v12f__b" href="${url(H[0])}" data-open="fh0"><figure>${pic(H[0].img[3], '(max-width:760px) 70vw, 28vw')}</figure><span class="v12f__l inf">Gefertigt in Griffen</span></a></div>
-    <div class="v14d__run"><div class="v14d__pin"><div class="v14d__row rw" tabindex="0" aria-label="Floating House, sechs Details, zum Blättern wischen">${FHP.map((m, k) => `<a class="v14d__it" href="${url(H[0])}" data-open="fh${k}" draggable="false"><figure>${pic(m, '(max-width:760px) 80vw, 34vw')}</figure><p class="v14d__c"><span class="inf dim">${pad(k + 1)} / ${pad(FHP.length)}</span><span>${esc(m.t)}</span></p></a>`).join('')}</div>
-      <div class="wrap">${ctl('<div class="ctl__ln"><i data-f></i></div><span class="ctl__c inf" data-c>01 / 06</span>')}</div></div></div></section>
+  ${s14FH()}
   <section class="s v14m on-schwarz"><div class="wrap">${kopf(MEHR.info, MEHR.h, MEHR.txt)}
     <div class="pb"><div class="pb__g">${BENTO_HAEUSER.slice(0, G0).map((_, pi) => gHaus(pi)).join('')}</div>
       <div class="pb-more"><span class="pb-more__bar" aria-hidden="true"><i></i></span><span class="pb-more__n inf" aria-live="polite"></span><button type="button" class="cta cta--l inf pb-more__b">Mehr laden${PF}</button></div></div></div></section>
-  <section class="s v14b on-schwarz"><div class="wrap">${kopf(BUILDING.info, BUILDING.h, BUILDING.txt)}
-    <ul class="v14b__l">${BUILDING.liste.map((b, k) => `<li><a href="#" data-open="b${k}"><figure class="v14b__f">${pic(b, '(max-width:760px) 28vw, 12vw')}</figure><span class="inf dim">${esc(b.kat)} / ${esc(b.region)}</span><span class="v14b__n dsp">${esc(b.name)}</span><span class="v14b__t">${esc(b.txt)}</span><span class="v14b__ar" aria-hidden="true">→</span></a></li>`).join('')}</ul></div></section>
+  ${s14Bau()}
   ${secBauherren('on-schwarz')}${secKontaktLive()}`;
   growScroll('.v14a__h');
   // Galerie: „Mehr laden“ hängt je zwei Häuser an, die neuen Felder steigen auf
@@ -843,11 +849,129 @@ function v14() {
   onScroll(() => { const r = fs.getBoundingClientRect(), z = clamp((innerHeight - r.top) / (innerHeight + r.height)) - 0.5; fa.style.transform = `translate3d(0,${(z * -80).toFixed(1)}px,0)`; fb.style.transform = `translate3d(0,${(z * 80).toFixed(1)}px,0)`; });
 }
 
+// ---------- 15 / 16 Slider (Paul, 10.12.: „similar to minotti.com/en/projects_2“) ----------
+// Oben ein Slider: ein großes Bild in der Mitte, die Nachbarn schauen links und rechts mit ihrer Nummer herein (Klick oder
+// Wischen blättert). Darunter jedes Haus mit nur einem Bild in einem ruhigen Raster mit „Mehr laden“; die Galerie mit allen
+// Innenbildern fällt weg. Klick aufs Bild = alle Bilder im Bildfenster, „Project ansehen“ = Projektseite auf griffner.com.
+// 15: Slider = Große Projekte (Building), Raster = alle 17 Häuser (Floating House groß). 16: Slider = die neun Häuser mit
+// eigener Seite, Raster = die acht weiteren Häuser; Building bleibt als Liste.
+const galPic = (pi) => { const b = BENTO_HAEUSER[pi].b[0]; return { s: b.s, w: 1920, h: Math.round(1920 / (b.r || 1.5)), alt: b.a || BENTO_HAEUSER[pi].n }; };
+const sItemBau = (b, k) => ({ m: b, label: `${b.kat} / ${b.region}`, name: b.name, txt: b.txt, open: `b${k}` });
+const sItemHaus = (p) => ({ m: p.img[0], label: p.label, name: p.name, txt: p.zeile, open: `h${p.i}`, href: url(p), extra: p.extra });
+const gItemHaus = (p) => ({ m: p.img[0], label: p.label, name: p.name, txt: p.i === 0 ? p.zeile : '', open: `h${p.i}`, href: url(p), extra: p.i === 0 ? p.extra : '', big: p.i === 0 });
+const gItemGal = (pi) => ({ m: galPic(pi), label: `Weiteres Haus / ${pad2(BENTO_HAEUSER[pi].b.length)} Bilder`, name: BENTO_HAEUSER[pi].n, open: `g${pi}.0` });
+const secSlider = (items, head, id, aria) => `<section class="s v15s on-schwarz" id="${id}"><div class="wrap">${head}</div>
+  <div class="v15s__vp" role="region" aria-roledescription="Karussell" aria-label="${esc(aria)}">
+    <div class="v15s__tr">${items.map((it, k) => `<div class="v15s__sl" role="group" aria-roledescription="Folie" aria-label="${k + 1} von ${items.length}: ${esc(it.name)}" data-o="${k === 0 ? 0 : 'x'}">
+      <a class="v15s__f" href="${it.href || '#'}" data-open="${it.open}" draggable="false"><figure>${pic(it.m, '(max-width:760px) 86vw, 66vw', '', k < 2 || k === items.length - 1)}${it.extra ? `<span class="v12f__l inf">${esc(it.extra)}</span>` : ''}</figure><span class="v15s__nb inf" aria-hidden="true"><i></i>${pad2(k + 1)}</span></a>
+      <div class="v15s__cap"><p class="inf dim">${esc(it.label)}</p><h3 class="v15s__n dsp">${esc(it.name)}</h3>${it.txt ? `<p class="v15s__t">${esc(it.txt)}</p>` : ''}${it.href ? `<a class="cta cta--l inf" href="${it.href}">Project ansehen${PF}</a>` : ''}</div>
+    </div>`).join('')}</div></div>
+  <div class="wrap v15s__ctl">${ctl(`<div class="ctl__ln"><i data-f></i></div><span class="ctl__c inf" data-c aria-live="polite">01 / ${pad2(items.length)}</span>`)}</div></section>`;
+const secGrid = (items, head, id, cls = '') => `<section class="s v15h on-schwarz${cls}" id="${id}"><div class="wrap">${head}
+  <ul class="v15h__g">${items.map((t) => `<li class="v15h__it${t.big ? ' is-fh' : ''}"><a class="v15h__f" href="${t.href || '#'}" data-open="${t.open}" aria-label="${esc(t.name)}, alle Bilder" draggable="false"><figure>${pic(t.m, t.big ? '(max-width:860px) 100vw, 64vw' : '(max-width:860px) 100vw, 30vw')}${t.extra ? `<span class="v12f__l inf">${esc(t.extra)}</span>` : ''}</figure></a>
+    <p class="inf dim">${esc(t.label)}</p><h3 class="v15h__n dsp">${esc(t.name)}</h3>${t.txt ? `<p class="v15h__z">${esc(t.txt)}</p>` : ''}${t.href ? `<a class="cta cta--l inf" href="${t.href}">Project ansehen${PF}</a>` : `<a class="cta cta--l inf" href="#" data-open="${t.open}">Alle Bilder${PF}</a>`}</li>`).join('')}</ul>
+  <div class="pb-more"><span class="pb-more__bar" aria-hidden="true"><i></i></span><span class="pb-more__n inf" aria-live="polite"></span><button type="button" class="cta cta--l inf pb-more__b">Mehr laden${PF}</button></div></div></section>`;
+const headK = (info, h, txt, sup = '') => `<div class="v15k"><div><p class="inf dim">${esc(info)}</p><h2 class="v15k__h dsp">${esc(h)}${sup ? `<sup class="inf">${sup}</sup>` : ''}</h2></div>${txt ? `<p class="s__p">${esc(txt)}</p>` : ''}</div>`;
+// Slider: Lage je Folie als --o (-1 links, 0 Mitte, 1 rechts, weiter weg außerhalb), endlos; wer über das Ende springt, springt ohne Fahrt
+function initSlider(root) {
+  const vp = $('.v15s__vp', root), sl = $$('.v15s__sl', root), n = sl.length, c = $('[data-c]', root), f = $('[data-f]', root);
+  let a = 0; const prev = sl.map(() => null);
+  const off = (k) => { let o = (((k - a) % n) + n) % n; if (o > n / 2) o -= n; return o; };
+  const set = () => {
+    sl.forEach((s, k) => {
+      const o = off(k), jump = prev[k] === null || Math.abs(o - prev[k]) > 1;
+      s.style.transition = jump ? 'none' : '';
+      s.style.setProperty('--o', o); s.dataset.o = Math.abs(o) > 1 ? 'x' : String(o);
+      const on = o === 0; s.setAttribute('aria-hidden', String(!on)); $$('a', s).forEach((x) => { x.tabIndex = on ? 0 : -1; });
+      prev[k] = o;
+    });
+    root.dataset.a = a;
+    c.textContent = `${pad2(a + 1)} / ${pad2(n)}`; f.style.transform = `scaleX(${((a + 1) / n).toFixed(3)})`;
+  };
+  const go = (d) => { a = (a + d + n) % n; set(); };
+  const pk = () => { const w = sl[0].offsetWidth, g = parseFloat(getComputedStyle(root).getPropertyValue('--gap')) || 24; root.style.setProperty('--pk', `${Math.max(0, (vp.clientWidth - w) / 2 - g)}px`); };
+  pk(); addEventListener('resize', pk);
+  $('[data-p]', root).addEventListener('click', () => go(-1));
+  $('[data-n]', root).addEventListener('click', () => go(1));
+  root.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') { go(-1); e.preventDefault(); } else if (e.key === 'ArrowRight') { go(1); e.preventDefault(); } });
+  // Nachbar angeklickt: dorthin blättern (statt Bildfenster)
+  sl.forEach((s) => s.addEventListener('click', (e) => { const o = +s.style.getPropertyValue('--o'); if (o) { e.preventDefault(); e.stopPropagation(); go(o); } }, true));
+  // Wischen und Ziehen (mit der Maus auch); kurz danach kein Klick
+  let x0 = null, y0 = 0, dx = 0, drag = false, pid = 0;
+  vp.addEventListener('pointerdown', (e) => { if (e.button) return; x0 = e.clientX; y0 = e.clientY; dx = 0; drag = false; pid = e.pointerId; });
+  vp.addEventListener('pointermove', (e) => {
+    if (x0 === null || e.pointerId !== pid) return; dx = e.clientX - x0;
+    if (!drag && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(e.clientY - y0)) { drag = true; vp.classList.add('is-dragging'); root.classList.add('is-drag'); vp.setPointerCapture?.(pid); }
+    if (drag) root.style.setProperty('--dx', `${dx}px`);
+  });
+  const up = () => {
+    if (x0 === null) return; x0 = null;
+    if (drag) { vp.classList.remove('is-dragging'); root.style.setProperty('--dx', '0px'); if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1); setTimeout(() => root.classList.remove('is-drag'), 60); }
+  };
+  vp.addEventListener('pointerup', up); vp.addEventListener('pointercancel', up);
+  vp.addEventListener('click', (e) => { if (root.classList.contains('is-drag')) { e.preventDefault(); e.stopPropagation(); } }, true);
+  set(); requestAnimationFrame(() => sl.forEach((s) => { s.style.transition = ''; }));
+  // Scroll: beim Hereinkommen rücken die Nachbarn von außen heran, das Bild in der Mitte setzt sich (1,08 → 1)
+  if (!STATIC) onScroll(() => { const r = vp.getBoundingClientRect(), q = clamp((innerHeight - r.top) / (innerHeight * 0.85)); root.style.setProperty('--in', (1 - Math.pow(1 - q, 3)).toFixed(4)); });
+  return { fig: () => $('figure', sl[a]) };
+}
+// Raster: zuerst `first` Häuser, „Mehr laden“ zeigt je `step` weitere, die neuen steigen auf
+function initGrid(sec, first, step) {
+  const its = $$('.v15h__it', sec), N = its.length, more = $('.pb-more', sec), mb = $('.pb-more__b', sec), mn = $('.pb-more__n', sec), bar = $('.pb-more__bar i', sec);
+  let shown = Math.min(first, N);
+  const upd = () => { its.forEach((x, k) => { x.hidden = k >= shown; }); bar.style.transform = `scaleX(${(shown / N).toFixed(3)})`; mn.textContent = shown < N ? `${pad2(shown)} / ${pad2(N)} Häuser` : `Alle ${pad2(N)} Häuser`; mb.hidden = shown >= N; more.classList.toggle('is-end', shown >= N); };
+  mb.addEventListener('click', () => {
+    const from = shown; shown = Math.min(N, shown + step); upd();
+    const neu = its.slice(from, shown);
+    if (!reduce) neu.forEach((el, k) => el.animate([{ opacity: 0, transform: 'translateY(40px)' }, { opacity: 1, transform: 'none' }], { duration: 1000, delay: k * 90, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' }));
+    $('a', neu[0])?.focus({ preventScroll: true });
+  });
+  upd();
+  reveal(`#${sec.id} .v15h__it:not([hidden])`);
+}
+function vSlider(nr) {
+  const big = nr === 15;
+  const sItems = big ? BUILDING.liste.map(sItemBau) : H.map(sItemHaus);
+  const gItems = (big ? H.map(gItemHaus) : []).concat(BENTO_HAEUSER.map((_, pi) => gItemGal(pi)));
+  const slider = big
+    ? secSlider(sItems, headK(BUILDING.info, BUILDING.h, BUILDING.txt), 'gross', 'Große Projekte')
+    : secSlider(sItems, headK('GRIFFNER Living / Projekte mit eigener Seite', 'Alle Häuser', 'Eine Auswahl aus über 10.000 Projekten. Jedes frei geplant, keines zweimal gebaut.', pad2(H.length)), 'alle', 'Alle Häuser');
+  const grid = big
+    ? secGrid(gItems, headK('GRIFFNER Living / Häuser', 'Alle Häuser', 'Eine Auswahl aus über 10.000 Projekten. Jedes frei geplant, keines zweimal gebaut.', pad2(gItems.length)), 'alle', ' v15h--fh')
+    : secGrid(gItems, headK(MEHR.info, MEHR.h, 'Was du oben siehst, ist nur eine Auswahl. Hier sind weitere Häuser, die wir geplant, gefertigt und gebaut haben.'), 'mehr');
+  app.innerHTML = s14Hero() + s14Intro() + slider + (big ? grid + s14FH() : s14FH() + grid + s14Bau()) + secBauherren('on-schwarz') + secKontaktLive();
+  growScroll('.v14a__h');
+  const S = initSlider($('.v15s'));
+  initGrid($('.v15h'), 6, 6);
+  if (!big) reveal('.v14b__l li');
+  if (STATIC) { $('.v14k__f').classList.add('is-filled'); rowCtl($('.v14d__row'), $('.v14d__run')); return; }
+  const heroF = $('.v1h__f'), dIts = $$('.v14d__it figure');
+  const dFirst = () => { let best = 0, bv = -1; dIts.forEach((f, k) => { const r = f.getBoundingClientRect(), v = Math.min(r.right, innerWidth) - Math.max(r.left, 0); if (v > bv + 1) { bv = v; best = k; } }); return best; };
+  const docks = [
+    { id: 'hero', trg: $('.v1h'), rect: () => { const r = heroF.getBoundingClientRect(), q = parseFloat(heroF.style.getPropertyValue('--q')) || 0, ix = r.width * (1 - q) * 0.21, iy = r.height * (1 - q) * 0.13; return edgeOf({ left: r.left + ix, width: r.width - 2 * ix, bottom: r.bottom - iy }); } },
+    { id: 's', trg: $('.v15s__vp'), lim: 0.75, key: () => $('.v15s').dataset.a, rect: () => edgeOf(S.fig().getBoundingClientRect(), 0.86) },
+    { id: 'g', trg: $('.v15h__g'), lim: 0.7, rect: () => edgeOf($('.v15h__f figure').getBoundingClientRect(), 0.86) }, // rechts, neben der mittigen Zeile
+    { id: 'fhb', trg: $('.v14f'), rect: () => edgeOf($('.v14f .v12f__b figure').getBoundingClientRect(), 0.8) },
+    { id: 'd', trg: $('.v14d__run'), key: dFirst, rect: () => edgeOf(dIts[dFirst()].getBoundingClientRect()) },
+    { id: 'form', trg: $('.v14k'), lim: 0.85, stage: true, rect: () => { const r = $('.v14k__f').getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height, top: 1 }; } },
+  ];
+  // Reihenfolge der Abschnitte: 15 Raster vor Floating House, 16 danach (der Connector nimmt den letzten erreichten)
+  connector(big ? docks : [docks[0], docks[1], docks[3], docks[4], docks[2], docks[5]], $('.v14k__f'));
+  pinRow($('.v14d__run'), $('.v14d__row'), $('.v14d__run'), $('.v14d__pin'));
+  const run = $('.v1h__run'), f = $('.v1h__f');
+  onScroll(() => { const r = run.getBoundingClientRect(), len = Math.max(1, r.height - (innerHeight - barH())); f.style.setProperty('--q', clamp((barH() - r.top) / len).toFixed(4)); });
+  if (big) { const fhi = $('.v15h__it.is-fh img'); onScroll(() => { const fr = fhi.parentElement.getBoundingClientRect(), fq = clamp((innerHeight - fr.top) / (innerHeight + fr.height)); fhi.style.transform = `scale(${(1.12 - 0.12 * fq).toFixed(4)})`; }); }
+  const fs = $('.v14f .v12f__g'), fa = $('.v14f .v12f__a'), fb = $('.v14f .v12f__b');
+  onScroll(() => { const r = fs.getBoundingClientRect(), z = clamp((innerHeight - r.top) / (innerHeight + r.height)) - 0.5; fa.style.transform = `translate3d(0,${(z * -80).toFixed(1)}px,0)`; fb.style.transform = `translate3d(0,${(z * 80).toFixed(1)}px,0)`; });
+}
+const v15 = () => vSlider(15);
+const v16 = () => vSlider(16);
+
 // Leiste: Modus anzeigen, Varianten-Links behalten den Modus
 $$('.vb__m a').forEach((a) => { if ((a.dataset.m === 'statisch') === STATIC) a.setAttribute('aria-current', 'true'); });
 if (STATIC) $$('.vb__nav a[href^="projekte-"]').forEach((a) => { a.href += '?m=statisch'; });
 if (reduce) $('.vb__m')?.setAttribute('title', 'Weniger Bewegung ist eingestellt, darum statisch');
 
-({ 1: v1, 2: v2, 3: v3, 4: v4, 5: v5, 6: v6, 7: v7, 8: v8, 9: v9, 10: v10, 11: v11, 12: v12, 13: v13, 14: v14 })[V]?.();
+({ 1: v1, 2: v2, 3: v3, 4: v4, 5: v5, 6: v6, 7: v7, 8: v8, 9: v9, 10: v10, 11: v11, 12: v12, 13: v13, 14: v14, 15: v15, 16: v16 })[V]?.();
 bindOpen(app);
 bindForm();
