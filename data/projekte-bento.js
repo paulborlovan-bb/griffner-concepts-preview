@@ -2,7 +2,7 @@
 // s = Framer-Bild (img() aus dez-projekte.js), a = Beschreibung, r = Seitenverhältnis, p = Bildausschnitt. Nur Hausnamen, keine Familiennamen.
 export const BENTO_HAEUSER = [
  {
-  "n": "Haus Panorama",
+  "n": "Villa Topografie",
   "b": [
    {
     "s": "k6KwwbIcYU2fTbXhJc0lHuhg8.webp",
@@ -47,7 +47,7 @@ export const BENTO_HAEUSER = [
   ]
  },
  {
-  "n": "Haus Wiese",
+  "n": "Haus Freiraum",
   "b": [
    {
     "s": "3BLMxJRXIXlaLofNEkgnBWVzkE.webp",
@@ -127,7 +127,7 @@ export const BENTO_HAEUSER = [
   ]
  },
  {
-  "n": "Haus Leichtigkeit",
+  "n": "Haus Proportion",
   "b": [
    {
     "s": "acm0xAW16Qvm0LrqZk6xiMs.webp",
@@ -172,7 +172,7 @@ export const BENTO_HAEUSER = [
   ]
  },
  {
-  "n": "Haus Linie",
+  "n": "Haus Purismus",
   "b": [
    {
     "s": "iKqlm8fyVbwwRmTxe9TKftlwmoE.webp",
@@ -202,7 +202,7 @@ export const BENTO_HAEUSER = [
   ]
  },
  {
-  "n": "Haus Blau",
+  "n": "Villa Promenade",
   "b": [
    {
     "s": "WolkQBsZIhoWm2dKjF3hADUab1Q.webp",
@@ -232,7 +232,7 @@ export const BENTO_HAEUSER = [
   ]
  },
  {
-  "n": "Haus Bergluft",
+  "n": "Haus Massiv",
   "b": [
    {
     "s": "AFLbg1zncRINAHopKk67r2iBXa8.webp",
@@ -257,7 +257,7 @@ export const BENTO_HAEUSER = [
   ]
  },
  {
-  "n": "Haus Kontur",
+  "n": "Haus Silhouette",
   "b": [
    {
     "s": "9TefENxCd0bzIk2GAZKL3gJM3A.webp",
