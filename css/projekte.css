@@ -908,7 +908,7 @@ body:is([data-v="14"],[data-v="15"],[data-v="16"]) .lb .btn:hover{opacity:.6;bac
 /* Slider und Raster ohne Kopf und ohne Linie: der Slider folgt dem Intro, das Raster folgt dem Slider ohne Bruch */
 body:is([data-v="16"]) .s.on-schwarz + .s.on-schwarz.s--nl::before{content:none}
 .v15s.s--nl{padding-top:clamp(8px,1.4vw,24px);padding-bottom:0}
-.v15s.s--nl + .v15h.s--nl{padding-top:clamp(72px,7vw,128px)}
+.v15s.s--nl + .v15h.s--nl{padding-top:clamp(120px,11vw,208px)} /* mehr Luft zwischen Slider und Raster (Paul, 10.12.) */
 /* Große Projekte: Bild gut ein Drittel der Zeile, Name und Satz daneben */
 .v16b__l{margin:0;padding:0;list-style:none;border-top:1px solid var(--ln)}
 .v16b__l a{display:grid;grid-template-columns:minmax(0,34fr) minmax(0,60fr) 24px;gap:clamp(24px,3.4vw,64px);align-items:center;padding:clamp(20px,2vw,32px) 0;border-bottom:1px solid var(--ln);color:inherit;text-decoration:none}
@@ -928,4 +928,4 @@ body:is([data-v="16"]) .s.on-schwarz + .s.on-schwarz.s--nl::before{content:none}
 .v16b__l li.rv.is-in .v16b__f{clip-path:inset(0)}
 html[data-m="statisch"] .v16b__l li.rv .v16b__f{clip-path:none}
 @media (max-width:1024px){.v16b__c{grid-template-columns:1fr}.v16b__l a{grid-template-columns:minmax(0,40fr) minmax(0,60fr) 24px}}
-@media (max-width:760px){.v16b__l a{grid-template-columns:1fr;gap:18px;padding:28px 0}.v16b__ar{display:none}.v16b__t{font-size:14px}.v15s.s--nl + .v15h.s--nl{padding-top:72px}}
+@media (max-width:760px){.v16b__l a{grid-template-columns:1fr;gap:18px;padding:28px 0}.v16b__ar{display:none}.v16b__t{font-size:14px}.v15s.s--nl + .v15h.s--nl{padding-top:112px}}

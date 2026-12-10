@@ -881,12 +881,12 @@ const secGrid = (items, head, id, cls = '') => `<section class="s v15h on-schwar
     ${t.label ? `<p class="inf dim">${esc(t.label)}</p>` : ''}<h3 class="v15h__n dsp">${esc(t.name)}</h3>${t.txt ? `<p class="v15h__z">${esc(t.txt)}</p>` : ''}${t.href ? `<a class="cta cta--l inf" href="${t.href}">Project ansehen${PF}</a>` : `<a class="cta cta--l inf" href="#" data-open="${t.open}">Alle Bilder${PF}</a>`}</li>`).join('')}</ul>
   <div class="pb-more"><span class="pb-more__bar" aria-hidden="true"><i></i></span><span class="pb-more__n inf" aria-live="polite"></span><button type="button" class="cta cta--l inf pb-more__b">Mehr laden${PF}</button></div></div></section>`;
 const headK = (info, h, txt, sup = '') => `<div class="v15k"><div><p class="inf dim">${esc(info)}</p><h2 class="v15k__h dsp">${esc(h)}${sup ? `<sup class="inf">${sup}</sup>` : ''}</h2></div>${txt ? `<p class="s__p">${esc(txt)}</p>` : ''}</div>`;
-// 16 (Paul, 10.12.): Raster ohne Kopf, beginnt mit dem Floating House (anderes Bild als im Slider); die acht anderen Häuser
+// 16 (Paul, 10.12.): Raster ohne Kopf, beginnt mit dem Floating House (anderes Bild als im Slider, gleich groß wie alle); die acht anderen Häuser
 // mit eigener Seite (je ein anderes Bild als oben, nicht in Slider-Reihenfolge) stehen verstreut zwischen den Galerie-Häusern
 // und den Kundenhäusern aus der GRIFFNER-Fotogalerie, damit nichts nach Wiederholung aussieht. Keine Zeile über dem Namen.
 const ALT16 = { 1: 1, 2: 1, 3: 1, 4: 3, 5: 1, 6: 3, 7: 1, 8: 3 };
 const mix16 = () => {
-  const fh = { m: H[0].img[4], label: '', name: H[0].name, txt: H[0].zeile, open: 'h0', href: url(H[0]), extra: H[0].extra, big: true };
+  const fh = { m: H[0].img[4], label: '', name: H[0].name, open: 'h0', href: url(H[0]) }; // gleich groß wie die anderen (Paul, 10.12.)
   const hs = [3, 6, 1, 8, 4, 7, 2, 5].map((i) => ({ m: H[i].img[ALT16[i]], label: '', name: H[i].name, open: `h${i}`, href: url(H[i]) }));
   const gs = [0, 4, 1, 6, 2, 3, 5, 7].map((pi) => ({ ...gItemGal(pi), label: '' }));
   // Kundenhäuser nach Bauart gleichmäßig verteilt (Reihenfolge der Daten: Pult 0–2, Classic 3–17, Box 18–30, Bungalow 31–38, Square 39–41, Freie Architektur 42)
