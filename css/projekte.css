@@ -820,3 +820,10 @@ html.is-lb .cn{opacity:0!important}
 .v14k__f > *{opacity:0;transition:opacity .7s cubic-bezier(.22,1,.36,1) .12s}
 .v14k__f.is-filled,.v14k__f:focus-within{background:var(--g)}
 .v14k__f.is-filled > *,.v14k__f:focus-within > *{opacity:1}
+/* 14: das kleine Bild steht fest am Anfang der zweiten Zeile (Paul: beim Wachsen sprang es von Zeile 1 nach Zeile 2) */
+.v14a__h{display:grid;justify-items:center;max-width:none}
+.v14a__h > span{display:block;white-space:nowrap}
+.v14a__h .ii{margin:0 .22em 0 0;vertical-align:baseline}
+.v14a__h.ii-s .ii{margin:0 calc(.22em * var(--g,0)) 0 0}
+.v14a__h.ii-wait .ii.is-in{margin:0 .22em 0 0}
+@media (max-width:760px){.v14a__h{font-size:clamp(26px,8.2vw,40px)}}

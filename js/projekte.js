@@ -774,7 +774,7 @@ function v14() {
   const rest = H.slice(1);
   app.innerHTML = `<section class="v1h on-schwarz"><div class="wrap v1h__t"><p class="inf dim">${esc(HERO.info)} / GRIFFNER</p><h1 class="v1h__h dsp"><span>Das hier ist</span><span>kein Rendering.</span></h1></div>
     <div class="v1h__run"><div class="v1h__pin"><figure class="v1h__f">${pic(HERO.bild, '100vw', '', true)}</figure></div></div></section>
-  <section class="s v12a on-schwarz"><div class="wrap v12a__c"><h2 class="v12a__h dsp">Kein Haus gleicht ${ii(by('waldviertel').img[0])} dem anderen.</h2><p class="s__p">${esc(HERO.txt)}</p>
+  <section class="s v12a on-schwarz"><div class="wrap v12a__c"><h2 class="v12a__h v14a__h dsp"><span>Kein Haus gleicht</span> <span>${ii(by('waldviertel').img[0])}dem anderen.</span></h2><p class="s__p">${esc(HERO.txt)}</p>
     <div class="s__b"><a class="btn btn--g inf" href="https://griffner.com/visit">Besuch anfragen</a><a class="btn inf" href="#alle">Alle Häuser</a></div></div></section>
   <section class="s v14g on-schwarz" id="alle"><div class="wrap"><div class="v12g__k"><h2 class="v12g__h dsp">Alle Häuser<sup class="inf">${pad(H.length)}</sup></h2><p class="s__p">Eine Auswahl aus über 10.000 Projekten. Jedes frei geplant, keines zweimal gebaut.</p></div>
     <div class="v14g__g">
@@ -795,7 +795,7 @@ function v14() {
   <section class="s v14b on-schwarz"><div class="wrap">${kopf(BUILDING.info, BUILDING.h, BUILDING.txt)}
     <ul class="v14b__l">${BUILDING.liste.map((b, k) => `<li><a href="#" data-open="b${k}"><figure class="v14b__f">${pic(b, '(max-width:760px) 28vw, 12vw')}</figure><span class="inf dim">${esc(b.kat)} / ${esc(b.region)}</span><span class="v14b__n dsp">${esc(b.name)}</span><span class="v14b__t">${esc(b.txt)}</span><span class="v14b__ar" aria-hidden="true">→</span></a></li>`).join('')}</ul></div></section>
   ${secBauherren('on-schwarz')}${secKontaktLive()}`;
-  growScroll('.v12a__h');
+  growScroll('.v14a__h');
   // Galerie: „Mehr laden“ hängt je zwei Häuser an, die neuen Felder steigen auf
   let shown = G0;
   const gg = $('.v14m .pb__g'), more = $('.pb-more'), mb = $('.pb-more__b'), mn = $('.pb-more__n'), bar = $('.pb-more__bar i');
