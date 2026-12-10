@@ -1,9 +1,11 @@
 // /projects neu gedacht (Paul, 10.12.2026): fünf ganze Seiten projekte-1 … 5.html (body data-v), je mit Scroll- und
 // Statisch-Modus (?m=statisch; bei „weniger Bewegung“ immer statisch). Gleiche Inhalte wie live, ruhig und mit viel Luft.
 // 1 Galerie · 2 Bühne · 3 Kapitel · 4 Zoom · 5 Archiv; Runde 2 (Paul mag 02 und 04): 6 Blende · 7 Raster · 8 Lamellen.
-// Runde 3 (Vorlagen gemischt): 9 Monolith · 10 Wortbild · 11 Ruhe · 12 Horizont · 13 Studio. Gestaltung css/projekte.css (auf css/dez.css).
+// Runde 3 (Vorlagen gemischt): 9 Monolith · 10 Wortbild · 11 Ruhe · 12 Horizont · 13 Studio. Runde 4: 14 Auswahl (Pauls Lieblingsteile).
+// Gestaltung css/projekte.css (auf css/dez.css).
 import { HAEUSER, img } from '../data/dez-projekte.js';
 import { HERO, ZEILE, EXTRA, VISION, FLOATING, MEHR, BUILDING, BAUHERREN, KONTAKT } from '../data/projekte-seite.js';
+import { BENTO_HAEUSER, BENTO } from '../data/projekte-bento.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -47,6 +49,7 @@ const pic = (m, sizes, cls = '', eager = false) => {
 const itemHaus = (p) => ({ name: p.name, label: p.label, text: p.zeile, extra: p.extra, href: url(p), imgs: p.img });
 const itemBau = (b) => ({ name: b.name, label: `${b.kat} / ${b.region}`, text: b.txt, imgs: [b] });
 const itemWand = () => ({ name: 'Weitere Häuser', label: MEHR.info, text: MEHR.txt, imgs: WALL });
+const itemGal = (pi) => { const h = BENTO_HAEUSER[pi]; return { name: h.n, label: MEHR.info, text: '', imgs: h.b.map((m) => ({ s: m.s, alt: m.a })) }; };
 const itemFH = () => ({ name: 'Floating House', label: H[0].label, text: FLOATING.txt, extra: H[0].extra, href: url(H[0]), imgs: FHP });
 let lb, lbIt, lbI = 0, lbBack = null;
 function lbBuild() {
@@ -100,6 +103,7 @@ function bindOpen(root = document) {
     if (a.closest('.is-drag')) return;
     e.preventDefault();
     const o = a.dataset.open, n = parseInt(o.replace(/\D/g, '') || '0', 10);
+    if (o[0] === 'g') { const [pi, k] = o.slice(1).split('.').map(Number); lbOpen(itemGal(pi), k); return; }
     if (o[0] === 'h') lbOpen(itemHaus(H[n]), 0);
     else if (o[0] === 'b') lbOpen(itemBau(BUILDING.liste[n]), 0);
     else if (o[0] === 'w') lbOpen(itemWand(), n);
@@ -706,11 +710,97 @@ function v13() {
   onScroll(() => { rs.forEach((r) => { const b = r.getBoundingClientRect(); const q = clamp((innerHeight - b.top) / (innerHeight * 0.55)); r.style.setProperty('--w', (1 - q).toFixed(4)); }); });
 }
 
+// ---------- 14 Auswahl (Paul, 10.12.: seine Lieblingsteile aus 01 und 12, dazu Teile der Live-Seite) ----------
+// Titel aus 01 (Bild öffnet sich vom Rahmen zur vollen Breite), Satz mit Bild aus 12, „Alle Häuser“ aus 12 mit großem
+// Floating House, Floating House wie im Bild aus 12 plus die sechs Details der Live-Seite als Reihe, Galerie wie live
+// (Bento je Haus) mit „Mehr laden“, Building als kompakte Liste mit kleinen Bildern, Bauherren aus 12, Kontakt wie live.
+// Galerie: Felder je Haus wie live (ProjekteBento.tsx), jedes zweite Haus gespiegelt, Hochformate in hohe Felder
+function slots(pi, all) {
+  const ims = all.slice(0, 8);
+  const S = (BENTO[ims.length] || BENTO[1]).map((x) => [...x]);
+  if (pi % 2) S.forEach((x) => { x[0] = 6 - x[0] - x[2]; });
+  const free = S.map((_, k) => k), put = [];
+  const take = (...tests) => { for (const t of tests) { const j = free.findIndex((k) => t(S[k])); if (j >= 0) return free.splice(j, 1)[0]; } return free.shift(); };
+  ims.forEach((m, k) => { if (m.r < 1) put[take((x) => x[3] > x[2], (x) => x[2] === 1 && x[3] === 1)] = k; });
+  ims.forEach((m, k) => { if (m.r >= 1) put[take(() => true)] = k; });
+  return S.map((x, k) => ({ x, k: put[k] }));
+}
+const gHaus = (pi) => { const h = BENTO_HAEUSER[pi]; return `<div class="pb__h">${slots(pi, h.b).map(({ x, k }) => { const m = h.b[k]; return `<a class="pb__c" href="#" data-open="g${pi}.${k}" aria-label="${esc(h.n)}, Bild ${k + 1} von ${h.b.length}" style="grid-column:${x[0]} / span ${x[2]};grid-row:${x[1]} / span ${x[3]}" draggable="false"><img src="${img(m.s, 1024)}" srcset="${img(m.s, 512)} 512w, ${img(m.s, 1024)} 1024w, ${img(m.s, 0)} 1920w" sizes="(max-width:760px) ${x[2] * 25}vw, ${x[2] * 260}px" alt="" loading="lazy" decoding="async"${m.p ? ` style="object-position:${m.p}"` : ''}></a>`; }).join('')}</div>`; };
+// Kontakt wie live: Titel links, gelbes Formular bis zum Rand, alle Felder und beide Häkchen; sendet in der Vorschau nichts
+const LIVE_FELDER = [['Vorname', 'Vorname', 'given-name'], ['Nachname', 'Nachname', 'family-name'], ['E-Mail', 'name@mail.at', 'email', 'email'], ['Telefon', '+43 664 123 45 67', 'tel', 'tel'], ['Postleitzahl', 'z. B. 9112', 'postal-code'], ['Wohnort', 'z. B. Griffen', 'address-level2'], ['Land', 'z. B. Österreich', 'country-name']];
+const secKontaktLive = () => `<section class="s v14k on-weiss"><div class="wrap v14k__g">
+  <div class="v14k__t"><h2 class="s__h dsp">${esc(KONTAKT.h)}</h2><p class="s__p">${esc(KONTAKT.txt)}</p></div>
+  <form class="sko__f v14k__f on-gelb" novalidate>${LIVE_FELDER.map(([l, ph, a, t]) => `<label><span class="inf">${esc(l)}</span><input name="${esc(l)}" type="${t || 'text'}" autocomplete="${a}" placeholder="${esc(ph)}" required></label>`).join('')}
+    <label class="sko__w"><span class="inf">Nachricht</span><textarea name="Nachricht" rows="3" placeholder="Grundstück, Zeitplan, Fragen, Besichtigungstermine anfragen" required></textarea></label>
+    <label class="v14k__c"><input type="checkbox" name="Einwilligung" required><span>Ich bin einverstanden, dass GRIFFNER meine Angaben verwendet, um mich zu kontaktieren. <a href="https://griffner.com/privacy" target="_blank" rel="noopener">Datenschutz</a></span></label>
+    <label class="v14k__c"><input type="checkbox" name="Newsletter"><span>Ich möchte den GRIFFNER Newsletter mit Projekten, Angeboten und Terminen erhalten. Abmeldung jederzeit möglich.</span></label>
+    <button type="submit" class="btn inf v14k__s">Anfrage senden</button><p class="sko__n inf" role="status" hidden>Vorschau: Hier sendet das echte Formular von griffner.com.</p></form>
+</div></section>`;
+function v14() {
+  const G0 = 2, GN = BENTO_HAEUSER.length, pad = (n) => String(n).padStart(2, '0');
+  const rest = H.slice(1);
+  app.innerHTML = `<section class="v1h on-schwarz"><div class="wrap v1h__t"><p class="inf dim">${esc(HERO.info)} / GRIFFNER</p><h1 class="v1h__h dsp"><span>Das hier ist</span><span>kein Rendering.</span></h1></div>
+    <div class="v1h__run"><div class="v1h__pin"><figure class="v1h__f">${pic(HERO.bild, '100vw', '', true)}</figure></div></div></section>
+  <section class="s v12a on-schwarz"><div class="wrap v12a__c"><h2 class="v12a__h dsp">Kein Haus gleicht ${ii(by('waldviertel').img[0])} dem anderen.</h2><p class="s__p">${esc(HERO.txt)}</p>
+    <div class="s__b"><a class="btn btn--g inf" href="https://griffner.com/visit">Besuch anfragen</a><a class="btn inf" href="#alle">Alle Häuser</a></div></div></section>
+  <section class="s v14g on-schwarz" id="alle"><div class="wrap"><div class="v12g__k"><h2 class="v12g__h dsp">Alle Häuser<sup class="inf">${pad(H.length)}</sup></h2><p class="s__p">Eine Auswahl aus über 10.000 Projekten. Jedes frei geplant, keines zweimal gebaut.</p></div>
+    <div class="v14g__g">
+      <a class="v14g__fh" href="${url(H[0])}" data-open="h0"><figure>${pic(H[0].img[0], '(max-width:860px) 100vw, 64vw')}<span class="v12f__l inf">${esc(H[0].extra)}</span></figure>
+        <span class="inf dim">${esc(H[0].label)}</span><span class="v14g__fn dsp">${esc(H[0].name)}</span><span class="v14g__z">${esc(H[0].zeile)}</span></a>
+      ${rest.map((p, k) => `<a class="v12g__it${[0, 1, 4, 7].includes(k) ? ' is-r' : ''}" href="${url(p)}" data-open="h${p.i}"><figure>${pic(p.img[0], '(max-width:860px) 100vw, 30vw')}</figure><span class="inf dim">${esc(p.label)}</span><span class="v12g__n dsp">${esc(p.name)}</span></a>`).join('')}
+    </div></div></section>
+  <section class="s v14f on-schwarz"><div class="wrap v12f__g">
+    <a class="v12f__a" href="${url(H[0])}" data-open="fh0"><figure>${pic(H[0].img[2], '(max-width:760px) 60vw, 24vw')}</figure><span class="v12f__l inf">Design by Studio F. A. Porsche</span></a>
+    <div class="v12f__c"><p class="inf dim">Floating House / Griffen / Kärnten / AT</p><h2 class="s__h dsp">${esc(FLOATING.h)}</h2><p class="s__p">${esc(FLOATING.txt)}</p>
+      <div class="s__b"><a class="btn btn--g inf" href="https://griffner.com/visit">Besuch anfragen</a><a class="btn inf" href="${url(H[0])}" data-open="fh0">Alle Bilder</a></div></div>
+    <a class="v12f__b" href="${url(H[0])}" data-open="fh0"><figure>${pic(H[0].img[3], '(max-width:760px) 70vw, 28vw')}</figure><span class="v12f__l inf">Gefertigt in Griffen</span></a></div>
+    <div class="v14d__run"><div class="v14d__pin"><div class="v14d__row rw" tabindex="0" aria-label="Floating House, sechs Details, zum Blättern wischen">${FHP.map((m, k) => `<a class="v14d__it" href="${url(H[0])}" data-open="fh${k}" draggable="false"><figure>${pic(m, '(max-width:760px) 80vw, 34vw')}</figure><p class="v14d__c"><span class="inf dim">${pad(k + 1)} / ${pad(FHP.length)}</span><span>${esc(m.t)}</span></p></a>`).join('')}</div>
+      <div class="wrap">${ctl('<div class="ctl__ln"><i data-f></i></div><span class="ctl__c inf" data-c>01 / 06</span>')}</div></div></div></section>
+  <section class="s v14m on-schwarz"><div class="wrap">${kopf(MEHR.info, MEHR.h, MEHR.txt)}
+    <div class="pb"><div class="pb__g">${BENTO_HAEUSER.slice(0, G0).map((_, pi) => gHaus(pi)).join('')}</div>
+      <div class="pb-more"><span class="pb-more__bar" aria-hidden="true"><i></i></span><span class="pb-more__n inf" aria-live="polite"></span><button type="button" class="btn inf pb-more__b">Mehr laden</button></div></div></div></section>
+  <section class="s v14b on-schwarz"><div class="wrap">${kopf(BUILDING.info, BUILDING.h, BUILDING.txt)}
+    <ul class="v14b__l">${BUILDING.liste.map((b, k) => `<li><a href="#" data-open="b${k}"><figure class="v14b__f">${pic(b, '(max-width:760px) 28vw, 12vw')}</figure><span class="inf dim">${esc(b.kat)} / ${esc(b.region)}</span><span class="v14b__n dsp">${esc(b.name)}</span><span class="v14b__t">${esc(b.txt)}</span><span class="v14b__ar" aria-hidden="true">→</span></a></li>`).join('')}</ul></div></section>
+  ${secBauherren('on-schwarz')}${secKontaktLive()}`;
+  growScroll('.v12a__h');
+  // Galerie: „Mehr laden“ hängt je zwei Häuser an, die neuen Felder steigen auf
+  let shown = G0;
+  const gg = $('.v14m .pb__g'), more = $('.pb-more'), mb = $('.pb-more__b'), mn = $('.pb-more__n'), bar = $('.pb-more__bar i');
+  const updMore = () => { bar.style.transform = `scaleX(${(shown / GN).toFixed(3)})`; mn.textContent = shown < GN ? `${pad(shown)} / ${pad(GN)} Häuser` : `Alle ${pad(GN)} Häuser`; mb.hidden = shown >= GN; more.classList.toggle('is-end', shown >= GN); };
+  mb.addEventListener('click', () => {
+    const from = shown; shown = Math.min(GN, shown + 2);
+    const tmp = document.createElement('div'); tmp.innerHTML = BENTO_HAEUSER.slice(from, shown).map((_, k) => gHaus(from + k)).join('');
+    const neu = [...tmp.children]; neu.forEach((h) => { gg.appendChild(h); bindOpen(h); });
+    const tiles = neu.flatMap((h) => $$('.pb__c', h));
+    if (!reduce) tiles.slice(0, 18).forEach((el, k) => el.animate([{ opacity: 0, transform: 'translateY(36px)' }, { opacity: 1, transform: 'none' }], { duration: 900, delay: k * 70, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' }));
+    tiles[0]?.focus({ preventScroll: true });
+    updMore();
+  });
+  updMore();
+  reveal('.v14b__l li');
+  // Floating House: sechs Details als Reihe (Scroll: Seite steht, Reihe fährt seitwärts; Statisch: Pfeile und Wischen)
+  if (STATIC) { rowCtl($('.v14d__row'), $('.v14d__run')); return; }
+  pinRow($('.v14d__run'), $('.v14d__row'), $('.v14d__run'), $('.v14d__pin'));
+  const run = $('.v1h__run'), f = $('.v1h__f');
+  onScroll(() => { const r = run.getBoundingClientRect(), len = Math.max(1, r.height - (innerHeight - barH())); f.style.setProperty('--q', clamp((barH() - r.top) / len).toFixed(4)); });
+  // Alle Häuser: rechte Spalte läuft langsamer, das Floating House zoomt beim Durchscrollen leicht heran
+  const gs = $('.v14g__g'), right = $$('.v14g__g .is-r'), fhi = $('.v14g__fh img'), wide = matchMedia('(min-width:861px)');
+  onScroll(() => {
+    const r = gs.getBoundingClientRect(), q = clamp((innerHeight - r.top) / (innerHeight + r.height));
+    right.forEach((x) => { x.style.transform = wide.matches ? `translate3d(0,${((0.5 - q) * 200).toFixed(1)}px,0)` : ''; });
+    const fr = fhi.parentElement.getBoundingClientRect(), fq = clamp((innerHeight - fr.top) / (innerHeight + fr.height));
+    fhi.style.transform = `scale(${(1.12 - 0.12 * fq).toFixed(4)})`;
+  });
+  // Floating House: die beiden Bilder laufen gegeneinander
+  const fs = $('.v14f .v12f__g'), fa = $('.v14f .v12f__a'), fb = $('.v14f .v12f__b');
+  onScroll(() => { const r = fs.getBoundingClientRect(), z = clamp((innerHeight - r.top) / (innerHeight + r.height)) - 0.5; fa.style.transform = `translate3d(0,${(z * -80).toFixed(1)}px,0)`; fb.style.transform = `translate3d(0,${(z * 80).toFixed(1)}px,0)`; });
+}
+
 // Leiste: Modus anzeigen, Varianten-Links behalten den Modus
 $$('.vb__m a').forEach((a) => { if ((a.dataset.m === 'statisch') === STATIC) a.setAttribute('aria-current', 'true'); });
 if (STATIC) $$('.vb__nav a[href^="projekte-"]').forEach((a) => { a.href += '?m=statisch'; });
 if (reduce) $('.vb__m')?.setAttribute('title', 'Weniger Bewegung ist eingestellt, darum statisch');
 
-({ 1: v1, 2: v2, 3: v3, 4: v4, 5: v5, 6: v6, 7: v7, 8: v8, 9: v9, 10: v10, 11: v11, 12: v12, 13: v13 })[V]?.();
+({ 1: v1, 2: v2, 3: v3, 4: v4, 5: v5, 6: v6, 7: v7, 8: v8, 9: v9, 10: v10, 11: v11, 12: v12, 13: v13, 14: v14 })[V]?.();
 bindOpen(app);
 bindForm();
