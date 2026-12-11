@@ -47,9 +47,10 @@ const FHP = FLOATING.punkte.map(([t, s, w, h, alt]) => ({ t, s, w, h, alt }));
 // oben steht die heutige GRIFFNER-Wortmarke von griffner.com statt der alten kleinen Schrift. Quelle: assets/fh-logo.svg, bei Framer hochgeladen.
 const FHLOGO = 'https://framerusercontent.com/images/gCrDejcg7c2n3ULnSHxn2JpM.svg';
 const fhLogo = () => `<img class="fhlogo" src="${FHLOGO}" width="301" height="119" alt="GRIFFNER Floating House, Design by Studio F. A. Porsche" draggable="false" decoding="async">`;
-// Slider: Logo wie auf /projects/floating-house (Original-Buchstaben, weiß, ohne Feld), Schrift im Porsche-Feld schwarz gefüllt, oben mittig (Paul, 11.12.)
-const FHLOGO_W = 'https://framerusercontent.com/images/BrdTqcFYZeepYSWlhPZ189cGQI.svg';
-const fhLogoW = () => `<img class="fhlogo fhlogo--w" src="${FHLOGO_W}" width="262" height="78" alt="GRIFFNER Floating House, Design by Studio F. A. Porsche" draggable="false" decoding="async">`;
+// Slider: das PNG-Logo der Seite /projects/floating-house (Paul, 11.12.: „use this logo, the svg are broken“), weiß, ohne Feld, oben mittig;
+// hinter dem Porsche-Feld liegt Schwarz (CSS), damit die Schrift wie auf der schwarzen FH-Seite aussieht und kein Foto durchscheint
+const FHLOGO_W = 'https://framerusercontent.com/images/pb9kZ3FHlr5Zbfv8NufSQ3rF1us.png';
+const fhLogoW = () => `<img class="fhlogo fhlogo--w" src="${FHLOGO_W}?scale-down-to=1024" srcset="${FHLOGO_W}?scale-down-to=512 512w, ${FHLOGO_W}?scale-down-to=1024 1024w, ${FHLOGO_W} 2080w" sizes="(max-width:760px) 124px, 230px" width="208" height="65" alt="GRIFFNER Floating House, Design by Studio F. A. Porsche" draggable="false" decoding="async">`;
 
 // Bild mit srcset; große Bilder bis 2048
 const pic = (m, sizes, cls = '', eager = false) => {

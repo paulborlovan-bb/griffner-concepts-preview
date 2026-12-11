@@ -956,3 +956,5 @@ html[data-m="statisch"] .v16b__l li.rv .v16b__f{clip-path:none}
 /* Runde 14 (Paul, 11.12.): kleiner, oben mittig, Original-Logo der Floating-House-Seite */
 .v15s .v15s__f img.fhlogo.fhlogo--w{left:50%;top:clamp(20px,6%,52px);width:clamp(150px,14vw,230px);transform:translateX(-50%)}
 @media (max-width:760px){.v15s .v15s__f img.fhlogo.fhlogo--w{width:124px;top:16px}}
+/* Runde 15 (Paul, 11.12.): PNG-Logo der FH-Seite; Feld 648–2062 × 16–627 von 2080 × 650, Schwarz 4 px eingerückt */
+.v15s .v15s__f img.fhlogo.fhlogo--w{background-image:linear-gradient(#000,#000);background-repeat:no-repeat;background-size:67.596% 92.769%;background-position:96.73% 42.55%}
