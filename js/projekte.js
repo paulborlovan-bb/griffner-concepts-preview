@@ -47,6 +47,9 @@ const FHP = FLOATING.punkte.map(([t, s, w, h, alt]) => ({ t, s, w, h, alt }));
 // oben steht die heutige GRIFFNER-Wortmarke von griffner.com statt der alten kleinen Schrift. Quelle: assets/fh-logo.svg, bei Framer hochgeladen.
 const FHLOGO = 'https://framerusercontent.com/images/gCrDejcg7c2n3ULnSHxn2JpM.svg';
 const fhLogo = () => `<img class="fhlogo" src="${FHLOGO}" width="301" height="119" alt="GRIFFNER Floating House, Design by Studio F. A. Porsche" draggable="false" decoding="async">`;
+// Slider: weiße Negativ-Version ohne Feld, mittig auf dem Foto (Paul, 11.12.)
+const FHLOGO_W = 'https://framerusercontent.com/images/uWW09359DxWiNgTh3MwEcEz6k.svg';
+const fhLogoW = () => `<img class="fhlogo fhlogo--w" src="${FHLOGO_W}" width="262" height="79" alt="GRIFFNER Floating House, Design by Studio F. A. Porsche" draggable="false" decoding="async">`;
 
 // Bild mit srcset; große Bilder bis 2048
 const pic = (m, sizes, cls = '', eager = false) => {
@@ -878,8 +881,8 @@ const gItemGal = (pi) => ({ m: galPic(pi), label: `Weiteres Haus / ${pad2(BENTO_
 const secSlider = (items, head, id, aria, over = false) => `<section class="s v15s${over ? ' v15s--ov' : ''}${head ? '' : ' s--nl'} on-schwarz" id="${id}">${head ? `<div class="wrap">${head}</div>` : ''}
   <div class="v15s__vp" role="region" aria-roledescription="Karussell" aria-label="${esc(aria)}">
     <div class="v15s__tr">${items.map((it, k) => `<div class="v15s__sl" role="group" aria-roledescription="Folie" aria-label="${k + 1} von ${items.length}: ${esc(it.name)}" data-o="${k === 0 ? 0 : 'x'}">
-      ${over ? `<div class="v15s__f"><figure>${pic(it.m, '(max-width:760px) 86vw, 66vw', '', k < 2 || k === items.length - 1)}</figure>${it.fh ? fhLogo() : it.extra ? `<span class="v12f__l inf">${esc(it.extra)}</span>` : ''}</div>` : `<a class="v15s__f" href="${it.href || '#'}" data-open="${it.open}" draggable="false"><figure>${pic(it.m, '(max-width:760px) 86vw, 66vw', '', k < 2 || k === items.length - 1)}${it.extra ? `<span class="v12f__l inf">${esc(it.extra)}</span>` : ''}</figure><span class="v15s__nb inf" aria-hidden="true"><i></i>${pad2(k + 1)}</span></a>`}
-      ${over ? `<div class="v15s__ov"><p class="inf">${esc(it.label)}</p><h3 class="v15s__n dsp">${esc(it.name)}</h3>${it.href ? `<a class="cta cta--l inf" href="${it.href}">Project ansehen${PF}</a>` : ''}</div>` : `<div class="v15s__cap"><p class="inf dim">${esc(it.label)}</p><h3 class="v15s__n dsp">${esc(it.name)}</h3>${it.txt ? `<p class="v15s__t">${esc(it.txt)}</p>` : ''}${it.href ? `<a class="cta cta--l inf" href="${it.href}">Project ansehen${PF}</a>` : ''}</div>`}
+      ${over ? `<div class="v15s__f"><figure>${pic(it.m, '(max-width:760px) 86vw, 66vw', '', k < 2 || k === items.length - 1)}</figure>${it.fh ? fhLogoW() : it.extra ? `<span class="v12f__l inf">${esc(it.extra)}</span>` : ''}</div>` : `<a class="v15s__f" href="${it.href || '#'}" data-open="${it.open}" draggable="false"><figure>${pic(it.m, '(max-width:760px) 86vw, 66vw', '', k < 2 || k === items.length - 1)}${it.extra ? `<span class="v12f__l inf">${esc(it.extra)}</span>` : ''}</figure><span class="v15s__nb inf" aria-hidden="true"><i></i>${pad2(k + 1)}</span></a>`}
+      ${over ? `<div class="v15s__ov"><h3 class="v15s__n dsp">${esc(it.name)}</h3>${it.href ? `<a class="cta cta--l inf" href="${it.href}">Project ansehen${PF}</a>` : ''}</div>` : `<div class="v15s__cap"><p class="inf dim">${esc(it.label)}</p><h3 class="v15s__n dsp">${esc(it.name)}</h3>${it.txt ? `<p class="v15s__t">${esc(it.txt)}</p>` : ''}${it.href ? `<a class="cta cta--l inf" href="${it.href}">Project ansehen${PF}</a>` : ''}</div>`}
     </div>`).join('')}</div></div>
   <div class="wrap v15s__ctl">${ctl(`<div class="ctl__ln"><i data-f></i></div>${over ? '' : `<span class="ctl__c inf" data-c aria-live="polite">01 / ${pad2(items.length)}</span>`}`)}</div></section>`;
 const secGrid = (items, head, id, cls = '', zahl = true) => `<section class="s v15h on-schwarz${cls}${head ? '' : ' s--nl'}" id="${id}"><div class="wrap">${head}
