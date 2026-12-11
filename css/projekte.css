@@ -953,5 +953,6 @@ html[data-m="statisch"] .v16b__l li.rv .v16b__f{clip-path:none}
 .v15s__vp.is-snap .v15s__sl{transition:transform .6s cubic-bezier(.22,1,.36,1)}
 @media (max-width:760px){.v15s .v15s__f img.fhlogo{width:136px}.v14f img.fhlogo{width:108px}}
 /* ---------- 16, Runde 13 (Paul, 11.12.): Slider-Logo weiß ohne Feld, mittig; keine Zeile über dem Namen ---------- */
-.v15s .v15s__f img.fhlogo.fhlogo--w{left:50%;top:50%;width:clamp(220px,22vw,380px);transform:translate(-50%,-50%)}
-@media (max-width:760px){.v15s .v15s__f img.fhlogo.fhlogo--w{width:170px;top:42%}}
+/* Runde 14 (Paul, 11.12.): kleiner, oben mittig, Original-Logo der Floating-House-Seite */
+.v15s .v15s__f img.fhlogo.fhlogo--w{left:50%;top:clamp(20px,6%,52px);width:clamp(150px,14vw,230px);transform:translateX(-50%)}
+@media (max-width:760px){.v15s .v15s__f img.fhlogo.fhlogo--w{width:124px;top:16px}}
