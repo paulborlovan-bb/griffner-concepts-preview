@@ -937,3 +937,18 @@ body[data-v="16"] .v16b__l li:last-child a{border-bottom:0}
 html[data-m="statisch"] .v16b__l li.rv .v16b__f{clip-path:none}
 @media (max-width:1024px){.v16b__c{grid-template-columns:1fr}.v16b__l a{grid-template-columns:minmax(0,40fr) minmax(0,60fr) 24px}}
 @media (max-width:760px){.v16b__l a{grid-template-columns:1fr;gap:18px;padding:28px 0}.v16b__ar{display:none}.v16b__t{font-size:14px}.v15s.s--nl + .v15h.s--nl{padding-top:112px}}
+
+/* ---------- 16, Runde 12 (Paul, 11.12.) ---------- */
+/* Floating House: Vertragslogo (GRIFFNER + Studio F. A. Porsche) auf seinem weißen Feld statt des schwarzen Textschilds */
+.fhlogo{position:absolute;z-index:3;left:0;top:0;display:block;margin:0;pointer-events:none;-webkit-user-drag:none;user-select:none}
+.v15s .v15s__f img.fhlogo,.v14f img.fhlogo{width:clamp(150px,15vw,260px);height:auto;object-fit:fill;transform:none;opacity:1;transition:opacity .6s var(--ease)}
+.v14f img.fhlogo{top:auto;bottom:0;width:clamp(130px,12vw,200px)}
+.v15s .v15s__sl:not([data-o="0"]) img.fhlogo{opacity:0}
+/* Slider: Bild ist kein Link mehr (nur „Project ansehen“); Ziehen mit der Maus zeigt die Hand, nach dem Wischen kürzer ausgleiten */
+.v15s--ov .v15s__sl[data-o="0"] .v15s__f{cursor:grab}
+.v15s--ov .v15s__vp.is-dragging .v15s__f{cursor:grabbing}
+.v15s--ov .v15s__sl:not([data-o="0"]) .v15s__f{cursor:pointer}
+.v15s__vp img{-webkit-touch-callout:none}
+.v15s__vp.is-dragging .v15s__sl{will-change:transform}
+.v15s__vp.is-snap .v15s__sl{transition:transform .6s cubic-bezier(.22,1,.36,1)}
+@media (max-width:760px){.v15s .v15s__f img.fhlogo{width:136px}.v14f img.fhlogo{width:108px}}

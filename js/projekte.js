@@ -43,6 +43,10 @@ const H = HAEUSER.map((p, i) => ({
 const qmZahl = (p) => (p.qm ? parseFloat(p.qm.replace('.', '').replace(',', '.')) : -1);
 const WALL = MEHR.bilder.map(([s, w, h], k) => ({ s, w, h, alt: `Weiteres Haus von GRIFFNER, Bild ${k + 1}` }));
 const FHP = FLOATING.punkte.map(([t, s, w, h, alt]) => ({ t, s, w, h, alt }));
+// Floating House: Vertragslogo (GRIFFNER + Studio F. A. Porsche) statt Textschild (Paul, 11.12.: „we need to use the right logo (contract agreement)“);
+// oben steht die heutige GRIFFNER-Wortmarke von griffner.com statt der alten kleinen Schrift. Quelle: assets/fh-logo.svg, bei Framer hochgeladen.
+const FHLOGO = 'https://framerusercontent.com/images/gCrDejcg7c2n3ULnSHxn2JpM.svg';
+const fhLogo = () => `<img class="fhlogo" src="${FHLOGO}" width="301" height="119" alt="GRIFFNER Floating House, Design by Studio F. A. Porsche" draggable="false" decoding="async">`;
 
 // Bild mit srcset; große Bilder bis 2048
 const pic = (m, sizes, cls = '', eager = false) => {
@@ -786,7 +790,7 @@ const s14Hero = () => `<section class="v1h on-schwarz"><div class="wrap v1h__t">
 const s14Intro = (knoepfe = true) => `<section class="s v12a on-schwarz"><div class="wrap v12a__c"><h2 class="v12a__h v14a__h dsp"><span>Kein Haus gleicht</span> <span>${ii(by('waldviertel').img[0])}dem anderen.</span></h2><p class="s__p">${esc(HERO.txt)}</p>
     ${knoepfe ? `<div class="s__b"><a class="cta cta--g inf" href="https://griffner.com/visit">Besuch anfragen</a><a class="cta cta--l inf" href="#alle">Alle Häuser${PF}</a></div>` : ''}</div></section>`;
 const s14FH = () => `<section class="s v14f on-schwarz"><div class="wrap v12f__g">
-    <a class="v12f__a" href="${url(H[0])}" data-open="fh0"><figure>${pic(H[0].img[2], '(max-width:760px) 60vw, 24vw')}</figure><span class="v12f__l inf">Design by Studio F. A. Porsche</span></a>
+    <a class="v12f__a" href="${url(H[0])}" data-open="fh0"><figure>${pic(H[0].img[2], '(max-width:760px) 60vw, 24vw')}</figure>${fhLogo()}</a>
     <div class="v12f__c"><p class="inf dim">Floating House / Griffen / Kärnten / AT</p><h2 class="s__h dsp">${esc(FLOATING.h)}</h2><p class="s__p">${esc(FLOATING.txt)}</p>
       <div class="s__b"><a class="cta cta--g inf" href="https://griffner.com/visit">Besuch anfragen</a><a class="cta cta--l inf" href="${url(H[0])}" data-open="fh0">Alle Bilder${PF}</a></div></div>
     <a class="v12f__b" href="${url(H[0])}" data-open="fh0"><figure>${pic(H[0].img[3], '(max-width:760px) 70vw, 28vw')}</figure><span class="v12f__l inf">Gefertigt in Griffen</span></a></div>
@@ -858,6 +862,8 @@ function v14() {
 }
 
 // ---------- 15 / 16 Slider (Paul, 10.12.: „similar to minotti.com/en/projects_2“) ----------
+// 16 (Paul, 11.12.: „take numbers out slider … make the slider clickable just on button and have it optimized for swipe“): ohne Nummern
+// und Zähler, das Bild ist kein Link mehr (nur „Project ansehen“), Wischen mit Schwung (schneller Wisch reicht).
 // Oben ein Slider: ein großes Bild in der Mitte, die Nachbarn schauen links und rechts mit ihrer Nummer herein (Klick oder
 // Wischen blättert). Darunter jedes Haus mit nur einem Bild in einem ruhigen Raster mit „Mehr laden“; die Galerie mit allen
 // Innenbildern fällt weg. Klick aufs Bild = alle Bilder im Bildfenster, „Project ansehen“ = Projektseite auf griffner.com.
@@ -865,17 +871,17 @@ function v14() {
 // eigener Seite, Raster = die acht weiteren Häuser; Building bleibt als Liste.
 const galPic = (pi) => { const b = BENTO_HAEUSER[pi].b[0]; return { s: b.s, w: 1920, h: Math.round(1920 / (b.r || 1.5)), alt: b.a || BENTO_HAEUSER[pi].n }; };
 const sItemBau = (b, k) => ({ m: b, label: `${b.kat} / ${b.region}`, name: b.name, txt: b.txt, open: `b${k}` });
-const sItemHaus = (p) => ({ m: p.img[0], label: p.label, name: p.name, txt: p.zeile, open: `h${p.i}`, href: url(p), extra: p.extra });
+const sItemHaus = (p) => ({ m: p.img[0], label: p.region, name: p.name, txt: p.zeile, open: `h${p.i}`, href: url(p), extra: p.extra, fh: p.i === 0 });
 const gItemHaus = (p) => ({ m: p.img[0], label: p.label, name: p.name, txt: p.i === 0 ? p.zeile : '', open: `h${p.i}`, href: url(p), extra: p.i === 0 ? p.extra : '', big: p.i === 0 });
 const gItemGal = (pi) => ({ m: galPic(pi), label: `Weiteres Haus / ${pad2(BENTO_HAEUSER[pi].b.length)} Bilder`, name: BENTO_HAEUSER[pi].n, open: `g${pi}.0` });
 // over: Name und „Project ansehen“ liegen unten mittig im Bild (16, Paul 10.12.: „add the text in the image like in this image“, Minotti)
 const secSlider = (items, head, id, aria, over = false) => `<section class="s v15s${over ? ' v15s--ov' : ''}${head ? '' : ' s--nl'} on-schwarz" id="${id}">${head ? `<div class="wrap">${head}</div>` : ''}
   <div class="v15s__vp" role="region" aria-roledescription="Karussell" aria-label="${esc(aria)}">
     <div class="v15s__tr">${items.map((it, k) => `<div class="v15s__sl" role="group" aria-roledescription="Folie" aria-label="${k + 1} von ${items.length}: ${esc(it.name)}" data-o="${k === 0 ? 0 : 'x'}">
-      <a class="v15s__f" href="${it.href || '#'}" data-open="${it.open}" draggable="false"><figure>${pic(it.m, '(max-width:760px) 86vw, 66vw', '', k < 2 || k === items.length - 1)}${it.extra ? `<span class="v12f__l inf">${esc(it.extra)}</span>` : ''}</figure><span class="v15s__nb inf" aria-hidden="true"><i></i>${pad2(k + 1)}</span></a>
+      ${over ? `<div class="v15s__f"><figure>${pic(it.m, '(max-width:760px) 86vw, 66vw', '', k < 2 || k === items.length - 1)}</figure>${it.fh ? fhLogo() : it.extra ? `<span class="v12f__l inf">${esc(it.extra)}</span>` : ''}</div>` : `<a class="v15s__f" href="${it.href || '#'}" data-open="${it.open}" draggable="false"><figure>${pic(it.m, '(max-width:760px) 86vw, 66vw', '', k < 2 || k === items.length - 1)}${it.extra ? `<span class="v12f__l inf">${esc(it.extra)}</span>` : ''}</figure><span class="v15s__nb inf" aria-hidden="true"><i></i>${pad2(k + 1)}</span></a>`}
       ${over ? `<div class="v15s__ov"><p class="inf">${esc(it.label)}</p><h3 class="v15s__n dsp">${esc(it.name)}</h3>${it.href ? `<a class="cta cta--l inf" href="${it.href}">Project ansehen${PF}</a>` : ''}</div>` : `<div class="v15s__cap"><p class="inf dim">${esc(it.label)}</p><h3 class="v15s__n dsp">${esc(it.name)}</h3>${it.txt ? `<p class="v15s__t">${esc(it.txt)}</p>` : ''}${it.href ? `<a class="cta cta--l inf" href="${it.href}">Project ansehen${PF}</a>` : ''}</div>`}
     </div>`).join('')}</div></div>
-  <div class="wrap v15s__ctl">${ctl(`<div class="ctl__ln"><i data-f></i></div><span class="ctl__c inf" data-c aria-live="polite">01 / ${pad2(items.length)}</span>`)}</div></section>`;
+  <div class="wrap v15s__ctl">${ctl(`<div class="ctl__ln"><i data-f></i></div>${over ? '' : `<span class="ctl__c inf" data-c aria-live="polite">01 / ${pad2(items.length)}</span>`}`)}</div></section>`;
 const secGrid = (items, head, id, cls = '', zahl = true) => `<section class="s v15h on-schwarz${cls}${head ? '' : ' s--nl'}" id="${id}"><div class="wrap">${head}
   <ul class="v15h__g">${items.map((t) => `<li class="v15h__it${t.big ? ' is-fh' : ''}"><a class="v15h__f" href="${t.href || '#'}" data-open="${t.open}" aria-label="${esc(t.name)}, alle Bilder" draggable="false"><figure>${pic(t.m, t.big ? '(max-width:860px) 100vw, 64vw' : '(max-width:860px) 100vw, 30vw')}${t.extra ? `<span class="v12f__l inf">${esc(t.extra)}</span>` : ''}</figure></a>
     ${t.label ? `<p class="inf dim">${esc(t.label)}</p>` : ''}<h3 class="v15h__n dsp">${esc(t.name)}</h3>${t.txt ? `<p class="v15h__z">${esc(t.txt)}</p>` : ''}${t.href ? `<a class="cta cta--l inf" href="${t.href}">Project ansehen${PF}</a>` : `<a class="cta cta--l inf" href="#" data-open="${t.open}">Alle Bilder${PF}</a>`}</li>`).join('')}</ul>
@@ -916,7 +922,7 @@ function initSlider(root) {
       prev[k] = o;
     });
     root.dataset.a = a;
-    c.textContent = `${pad2(a + 1)} / ${pad2(n)}`; f.style.transform = `scaleX(${((a + 1) / n).toFixed(3)})`;
+    if (c) c.textContent = `${pad2(a + 1)} / ${pad2(n)}`; f.style.transform = `scaleX(${((a + 1) / n).toFixed(3)})`;
   };
   const go = (d) => { a = (a + d + n) % n; set(); };
   const pk = () => { const w = sl[0].offsetWidth, g = parseFloat(getComputedStyle(root).getPropertyValue('--gap')) || 24; root.style.setProperty('--pk', `${Math.max(0, (vp.clientWidth - w) / 2 - g)}px`); };
@@ -926,17 +932,29 @@ function initSlider(root) {
   root.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') { go(-1); e.preventDefault(); } else if (e.key === 'ArrowRight') { go(1); e.preventDefault(); } });
   // Nachbar angeklickt: dorthin blättern (statt Bildfenster)
   sl.forEach((s) => s.addEventListener('click', (e) => { const o = +s.style.getPropertyValue('--o'); if (o) { e.preventDefault(); e.stopPropagation(); go(o); } }, true));
-  // Wischen und Ziehen (mit der Maus auch); kurz danach kein Klick
-  let x0 = null, y0 = 0, dx = 0, drag = false, pid = 0;
-  vp.addEventListener('pointerdown', (e) => { if (e.button) return; x0 = e.clientX; y0 = e.clientY; dx = 0; drag = false; pid = e.pointerId; });
+  // Wischen und Ziehen (mit der Maus auch); kurz danach kein Klick. Folgt dem Finger 1:1; weiter blättert ein Zug über 15 % der
+  // Bildbreite oder ein schneller Wisch (Tempo der letzten Bewegungen); danach gleitet es kürzer aus (is-snap). Senkrecht = Seite scrollt.
+  const tr = $('.v15s__tr', root);
+  let x0 = null, y0 = 0, dx = 0, drag = false, pid = 0, pts = [], snapT = 0, t0 = 0;
+  vp.addEventListener('pointerdown', (e) => { if (e.button) return; x0 = e.clientX; y0 = e.clientY; dx = 0; drag = false; pid = e.pointerId; pts = [[e.clientX, e.timeStamp]]; t0 = e.timeStamp; });
   vp.addEventListener('pointermove', (e) => {
-    if (x0 === null || e.pointerId !== pid) return; dx = e.clientX - x0;
-    if (!drag && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(e.clientY - y0)) { drag = true; vp.classList.add('is-dragging'); root.classList.add('is-drag'); vp.setPointerCapture?.(pid); }
-    if (drag) root.style.setProperty('--dx', `${dx}px`);
+    if (x0 === null || e.pointerId !== pid) return; dx = e.clientX - x0; const dy = e.clientY - y0;
+    pts.push([e.clientX, e.timeStamp]); if (pts.length > 5) pts.shift();
+    if (!drag) {
+      if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { x0 = null; return; }
+      if (Math.abs(dx) > 6 && Math.abs(dx) >= Math.abs(dy)) { drag = true; clearTimeout(snapT); vp.classList.remove('is-snap'); vp.classList.add('is-dragging'); root.classList.add('is-drag'); vp.setPointerCapture?.(pid); }
+    }
+    if (drag) tr.style.setProperty('--dx', `${dx}px`);
   });
-  const up = () => {
+  const up = (e) => {
     if (x0 === null) return; x0 = null;
-    if (drag) { vp.classList.remove('is-dragging'); root.style.setProperty('--dx', '0px'); if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1); setTimeout(() => root.classList.remove('is-drag'), 60); }
+    if (!drag) return;
+    const a0 = pts[0], a1 = pts[pts.length - 1], v = a1[1] > a0[1] ? (a1[0] - a0[0]) / (a1[1] - a0[1]) : 0;
+    const w = sl[0].offsetWidth, flick = Math.abs(v) > 0.3 && Math.sign(v) === Math.sign(dx) && Math.abs(dx) > 12, quick = e.timeStamp - t0 < 260 && Math.abs(dx) > 20;
+    vp.classList.remove('is-dragging'); vp.classList.add('is-snap'); tr.style.setProperty('--dx', '0px');
+    if (Math.abs(dx) > w * 0.15 || flick || quick) go(dx < 0 ? 1 : -1);
+    snapT = setTimeout(() => vp.classList.remove('is-snap'), 700);
+    setTimeout(() => root.classList.remove('is-drag'), 60);
   };
   vp.addEventListener('pointerup', up); vp.addEventListener('pointercancel', up);
   vp.addEventListener('click', (e) => { if (root.classList.contains('is-drag')) { e.preventDefault(); e.stopPropagation(); } }, true);
