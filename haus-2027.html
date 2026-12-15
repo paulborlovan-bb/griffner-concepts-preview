@@ -5,124 +5,36 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="https://framerusercontent.com/images/xSSrHSrWxb2ceO94SyNFR0XgKk.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
 <title>Can you afford a house in 2027? / GRIFFNER (Entwurf)</title>
-<meta name="description" content="Sieben Fragen, eine Minute: was dein Haus kostet und ob du es dir 2027 leisten kannst.">
+<meta name="description" content="Vier Fragen, eine Minute: was dein Haus kostet und ob du es dir 2027 leisten kannst.">
 <link rel="stylesheet" href="ds/fonts.css">
 <link rel="stylesheet" href="ds/colors.css">
 <link rel="stylesheet" href="ds/typography.css">
 <link rel="stylesheet" href="ds/layout.css">
 <link rel="stylesheet" href="ds/base.css">
-<link rel="stylesheet" href="css/site.css">
-<link rel="stylesheet" href="css/haus-2027.css">
+<link rel="stylesheet" href="css/haus-2027.css?v=3">
 </head>
-<!-- Landingpage „Can you afford a house in 2027?“ (Idee Hannes, Entwurf 2026-12-15).
-     Weg: Anzeige → Frage mit drei Antworten → 7 Fragen → Kontakt → Antwort mit Preis → E-Mail und CRM.
-     ALLE PREISE SIND BEISPIELE (js/haus-2027.js, STANDARD). Es wird nichts gesendet.
-     Der Streifen ganz oben und der Kasten „Nur im Entwurf“ gehören nicht zur Seite. -->
-<body class="h27" data-page="haus-2027">
+<!-- Landingpage „Can you afford a house in 2027?“ (Idee Hannes), Fassung 2 (2026-12-15, Paul: viel einfacher, GRIFFNER Stil, nur Schwarz).
+     Ein Bildschirm je Schritt: Frage → 4 Fragen → Kontakt → Antwort. Alles in js/haus-2027.js.
+     ALLE PREISE SIND BEISPIELE. Es wird nichts gesendet. Die Zeile ganz unten (data-dr) gehört nicht zur Seite.
+     Fassung 1 liegt in haus-2027-v1.html. -->
+<body>
+<header class="kopf">
+  <a class="logo" href="https://griffner.com/" aria-label="GRIFFNER Startseite"><i></i><span class="wm"></span></a>
+  <button type="button" class="zur" data-zur hidden>Zurück</button>
+  <p class="nr" data-nr aria-live="polite"></p>
+</header>
+<main data-buehne></main>
+<footer class="fuss"><span>Griffen / AT / 46.70 N / 14.73 E</span><span><a href="https://griffner.com/imprint">Impressum</a><a href="https://griffner.com/privacy">Datenschutz</a></span></footer>
 
-<div class="dr" data-dr aria-label="Werkzeuge für den Entwurf">
-  <b>Entwurf</b>
-  <span class="dr__g" role="group" aria-label="Überschrift wechseln"><i>Überschrift</i><button type="button" data-h="en">EN</button><button type="button" data-h="de">DE</button><button type="button" data-h="at">AT</button></span>
-  <span class="dr__g" role="group" aria-label="Direkt springen"><i>Springen</i><button type="button" data-sprung="kontakt">Kontakt</button><button type="button" data-sprung="ja">Ja</button><button type="button" data-sprung="fast">Fast</button></span>
-  <button type="button" class="dr__p" data-preise>Beispielpreise ändern</button>
-</div>
+<div class="dr" data-dr><span>Nur im Entwurf:</span><button type="button" data-h="en">EN</button><button type="button" data-h="de">DE</button><button type="button" data-h="at">AT</button><button type="button" data-sprung="ja">Antwort „Ja“</button><button type="button" data-sprung="fast">Antwort „Fast“</button><button type="button" data-preise>Beispielpreise</button></div>
 
-<main data-start>
-  <section class="ha" aria-labelledby="hero-h">
-    <picture><source media="(max-width:599px)" srcset="assets/img/haus-2027-hero-tel.jpg"><img class="ha__img" src="assets/img/haus-2027-hero.jpg" alt="Gebautes GRIFFNER Haus im Waldviertel am Abend, dunkle Holzfassade, Licht in den Fenstern" width="2000" height="1692" fetchpriority="high"></picture>
-    <a class="ha__logo" href="https://griffner.com/" aria-label="GRIFFNER Startseite"><span class="ha__feld"></span><span class="wm" aria-hidden="true"></span></a>
-    <div class="ha__in">
-      <h1 id="hero-h" class="ha__h" data-titel lang="en">Can you afford a house in 2027?</h1>
-      <p class="ha__t">Sag, was du glaubst. Dann rechnen wir nach.</p>
-    </div>
-    <div class="ant" role="group" aria-label="Deine Antwort">
-      <button type="button" data-glaube="ja">Ja.</button>
-      <button type="button" data-glaube="nein">Nein.</button>
-      <button type="button" data-glaube="offen">Keine Ahnung.</button>
-    </div>
-    <p class="ha__f"><span>7 Fragen</span><span>1 Minute</span><span>Dein Preis sofort und per E-Mail</span></p>
-  </section>
-
-  <section class="was" aria-labelledby="was-h">
-    <div class="w">
-      <h2 id="was-h" class="h2">Sieben Fragen. Drei Antworten.</h2>
-      <ol class="was__l">
-        <li><h3>Was dein Haus kostet.</h3><p>Als ehrliche Spanne für genau das Haus, das du dir zusammenstellst. Kein Lockpreis.</p></li>
-        <li><h3>Ob du es dir leisten kannst.</h3><p>Mit dem, was du hast, und dem, was im Monat geht. Und wenn etwas fehlt: was du ändern kannst.</p></li>
-        <li><h3>Wann du einziehst.</h3><p>Vom ersten Gespräch bis zum Schlüssel, mit Monat und Jahr.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="echt" aria-labelledby="echt-h">
-    <figure class="echt__f"><img src="assets/img/projekte/liv-weitblick.jpg" alt="Gebautes GRIFFNER Haus mit Weitblick im Donautal am Abend, davor der Pool" loading="lazy" decoding="async" width="2400" height="1601"><figcaption>Haus mit Weitblick, Donautal</figcaption></figure>
-    <div class="w echt__in">
-      <h2 id="echt-h" class="h2">Das hier ist kein Rendering.</h2>
-      <dl class="echt__z">
-        <div><dt>75+</dt><dd>Jahre Erfahrung mit Häusern aus Holz</dd></div>
-        <div><dt>14</dt><dd>Tage deiner Zeit. Um den Rest kümmern wir uns.</dd></div>
-        <div><dt>4 ×</dt><dd>MARKET-Testsieger 2026</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <section class="faq" aria-labelledby="faq-h">
-    <div class="w faq__in">
-      <h2 id="faq-h" class="h2">Bevor du fragst.</h2>
-      <div class="faq__l">
-        <details><summary>Ist das schon ein Angebot?</summary><p>Nein. Du bekommst eine Spanne, mit der du planen kannst. Den genauen Preis gibt es, sobald wir dein Grundstück und deine Wünsche kennen.</p></details>
-        <details><summary>Brauche ich schon ein Grundstück?</summary><p>Nein. Viele fangen ohne an. Der Preis für das Grundstück ist in der Schätzung nicht dabei.</p></details>
-        <details><summary>Ruft mich dann jemand an?</summary><p>Nur, wenn du es willst. Das kreuzt du am Ende selbst an.</p></details>
-        <details><summary>Was passiert mit meinen Angaben?</summary><p>Wir verwenden sie für deine Schätzung und, wenn du möchtest, für ein Gespräch. Mehr dazu im <a href="https://griffner.com/privacy">Datenschutz</a>.</p></details>
-      </div>
-    </div>
-  </section>
-
-  <section class="noch" aria-labelledby="noch-h">
-    <div class="w"><h2 id="noch-h" class="noch__h">Und, was glaubst du?</h2></div>
-    <div class="ant" role="group" aria-label="Deine Antwort">
-      <button type="button" data-glaube="ja">Ja.</button>
-      <button type="button" data-glaube="nein">Nein.</button>
-      <button type="button" data-glaube="offen">Keine Ahnung.</button>
-    </div>
-  </section>
-</main>
-
-<!-- Die sieben Fragen und der Kontakt: ein Bildschirm je Schritt -->
-<section class="q" data-fragen hidden aria-label="Deine Schätzung">
-  <header class="q__kopf">
-    <a class="q__wm" href="https://griffner.com/" aria-label="GRIFFNER Startseite"><span class="wm" aria-hidden="true"></span></a>
-    <p class="q__nr" data-nr aria-live="polite"></p>
-    <button type="button" class="q__zu" data-zu aria-label="Schließen und zurück zum Anfang"><span aria-hidden="true">×</span></button>
-    <div class="q__bar" aria-hidden="true"><i data-bar></i></div>
-  </header>
-  <div class="q__in">
-    <aside class="q__bild" aria-hidden="true">
-      <img data-bild-a alt=""><img data-bild-b alt="">
-      <div class="q__dein"><p class="q__cap" data-cap></p><ul data-liste></ul><p class="q__preis"><span>Dein Preis</span><b>€ ••• •••</b></p></div>
-    </aside>
-    <form class="q__s" data-schritt novalidate></form>
-  </div>
-</section>
-
-<!-- Die Antwort -->
-<section class="a" data-antwort hidden aria-label="Deine Antwort"></section>
-
-<footer class="fu">
-  <div class="w fu__in"><span class="wm" role="img" aria-label="GRIFFNER"></span><p>Griffnerhaus GmbH, Gewerbestraße 3, 9112 Griffen</p><p class="fu__l"><a href="https://griffner.com/imprint">Impressum</a><a href="https://griffner.com/privacy">Datenschutz</a></p></div>
-</footer>
-
-<!-- Beispielpreise: nur im Entwurf -->
-<dialog class="pd" data-pd aria-labelledby="pd-h">
-  <form method="dialog" data-pd-form>
-    <h2 id="pd-h">Beispielpreise</h2>
-    <p>Das sind Platzhalter, keine GRIFFNER Preise. Neue Zahl eintragen, die Seite rechnet sofort damit. Gespeichert nur in diesem Browser.</p>
-    <div data-pd-felder></div>
-    <div class="pd__b"><button type="button" data-pd-reset>Zurücksetzen</button><button value="ok" class="kn kn--s">Fertig</button></div>
-  </form>
-</dialog>
-
-<script type="module" src="js/haus-2027.js"></script>
+<dialog class="pd" data-pd aria-labelledby="pd-h"><form method="dialog" data-pd-form>
+  <h2 id="pd-h">Beispielpreise</h2><p>Platzhalter, keine GRIFFNER Preise. Neue Zahl eintragen, die Seite rechnet sofort damit.</p>
+  <div data-pd-felder></div>
+  <p class="pd__b"><button type="button" class="lk" data-pd-reset>Zurücksetzen</button><button value="ok" class="kn">Fertig</button></p>
+</form></dialog>
+<script type="module" src="js/haus-2027.js?v=3"></script>
 </body>
 </html>
