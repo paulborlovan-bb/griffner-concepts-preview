@@ -7,34 +7,37 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <title>Can you afford a house in 2027? / GRIFFNER (Entwurf)</title>
-<meta name="description" content="Vier Fragen, eine Minute: was dein Haus kostet und ob du es dir 2027 leisten kannst.">
+<meta name="description" content="Fünf Fragen zu deinem Haus. Danach bekommst du deine Schätzung und den GRIFFNER Katalog per E-Mail.">
 <link rel="stylesheet" href="ds/fonts.css">
 <link rel="stylesheet" href="ds/colors.css">
 <link rel="stylesheet" href="ds/typography.css">
 <link rel="stylesheet" href="ds/layout.css">
 <link rel="stylesheet" href="ds/base.css">
-<link rel="stylesheet" href="css/haus-2027.css?v=3">
+<link rel="stylesheet" href="css/haus-2027.css?v=12">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
-<!-- Landingpage „Can you afford a house in 2027?“ (Idee Hannes), Fassung 2 (2026-12-15, Paul: viel einfacher, GRIFFNER Stil, nur Schwarz).
-     Ein Bildschirm je Schritt: Frage → 4 Fragen → Kontakt → Antwort. Alles in js/haus-2027.js.
+<!-- Landingpage „Can you afford a house in 2027?“ (Idee Hannes), Fassung 3 (2026-12-16, Paul: die Frage ist nur Überschrift, keine Geldfragen,
+     fünf schöne Fragen zum Haus, grafisch mit Animation, dann E-Mail und Schätzung mit Katalog).
+     Ein gezeichnetes Haus (js/haus-2027-3d.js) begleitet alle Schritte, Texte und Preise in js/haus-2027.js.
      ALLE PREISE SIND BEISPIELE. Es wird nichts gesendet. Die Zeile ganz unten (data-dr) gehört nicht zur Seite.
-     Fassung 1 liegt in haus-2027-v1.html. -->
-<body>
+     Fassung 1 und 2 liegen in haus-2027-v1.html und haus-2027-v2.html. -->
+<body data-n="0">
+<div class="szene" data-szene aria-hidden="true"></div>
 <header class="kopf">
   <a class="logo" href="https://griffner.com/" aria-label="GRIFFNER Startseite"><i></i><span class="wm"></span></a>
   <button type="button" class="zur" data-zur hidden>Zurück</button>
-  <p class="nr" data-nr aria-live="polite"></p>
+  <p class="nr" data-nr></p>
 </header>
 <main data-buehne></main>
 <footer class="fuss"><span>Griffen / AT / 46.70 N / 14.73 E</span><span><a href="https://griffner.com/imprint">Impressum</a><a href="https://griffner.com/privacy">Datenschutz</a></span></footer>
 
-<div class="dr" data-dr><span>Nur im Entwurf:</span><button type="button" data-h="en">EN</button><button type="button" data-h="de">DE</button><button type="button" data-h="at">AT</button><button type="button" data-sprung="ja">Antwort „Ja“</button><button type="button" data-sprung="fast">Antwort „Fast“</button><button type="button" data-preise>Beispielpreise</button></div>
+<div class="dr" data-dr><span>Nur im Entwurf:</span><button type="button" data-h="en">EN</button><button type="button" data-h="de">DE</button><button type="button" data-h="at">AT</button><button type="button" data-sprung="6">Kontakt</button><button type="button" data-sprung="7">Schätzung</button><button type="button" data-preise>Beispielpreise</button></div>
 
 <dialog class="pd" data-pd aria-labelledby="pd-h"><form method="dialog" data-pd-form>
   <h2 id="pd-h">Beispielpreise</h2><p>Platzhalter, keine GRIFFNER Preise. Neue Zahl eintragen, die Seite rechnet sofort damit.</p>
   <div data-pd-felder></div>
   <p class="pd__b"><button type="button" class="lk" data-pd-reset>Zurücksetzen</button><button value="ok" class="kn">Fertig</button></p>
 </form></dialog>
-<script type="module" src="js/haus-2027.js?v=3"></script>
+<script type="module" src="js/haus-2027.js?v=12"></script>
 </body>
 </html>

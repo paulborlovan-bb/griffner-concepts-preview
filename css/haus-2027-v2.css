@@ -1,0 +1,147 @@
+/* „Can you afford a house in 2027?“, Fassung 2: nur Schwarz, weiße Schrift, feine Linien. Gelb nur dort, wo es etwas bedeutet:
+   das Feld im Logo, der Regler, die Antwort. Aufbau wie das Menü und die Textseiten von griffner.com. */
+:root{--m:clamp(20px,5.5vw,96px);--g:var(--griffner-gelb);--l:rgba(255,255,255,.3);--s:#bdbdbd;--e:cubic-bezier(.22,1,.36,1)}
+html{background:#000;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;background:#000;color:#fff;font-family:var(--font-text);font-size:17px;line-height:1.5}
+:where(p,h1,h2,ul,dl,dd,figure){margin:0;padding:0}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;border-radius:0;cursor:pointer;text-align:left}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--g);outline-offset:6px}
+h1,h2{font-family:var(--font-display);font-weight:300;text-transform:uppercase;font-feature-settings:'liga' 0;text-wrap:balance;outline:none}
+
+/* Kopf und Fuß */
+.kopf{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;padding:18px var(--m) 0;min-height:76px}
+.logo{grid-column:2;grid-row:1;display:grid;gap:7px;width:72px}
+.logo i{height:46px;background:var(--g)}
+.wm{display:block;width:72px;aspect-ratio:1000 / 127.11;background:#fff;-webkit-mask:url(../assets/img/wortmarke.svg) center / contain no-repeat;mask:url(../assets/img/wortmarke.svg) center / contain no-repeat}
+.zur{grid-column:1;grid-row:1;justify-self:start;padding:10px 0;font-size:16px}
+.nr{grid-column:3;grid-row:1;justify-self:end;padding:10px 0;font-size:16px;font-variant-numeric:tabular-nums}
+.fuss{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 28px;padding:20px var(--m) 22px;font-size:14px;color:var(--s)}
+.fuss a{margin-left:24px;text-decoration:none}
+.fuss a:hover,.zur:hover{color:#fff;text-decoration:underline;text-underline-offset:.3em}
+
+main{display:grid;padding:clamp(36px,7vh,90px) var(--m) clamp(28px,5vh,64px)}
+main > *{animation:auf 700ms var(--e) both}
+@keyframes auf{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* 1 Die Frage */
+.start{display:grid;align-content:space-between;gap:clamp(48px,9vh,120px)}
+.start h1{font-size:clamp(46px,min(9.4vw,18vh),190px);line-height:.94;max-width:10.4em}
+.start p{margin-top:clamp(18px,3vh,32px);font-size:clamp(18px,1.5vw,26px);color:var(--s)}
+.nb{white-space:nowrap}
+.ant{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:clamp(16px,2.4vw,44px)}
+.ant button,.li button{border-top:1px solid var(--l);font-family:var(--font-display);font-weight:300;transition:border-color 300ms var(--e),color 300ms var(--e)}
+.ant button{padding:22px 0 10px;font-size:clamp(32px,3.9vw,76px);line-height:1;text-transform:uppercase;white-space:nowrap}
+.ant span,.li b{display:inline-block;font-weight:300;transition:transform 500ms var(--e)}
+@media (hover:hover){.ant button:hover,.li button:hover{border-color:var(--g)}.ant button:hover span,.li button:hover b{transform:translateX(12px)}}
+
+/* 2 Die Fragen: links die Frage, rechts die Antworten */
+.frage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px clamp(40px,6vw,120px);align-content:center}
+.frage h2,.ko h2{font-size:clamp(36px,4.6vw,88px);line-height:1}
+.li button{display:block;width:100%;padding:24px 0 26px}
+.li button:last-child{border-bottom:1px solid var(--l)}
+.li b{font-size:clamp(26px,2.5vw,46px);line-height:1.1}
+.li small{display:block;margin-top:6px;font-family:var(--font-text);font-weight:400;font-size:17px;line-height:1.45;color:var(--s)}
+.frage--h{grid-template-columns:minmax(0,1fr);gap:clamp(28px,5vh,56px)}
+.hs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.2vw,20px)}
+.hs button{display:grid;gap:14px}
+.hs div{overflow:hidden;height:min(41vh,30vw)}
+.hs img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1200ms var(--e)}
+.hs p{display:flex;align-items:baseline;gap:12px;color:var(--s)}
+.hs b{font-family:var(--font-display);font-weight:300;font-size:clamp(24px,2.1vw,38px);line-height:1;text-transform:uppercase;color:#fff}
+@media (hover:hover){.hs button:hover img{transform:scale(1.04)}}
+.lk{padding:10px 0;font-size:17px;text-decoration:underline;text-underline-offset:.32em;text-decoration-thickness:1px}
+.frage--h .lk{justify-self:start}
+
+/* Regler */
+.rg{display:grid;gap:6px}
+.rg + .rg{margin-top:38px}
+.rg p{display:flex;justify-content:space-between;align-items:baseline;gap:20px;font-size:18px}
+.rg output{font-family:var(--font-display);font-weight:300;font-size:clamp(34px,3.6vw,64px);line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:1px;background:rgba(255,255,255,.6)}
+input[type=range]::-moz-range-track{height:1px;background:rgba(255,255,255,.6)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:24px;margin-top:-12px;background:var(--g);border:0;border-radius:0}
+input[type=range]::-moz-range-thumb{width:30px;height:24px;background:var(--g);border:0;border-radius:0}
+.wei{display:flex;flex-wrap:wrap;align-items:center;gap:14px 34px;margin-top:44px}
+.kn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:12px 34px;box-sizing:border-box;border:1px solid #fff;font-size:17px;font-weight:500;transition:background-color 250ms var(--e),color 250ms var(--e)}
+@media (hover:hover){.kn:hover{background:#fff;color:#000}}
+.kn:active{background:#fff;color:#000}
+
+/* 3 Kontakt */
+.ko{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px clamp(40px,6vw,120px);align-content:center}
+.ko__t{margin-top:22px;color:var(--s);font-size:18px;max-width:24em}
+.fe{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px clamp(20px,2.4vw,44px)}
+.fe label{display:grid;gap:2px;font-size:15px;color:var(--s);align-content:start}
+.fe input{width:100%;box-sizing:border-box;height:50px;padding:0;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.6);border-radius:0;color:#fff;font-family:var(--font-display);font-weight:300;font-size:26px}
+.fe input:focus{outline:none;border-bottom-color:var(--g);box-shadow:inset 0 -1px 0 var(--g)}
+.fe em{font-style:normal;color:#fff;font-size:15px;line-height:1.4;margin-top:6px}
+.fe em:empty{display:none}
+.ja{display:flex;gap:14px;align-items:flex-start;margin-top:32px;font-size:17px;line-height:1.4;cursor:pointer}
+.ja input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--g)}
+.kl{font-size:15px;color:var(--s)}
+
+/* 4 Die Antwort */
+.an{display:grid;gap:clamp(40px,7vh,84px);align-content:center}
+.an__1{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px clamp(40px,6vw,120px);align-items:end}
+.an h1{font-size:clamp(88px,min(21vw,40vh),400px);line-height:.8;color:var(--g);margin-left:-.04em}
+.an h1[data-l]{font-size:clamp(64px,min(12.4vw,30vh),240px);line-height:.86}
+.an__s{margin-top:clamp(22px,4vh,44px);font-family:var(--font-display);font-weight:300;font-size:clamp(23px,2.1vw,38px);line-height:1.2;max-width:21em;text-wrap:balance}
+.an__1 img{display:block;width:100%;height:min(44vh,34vw);object-fit:cover}
+.an__2{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px clamp(40px,6vw,120px);align-items:end;border-top:1px solid var(--l);padding-top:26px}
+.an__2 .rg output{font-size:clamp(28px,2.4vw,42px)}
+.pr{color:var(--s)}
+.pr b{display:block;margin-top:8px;font-family:var(--font-display);font-weight:300;font-size:clamp(26px,3.9vw,76px);line-height:1.05;color:#fff;font-variant-numeric:tabular-nums}
+.pr b span{white-space:nowrap}
+.an__3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(24px,4vw,80px);color:var(--s)}
+.an__3 b{display:block;font-weight:500;color:#fff;margin-bottom:4px}
+.an__4{display:flex;flex-wrap:wrap;align-items:center;gap:16px 34px}
+.an__4 form{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end}
+.an__4 .fe{display:block;width:min(340px,100%)}
+.dank{font-family:var(--font-display);font-weight:300;font-size:26px}
+
+/* Nur im Entwurf */
+.dr{display:flex;flex-wrap:wrap;gap:0 20px;padding:8px var(--m) 14px;font-size:13px;color:#8f8f8f;grid-row:4}
+.dr span,.dr button{padding:8px 0}
+.dr button:hover,.dr [aria-pressed=true]{color:#fff;text-decoration:underline;text-underline-offset:.35em}
+.pd{width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px);box-sizing:border-box;padding:28px;border:1px solid var(--l);background:#000;color:#fff;font-size:16px;line-height:1.45;overflow:auto}
+.pd::backdrop{background:rgba(0,0,0,.75)}
+.pd h2{font-size:34px;line-height:1}
+.pd p{margin-top:12px;color:var(--s)}
+.pd label{display:grid;grid-template-columns:minmax(0,1fr) 110px 44px;gap:12px;align-items:center;border-bottom:1px solid var(--l)}
+.pd label:first-child{margin-top:18px}
+.pd input{height:46px;width:100%;box-sizing:border-box;padding:0;border:0;background:none;color:#fff;font:inherit;text-align:right}
+.pd .pd__b{display:flex;justify-content:space-between;align-items:center;margin-top:22px;color:#fff}
+
+@media (max-width:809px){
+  .kopf{padding-top:14px}
+  main{padding-top:30px;padding-bottom:26px}
+  .start{gap:40px}
+  .start h1{font-size:clamp(44px,min(14.6vw,10.4vh),96px)}
+  .ant{grid-template-columns:minmax(0,1fr);gap:0}
+  .ant button{padding:19px 0 17px;font-size:34px}
+  .ant button:last-child{border-bottom:1px solid var(--l)}
+  .frage,.ko{grid-template-columns:minmax(0,1fr);gap:30px;align-content:start}
+  .frage h2,.ko h2{font-size:clamp(36px,10.4vw,60px)}
+  .li button{padding:19px 0 20px}
+  .hs{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 10px}
+  .hs div{height:min(19vh,44vw)}
+  .hs button{gap:10px}
+  .hs p{font-size:15px}
+  .wei{margin-top:34px}
+  .wei .kn{flex:1 1 100%}
+  .ko__t{margin-top:14px}
+  .fe{gap:20px 16px}
+  .fe .br{grid-column:1 / -1}
+  .ja{margin-top:24px}
+  .an{align-content:start;gap:34px}
+  .an__1,.an__2,.an__3{grid-template-columns:minmax(0,1fr)}
+  .an h1{font-size:clamp(110px,38vw,220px)}
+  .an h1[data-l]{font-size:clamp(60px,21.5vw,130px)}
+  .an__1 img{height:30vh}
+  .pr b{font-size:clamp(24px,7.2vw,52px)}
+  .an__4 .kn{flex:1 1 100%}
+  .fuss a:first-child{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
