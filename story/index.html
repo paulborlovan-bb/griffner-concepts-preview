@@ -81,6 +81,8 @@ figcaption b{display:block;font:500 max(11px,calc(var(--u)*.86))/1.3 T,Figtree,s
 #liste .hh{font:200 calc(var(--u)*2.3)/1.15 D,Figtree,sans-serif;text-transform:uppercase;word-spacing:.08em;max-width:30em}
 #liste .de{margin-top:.6em;font-size:max(14px,calc(var(--u)*1.15));color:var(--k)}
 #liste .ht{margin-top:.35em;font-size:max(14px,calc(var(--u)*1.15));max-width:40em;color:#e6e6e6}
+#liste .wu{margin-top:.8em;font-size:max(14px,calc(var(--u)*1.15));max-width:40em;color:#fff}
+#liste .wu span{display:block;font:500 max(10px,calc(var(--u)*.78))/1.4 T,Figtree,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#aaa;margin-bottom:.3em}
 #ende{position:relative;z-index:2;display:flex;align-items:flex-end;gap:calc(var(--u)*3);margin:calc(var(--abst)*.8) var(--g) 0;padding-bottom:calc(var(--v)*.32)}
 #ende img{display:block}
 #ende .lo{width:calc(var(--u)*5.2)}
@@ -116,7 +118,7 @@ figcaption{font-size:min(3.9vw,16px)}
 #liste li{display:block}
 #liste .nr{display:block;margin-bottom:.5em}
 #liste .hh{font-size:min(5.6vw,calc(var(--v)*.032))}
-#liste .de,#liste .ht{font-size:min(3.9vw,16px)}
+#liste .de,#liste .ht,#liste .wu{font-size:min(3.9vw,16px)}
 #ende .lo{width:min(15vw,64px)}#ende .cm{width:min(38vw,160px)}
 #voll{display:none}
 }
@@ -202,8 +204,8 @@ figcaption{font-size:min(3.9vw,16px)}
 </section>
 
 <section class="blk ank zeige" data-art="text" id="hooks">
-  <p class="kl">Stories to tell</p>
-  <h2 class="gr3"><span class="l"><i>Five ways to start.</i></span></h2>
+  <p class="kl">What comes next</p>
+  <h2 class="gr3"><span class="l"><i>Five stories to tell.</i></span></h2>
   <ol id="liste"></ol>
 </section>
 
@@ -219,12 +221,22 @@ const root = document.documentElement, NS = 'http://www.w3.org/2000/svg';
 
 /* ---------- five ways to start ---------- */
 const HOOKS = [
-  { art: 'Short film', h: 'What does a house sound like when it doesn’t yodel?', de: 'Wie klingt ein Haus, das nicht jodelt?', t: 'The cabin from our archive turns into the Floating House, in one move. The scene you saw at the start.' },
-  { art: 'Series', h: '10,000 houses. Not one of them twice.', de: 'Über 10.000 Häuser. Keines zweimal.', t: 'One house per post: who lives there, where it stands and what made it theirs.' },
-  { art: 'House story', h: 'One pencil sketch. Almost two years. Then 14 days.', de: 'Eine Bleistiftskizze. Fast zwei Jahre. Dann 14 Tage.', t: 'The House by the Forest in three pictures: the sketch, the planning, the day it stood there.' },
-  { art: 'Portrait', h: 'Daniel drew houses for others for eight years. The next one was for Daniel.', de: 'Acht Jahre lang hat Daniel Häuser für andere gezeichnet. Das nächste war für Daniel.', t: 'One of our own people builds with us. From the drawing to the building site to the front door.' },
-  { art: 'Question', h: 'Who decided that a house has to look like this?', de: 'Wer hat eigentlich beschlossen, dass ein Haus so aussehen muss?', t: 'Each episode takes one habit of house building and shows what we do instead.' }];
-$('#liste').innerHTML = HOOKS.map((x, i) => `<li><span class="nr">0${i + 1} / ${x.art}</span><div><p class="hh">${x.h}</p><p class="de">${x.de}</p><p class="ht">${x.t}</p></div></li>`).join('');
+  { art: 'Origin film', h: 'The wood stayed. The cabin went.', de: 'Das Holz blieb. Die Hütte ging.',
+    t: 'One minute, one shot. The log house from our archive becomes a line drawing, the ornaments fall away and it lands as the Floating House. One sentence carries it: Ari Griffner’s „Ein Einfamilienhaus, das nicht jodelt“.',
+    w: 'Where it all began: a carpenter who built for the people living inside, and let the picture of a timber house go.' },
+  { art: 'Series', h: 'Every house begins with a sentence.', de: 'Jedes Haus beginnt mit einem Satz.',
+    t: 'Each episode opens with the first sentence the owners said to us, in their own handwriting. For example: „Wir wollen vom Bett aus den See sehen.“ Then the house shows how it answered that sentence, room by room.',
+    w: 'Individuality starts with listening. The sentence belongs to them, and the house proves we heard it.' },
+  { art: 'Signature', h: 'Who drew the first line?', de: 'Wer hat die erste Linie gezogen?',
+    t: 'Every film starts the way this page does: one line draws itself and becomes a plan, then a house, then people at the door. At the end we show whose hand it was. Sometimes Matteo Thun or Studio F. A. Porsche, sometimes our own planners, sometimes an owner with a pencil.',
+    w: 'Architecture means someone thought about you before drawing. The line becomes our signature on every channel.' },
+  { art: 'Long story', h: 'Built for a life that hasn’t happened yet.', de: 'Für das Leben, das noch kommt.',
+    t: 'The House at Grundlsee is a holiday home today. It was planned to become the family home, and later the home its owners stay in. We tell it as one story over the years and come back to the same rooms as their life changes.',
+    w: 'A house is planned for the people its owners are still going to become.' },
+  { art: 'Inside the wall', h: 'You will never see what carries your house.', de: 'Was dein Haus trägt, siehst du nie.',
+    t: 'Before a wall is closed, we open it: what is inside, who in Griffen made it and why it is measured to the millimetre. Told by the people in our workshop, shown at work.',
+    w: 'Freedom needs a system that carries it. This is where we show the system.' }];
+$('#liste').innerHTML = HOOKS.map((x, i) => `<li><span class="nr">0${i + 1} / ${x.art}</span><div><p class="hh">${x.h}</p><p class="de">${x.de}</p><p class="ht">${x.t}</p><p class="wu"><span>What it says</span>${x.w}</p></div></li>`).join('');
 
 /* ---------- measuring: where the line goes ---------- */
 let W = innerWidth, H = innerHeight, hoch = false, maxS = 0, teile = [], zeig = [], start = { x: 0, y: 0 }, bTop = 0, bH = 1;
