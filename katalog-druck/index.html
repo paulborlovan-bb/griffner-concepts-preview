@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Print catalogue versions</title>
+<meta name="claude:search" content="Ten draft versions of the GRIFFNER print catalogue 2026, A4 landscape on black, to flip through as printed spreads. Each version has a short English explanation, a bar showing how many pages go to each chapter, and a gallery of its spreads that opens large on click. A side-by-side lookbook for picking one print layout.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b0b0b;--ink:#f2f0ea;--mut:#9b988f;--line:#2a2a28;--card:#141413;--y:#FFB200}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.55 Jost,"Futura","Avenir Next",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-weight:300;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,52px);text-transform:uppercase;letter-spacing:-.01em}
+h2{font-size:clamp(28px,3.6vw,40px);text-transform:uppercase}
+h3{font-size:20px;font-weight:400}
+p{margin:0}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+.mut{color:var(--mut)}
+.y{color:var(--y)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px max(5vw,16px);border-bottom:1px solid var(--line);font-size:14px}
+.top b{font-weight:500;letter-spacing:.18em}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p{margin-top:20px;max-width:62ch}
+.facts{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:28px}
+.facts div{border-top:1px solid var(--line);padding-top:10px}
+.facts b{display:block;font-weight:300;font-size:30px;color:var(--y);line-height:1.1}
+.facts span{font-size:14px;color:var(--mut)}
+.shot{border:1px solid var(--line);cursor:zoom-in}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.glance{display:grid;gap:6px;margin-top:24px}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 7.5em;gap:16px;align-items:center;text-decoration:none;padding:8px 0;border-bottom:1px solid var(--line)}
+.row:hover .nm{color:var(--y)}
+.row:focus-visible{outline:2px solid var(--y);outline-offset:4px}
+.nm{font-size:17px}
+.nm i{font-style:normal;color:var(--y);margin-right:.5em}
+.bar{height:14px;background:transparent;display:flex}
+.bar s{display:block;height:100%;text-decoration:none}
+.bar .c{background:var(--y)}
+.bar .o{background:#4a4843}
+.num{font-size:14px;color:var(--mut);text-align:right}
+.key{display:flex;gap:20px;font-size:14px;color:var(--mut);margin-top:14px}
+.key i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+@media(max-width:640px){.row{grid-template-columns:minmax(0,1fr) 5.5em}.row .bar{grid-column:1/-1;order:3}}
+.looks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:24px}
+.looks figcaption{margin-top:12px;font-size:16px}
+@media(max-width:760px){.looks{grid-template-columns:minmax(0,1fr)}}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:12px max(5vw,16px);border-block:1px solid var(--line);background:var(--bg)}
+nav.scroll a{flex:none;text-decoration:none;font-size:15px;padding:8px 12px;border:1px solid var(--line);min-height:44px;display:flex;align-items:center}
+nav.scroll a:hover,nav.scroll a:focus-visible{border-color:var(--y);outline:none}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.ver{border-top:1px solid var(--line)}
+.vh{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 28px;align-items:start}
+.vn{font-size:clamp(64px,9vw,120px);line-height:.8;color:var(--y);font-weight:300}
+.vh p{max-width:70ch;margin-top:14px}
+.meta{font-size:14px;color:var(--mut);margin-top:10px}
+.chap{display:flex;height:30px;margin-top:22px;gap:2px}
+.chap s{text-decoration:none;display:flex;align-items:center;padding-inline:6px;font-size:13px;white-space:nowrap;overflow:hidden;background:#262624;color:var(--mut)}
+.chap s.c{background:var(--y);color:#0b0b0b}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:24px;padding-bottom:6px;scrollbar-color:#3a3a37 transparent}
+.rail:focus-visible{outline:2px solid var(--y);outline-offset:4px}
+.rail figure{flex:0 0 100%;margin:0;scroll-snap-align:start}
+.sp{aspect-ratio:2880/1018;background:#161616;display:flex;cursor:zoom-in;border:1px solid var(--line)}
+.sp img{width:100%;height:100%;object-fit:contain}
+.sp.r{justify-content:flex-end}.sp.l{justify-content:flex-start}
+.sp.r img,.sp.l img{width:50%}
+.ctl{display:flex;align-items:center;gap:12px;margin-top:12px;font-size:15px}
+.ctl .cap{flex:1;color:var(--mut)}
+button{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);min-width:44px;min-height:44px;cursor:pointer;padding:0 14px}
+button:hover,button:focus-visible{border-color:var(--y);outline:none}
+button:disabled{opacity:.35;cursor:default}
+.next ul{margin:18px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.next li{border-top:1px solid var(--y);padding-top:12px}
+@media(max-width:760px){.next ul{grid-template-columns:minmax(0,1fr)}}
+#lb{position:fixed;inset:0;background:#000;z-index:20;display:none;flex-direction:column;align-items:center;justify-content:center;padding:16px;gap:12px}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:calc(100% - 80px);object-fit:contain}
+#lb .ctl{width:min(100%,1600px);margin:0}
+@media(prefers-reduced-motion:no-preference){.rail{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<div class="top"><b>GRIFFNER</b><span class="mut">Print catalogue 2026 · drafts, 20 December 2026</span></div>
+
+<header class="band"><div class="in hero">
+  <div>
+    <h1>Ten print versions of the catalogue</h1>
+    <p>Hannes liked the looks 01 Magazin and 02 Kante most and asked to keep as much of the Concepts chapter as possible. These ten versions build on those two looks: five short ones and five long ones. All are A4 landscape on black, shown as printed spreads: page 1 alone on the right, the back page alone on the left. Every sentence comes from the online catalogue V2, and nothing is animated.</p>
+    <div class="facts">
+      <div><b>10</b><span>versions to compare</span></div>
+      <div><b>20–40</b><span>pages each</span></div>
+      <div><b>12–23</b><span>pages of Concepts</span></div>
+    </div>
+  </div>
+  <img class="shot" id="hero" src="img/v9-06.webp" alt="Version 9, pages 10 and 11: the four houses Bold, Calm, Light and Free across one spread" data-v="9" data-i="5">
+</div></header>
+
+<section class="band" id="glance-band"><div class="in">
+  <h2>At a glance</h2>
+  <p class="mut" style="margin-top:10px">Length of each version, with the Concepts pages in yellow. Click a row to open it.</p>
+  <div class="glance" id="glance"></div>
+  <div class="key"><span><i style="background:var(--y)"></i>Concepts</span><span><i style="background:#4a4843"></i>All other chapters</span></div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>Two looks</h2>
+  <div class="looks">
+    <figure style="margin:0"><img class="shot" src="img/v1-05.webp" alt="Magazin look: Bold idea and plan" data-v="1" data-i="4"><figcaption><span class="y">Magazin</span> (versions 1, 3, 6, 8): a framed page with a header line, large chapter titles, page numbers and figures in thin yellow.</figcaption></figure>
+    <figure style="margin:0"><img class="shot" src="img/v2-05.webp" alt="Kante look: Bold idea and plan" data-v="2" data-i="4"><figcaption><span class="y">Kante</span> (versions 2, 4, 7, 9): one large word at the outer edge of each page, cut by the paper edge. Versions 5 and 10 combine both.</figcaption></figure>
+  </div>
+</div></section>
+
+<nav class="scroll" id="nav" aria-label="Versions"></nav>
+<main id="vers"></main>
+
+<section class="band next"><div class="in">
+  <h2>Next steps</h2>
+  <ul>
+    <li><h3>Pick one</h3><p class="mut" style="margin-top:8px">One version, or one look with the page list of another.</p></li>
+    <li><h3>OK the edge words</h3><p class="mut" style="margin-top:8px">A few short words at the page edge are new in versions 7, 9 and 10, such as Budget, Hülle, Rahmen and Still.</p></li>
+    <li><h3>Prepare for print</h3><p class="mut" style="margin-top:8px">Then a print PDF with bleed, and a check of the Ofelia font licence.</p></li>
+  </ul>
+</div></section>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Spread">
+  <img id="lbi" alt="">
+  <div class="ctl"><button id="lbp" aria-label="Previous spread">←</button><span class="cap" id="lbc"></span><button id="lbn" aria-label="Next spread">→</button><button id="lbx" aria-label="Close">Close</button></div>
+</div>
+
+<script>const V=[{"nr": 1, "name": "Magazin kurz", "pages": 20, "basis": "01 Magazin", "kap": ["Cover", "Foreword", "About", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Projects", "Investment / Services", "Journey", "Visit", "Contact"], "cnt": {"Cover": 1, "Foreword": 1, "About": 1, "Concepts": 12, "Projects": 1, "Investment": 1, "Journey": 1, "Visit": 1, "Contact": 1}, "look": "Magazin", "text": "The shortest. The Magazin look of 01: a framed page with a header line, page numbers and figures in thin yellow, calm columns. Each house gets one spread, its idea on the left and its floor plan on the right. Every other chapter fits on one page."}, {"nr": 2, "name": "Kante", "pages": 24, "basis": "02 Kante", "kap": ["Cover", "Foreword", "About", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Projects", "Projects", "Investment / Services", "Journey", "Visit", "Contact"], "cnt": {"Cover": 1, "Foreword": 1, "About": 1, "Concepts": 15, "Projects": 2, "Investment": 1, "Journey": 1, "Visit": 1, "Contact": 1}, "look": "Kante", "text": "The Kante look of 02: one large word at the outer edge of every page, cut by the paper edge. Concepts grows to 15 pages and adds the alternative plans of Bold and Calm and the closing page. Projects get two pages."}, {"nr": 3, "name": "Magazin", "pages": 28, "basis": "01 Magazin", "kap": ["Cover", "Foreword", "Contents", "About", "About", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Projects", "Projects", "Investment / Services", "Investment / Services", "Journey", "Journey", "Visit", "Visit", "Contact"], "cnt": {"Cover": 1, "Foreword": 1, "Contents": 1, "About": 2, "Concepts": 14, "Projects": 2, "Investment": 2, "Journey": 2, "Visit": 2, "Contact": 1}, "look": "Magazin", "text": "The Magazin look with a contents page and two pages for every chapter, so About, Investment / Services, Journey and Visit each get a full spread. Concepts has 14 pages including the variants."}, {"nr": 4, "name": "Kante komplett", "pages": 32, "basis": "02 Kante", "kap": ["Cover", "Foreword", "Contents", "About", "About", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Projects", "Projects", "Investment / Services", "Journey", "Visit", "Contact"], "cnt": {"Cover": 1, "Foreword": 1, "Contents": 1, "About": 2, "Concepts": 21, "Projects": 2, "Investment": 1, "Journey": 1, "Visit": 1, "Contact": 1}, "look": "Kante", "text": "The Kante look with the house names on the page edge, like a thumb index. The complete Concepts chapter: 21 pages, each house over two spreads (idea | photos, floor plans | variants or upper floor)."}, {"nr": 5, "name": "Magazin und Kante", "pages": 28, "basis": "01 Magazin und 02 Kante", "kap": ["Cover", "Foreword", "About", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Projects", "Investment / Services", "Journey", "Contact"], "cnt": {"Cover": 1, "Foreword": 1, "About": 1, "Concepts": 21, "Projects": 1, "Investment": 1, "Journey": 1, "Contact": 1}, "look": "Magazin + Kante", "text": "The Magazin frame combined with the Kante edge word. The complete Concepts chapter (21 pages); every other chapter on one page, Visit on the back cover."}, {"nr": 6, "name": "Magazin Projekte", "pages": 40, "basis": "Fassung 1 Magazin kurz", "kap": ["Cover", "Foreword", "Contents", "About", "About", "About", "About", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Projects", "Projects", "Projects", "Projects", "Projects", "Projects", "Investment", "Services", "Journey", "Journey", "Visit", "Contact"], "cnt": {"Cover": 1, "Foreword": 1, "Contents": 1, "About": 4, "Concepts": 21, "Projects": 6, "Investment": 1, "Services": 1, "Journey": 2, "Visit": 1, "Contact": 1}, "look": "Magazin", "text": "The look of version 1 at 40 pages. The complete Concepts chapter, Hannes's new About with all six years, and Projects in depth: all eight houses with their facts, plus the Floating House."}, {"nr": 7, "name": "Kante Ausstattung", "pages": 40, "basis": "Fassung 2 Kante", "kap": ["Cover", "Foreword", "Contents", "About", "About", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Projects", "Projects", "Investment", "Investment", "Services", "Services", "Services", "Services", "Services", "Journey", "Journey", "Visit", "Visit", "Contact"], "cnt": {"Cover": 1, "Foreword": 1, "Contents": 1, "About": 2, "Concepts": 21, "Projects": 2, "Investment": 2, "Services": 5, "Journey": 2, "Visit": 2, "Contact": 1}, "look": "Kante", "text": "The look of version 2 at 40 pages. The complete Concepts chapter, then Investment and Services in depth: the price guide, the whole project, the GRIFFNER principle, everything included as standard, and the eight differences over three pages."}, {"nr": 8, "name": "Magazin Weg", "pages": 40, "basis": "Fassung 3 Magazin", "kap": ["Cover", "Foreword", "Contents", "About", "About", "About", "About", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Projects", "Projects", "Investment", "Services", "Services", "Journey", "Journey", "Journey", "Journey", "Visit", "Visit", "Contact"], "cnt": {"Cover": 1, "Foreword": 1, "Contents": 1, "About": 4, "Concepts": 21, "Projects": 2, "Investment": 1, "Services": 2, "Journey": 4, "Visit": 2, "Contact": 1}, "look": "Magazin", "text": "The look of version 3 at 40 pages. The complete Concepts chapter and the Journey in depth: the project manager page and the 14 days as one continuous spread, ending with day 15."}, {"nr": 9, "name": "Kante ganz", "pages": 40, "basis": "Fassung 4 Kante komplett", "kap": ["Cover", "Foreword", "Contents", "About", "About", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Projects", "Projects", "Projects", "Investment", "Investment", "Services", "Services", "Journey", "Journey", "Visit", "Visit", "Contact"], "cnt": {"Cover": 1, "Foreword": 1, "Contents": 1, "About": 2, "Concepts": 23, "Projects": 3, "Investment": 2, "Services": 2, "Journey": 2, "Visit": 2, "Contact": 1}, "look": "Kante", "text": "The look of version 4 at 40 pages. Concepts almost one to one with the online catalogue (23 pages): question and answer on their own pages, the four houses across one spread. Every other chapter gets two pages."}, {"nr": 10, "name": "Magazin und Kante Geschichte", "pages": 40, "basis": "Fassung 5 Magazin und Kante", "kap": ["Cover", "Foreword", "Contents", "About", "About", "About", "About", "About", "About", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Concepts", "Projects", "Projects", "Investment", "Services", "Journey", "Visit", "Visit", "Visit", "Visit", "Contact"], "cnt": {"Cover": 1, "Foreword": 1, "Contents": 1, "About": 6, "Concepts": 21, "Projects": 2, "Investment": 1, "Services": 1, "Journey": 1, "Visit": 4, "Contact": 1}, "look": "Magazin + Kante", "text": "The look of version 5 at 40 pages. The complete Concepts chapter, Hannes's About over six pages (all six years, the why questions, the invitation, Gregor) and Visit over four pages (still, warm, wide, the day in Griffen, the show houses)."}];</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const n2=n=>String(n).padStart(2,'0');
+const spreads=v=>{const n=v.pages,out=[{f:`img/v${v.nr}-01.webp`,c:'Page 1 · Cover',s:'r'}];
+  for(let k=1;k<n/2;k++){const a=2*k,b=a+1,ch=[...new Set([v.kap[a-1],v.kap[b-1]])].join(' | ');out.push({f:`img/v${v.nr}-${n2(k+1)}.webp`,c:`Pages ${a}–${b} · ${ch}`,s:''})}
+  out.push({f:`img/v${v.nr}-${n2(n/2+1)}.webp`,c:`Page ${n} · Back cover`,s:'l'});return out};
+V.forEach(v=>{v.sp=spreads(v);v.con=v.cnt.Concepts||0});
+// at a glance
+$('glance').innerHTML=V.map(v=>`<a class="row" href="#v${v.nr}"><span class="nm"><i>${v.nr}</i>${esc(v.name)}</span>
+  <span class="bar" style="width:${v.pages/40*100}%"><s class="c" style="width:${v.con/v.pages*100}%"></s><s class="o" style="flex:1"></s></span>
+  <span class="num">${v.con} of ${v.pages} pages</span></a>`).join('');
+$('nav').innerHTML=V.map(v=>`<a href="#v${v.nr}">${v.nr} ${esc(v.name)}</a>`).join('');
+// chapter strip: runs of the same chapter in page order
+const runs=v=>{const r=[];v.kap.forEach(k=>{const kk=k.split(' / ')[0];const l=r[r.length-1];if(l&&l.k===kk)l.n++;else r.push({k:kk,n:1})});return r};
+$('vers').innerHTML=V.map(v=>`<section class="band ver" id="v${v.nr}"><div class="in">
+  <div class="vh"><div class="vn">${v.nr}</div><div>
+    <h2>${esc(v.name)}</h2>
+    <div class="meta">${v.pages} pages · ${esc(v.look)} look · ${v.nr>5?'long version, built on '+esc(v.basis):'based on '+esc(v.basis)} · Concepts ${v.con} pages</div>
+    <p>${esc(v.text)}</p></div></div>
+  <div class="chap" aria-label="Pages by chapter">${runs(v).map(r=>`<s class="${r.k==='Concepts'?'c':''}" style="flex:${r.n}" title="${esc(r.k)}: ${r.n} ${r.n>1?'pages':'page'}">${r.n>2?esc(r.k):''}</s>`).join('')}</div>
+  <div class="rail" id="r${v.nr}" tabindex="0" aria-label="Spreads of version ${v.nr}">${v.sp.map((s,i)=>`<figure><div class="sp ${s.s}"><img src="${s.f}" alt="Version ${v.nr}, ${esc(s.c)}" loading="lazy" data-v="${v.nr}" data-i="${i}"></div></figure>`).join('')}</div>
+  <div class="ctl"><button data-r="${v.nr}" data-d="-1" aria-label="Previous spread">←</button><span class="cap" id="c${v.nr}"></span><button data-r="${v.nr}" data-d="1" aria-label="Next spread">→</button></div>
+</div></section>`).join('');
+// rails
+const cur=r=>{let b=0,d=1e9;[...r.children].forEach((f,i)=>{const x=Math.abs(f.offsetLeft-r.offsetLeft-r.scrollLeft);if(x<d){d=x;b=i}});return b};
+const at={};
+const cap=nr=>{const v=V.find(x=>x.nr===nr),i=at[nr];$('c'+nr).textContent=`${i+1} / ${v.sp.length} · ${v.sp[i].c}`;
+  const b=document.querySelectorAll(`button[data-r="${nr}"]`);b[0].disabled=i===0;b[1].disabled=i===v.sp.length-1};
+const go=(nr,i)=>{const r=$('r'+nr);i=Math.max(0,Math.min(i,r.children.length-1));at[nr]=i;cap(nr);r.scrollTo({left:r.children[i].offsetLeft-r.offsetLeft})};
+V.forEach(v=>{const r=$('r'+v.nr);at[v.nr]=0;cap(v.nr);let t;r.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{at[v.nr]=cur(r);cap(v.nr)},120)});
+  r.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(v.nr,at[v.nr]+(e.key==='ArrowRight'?1:-1))}})});
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-r]');if(b){const nr=+b.dataset.r;go(nr,at[nr]+ +b.dataset.d)}});
+// lightbox
+let lv=null,li=0;
+const show=()=>{const s=lv.sp[li];$('lbi').src=s.f;$('lbi').alt=`Version ${lv.nr}, ${s.c}`;$('lbc').textContent=`${lv.nr} ${lv.name} · ${li+1} / ${lv.sp.length} · ${s.c}`;
+  $('lbp').disabled=li===0;$('lbn').disabled=li===lv.sp.length-1};
+const open=(nr,i)=>{lv=V.find(x=>x.nr===nr);li=i;show();$('lb').classList.add('on');$('lbx').focus()};
+const close=()=>{$('lb').classList.remove('on');$('lbi').removeAttribute('src');if(lv)go(lv.nr,li)};
+document.addEventListener('click',e=>{const im=e.target.closest('img[data-v]');if(im&&!e.target.closest('#lb'))open(+im.dataset.v,+im.dataset.i)});
+$('lbp').onclick=()=>{if(li>0){li--;show()}};$('lbn').onclick=()=>{if(li<lv.sp.length-1){li++;show()}};$('lbx').onclick=close;
+$('lb').addEventListener('click',e=>{if(e.target.id==='lb')close()});
+document.addEventListener('keydown',e=>{if(!$('lb').classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')$('lbn').click();if(e.key==='ArrowLeft')$('lbp').click()});
+addEventListener('claude:export',e=>e.detail.setRows('#glance',V.map(v=>({Version:v.nr,Name:v.name,Look:v.look,Pages:v.pages,'Concepts pages':v.con,About:v.text}))));
+}
+</script>
+</body>
+</html>
