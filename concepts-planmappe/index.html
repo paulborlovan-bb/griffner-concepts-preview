@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GRIFFNER Concepts Planmappe – for review</title>
-<meta name="claude:search" content="GRIFFNER Concepts Planmappe: the four plan folders Bold, Calm, Light and Free in one white A4 landscape booklet of 56 pages, with a cover and back like the catalogue 2026, a contents page and running page numbers; to flip through page by page and download as PDF.">
+<meta name="claude:search" content="GRIFFNER Concepts Planmappe: the four plan folders Bold, Calm, Light and Free in one white A4 landscape booklet of 52 pages, with a cover and back like the catalogue 2026, a contents page and running page numbers; to flip through page by page and download as PDF.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap">
 <style>
@@ -23,57 +23,60 @@ button,a{font:inherit;color:inherit}
 .top a:focus-visible,.top button:focus-visible,.nav:focus-visible,.th button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .top button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
 .stage{flex:1;position:relative;display:flex;align-items:center;justify-content:center;padding:18px max(3vw,14px) 10px;touch-action:pan-y pinch-zoom}
-.blatt{position:relative;max-width:100%;max-height:100%;aspect-ratio:841.92/595.92;height:100%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.08),0 14px 40px rgba(0,0,0,.14)}
+.blatt{position:relative;max-width:100%;max-height:100%;aspect-ratio:1683.84/595.92;width:100%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.08),0 14px 40px rgba(0,0,0,.14)}
 .blatt img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.blatt::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(0,0,0,.12);pointer-events:none}
 .nav{position:absolute;top:0;bottom:0;width:50%;background:none;border:0;cursor:pointer;padding:0}
 .nav.l{left:0;cursor:w-resize}.nav.r{right:0;cursor:e-resize}
 .nav span{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.9);border:1px solid var(--line);display:grid;place-items:center;font-size:22px;opacity:0;transition:opacity .2s}
 .nav.l span{left:12px}.nav.r span{right:12px}
 .stage:hover .nav span,.nav:focus-visible span{opacity:1}
 .nav[disabled]{cursor:default}.nav[disabled] span{display:none}
-.blatt.zoom{overflow:hidden;cursor:zoom-out}.blatt.zoom .nav{display:none}.blatt.zoom img{transform:scale(3);transform-origin:var(--ox,50%) var(--oy,50%)}
+.blatt.zoom{overflow:hidden;cursor:zoom-out}.blatt.zoom::after{display:none}.blatt.zoom .nav{display:none}.blatt.zoom img{transform:scale(3.2);transform-origin:var(--ox,50%) var(--oy,50%)}
 .info{flex:none;display:flex;align-items:baseline;justify-content:center;gap:18px;padding:4px 14px 8px;font-size:14px}
 .info .k{letter-spacing:.14em;text-transform:uppercase;font-size:12px;font-weight:500}
 .info .k::before{content:"";display:inline-block;width:9px;height:7px;background:var(--y);margin-right:8px;vertical-align:1px}
 .info .z{color:var(--mut)}
 .th{flex:none;display:flex;gap:8px;overflow-x:auto;padding:8px max(3vw,14px) 14px;scrollbar-width:thin}
-.th button{flex:none;width:112px;padding:0;border:1px solid var(--line);background:#fff;cursor:pointer;opacity:.6;transition:opacity .15s}
+.th button{flex:none;width:150px;padding:0;border:1px solid var(--line);background:#fff;cursor:pointer;opacity:.6;transition:opacity .15s}
 .th button:hover{opacity:.9}.th button[aria-current="true"]{opacity:1;border-color:var(--ink);outline:1px solid var(--ink)}
-.th img{display:block;width:100%;aspect-ratio:841.92/595.92}
+.th img{display:block;width:100%;aspect-ratio:1683.84/595.92}
 .notes{position:fixed;inset:auto 14px 14px auto;max-width:min(440px,calc(100vw - 28px));max-height:min(78vh,640px);overflow:auto;background:#fff;border:1px solid var(--line);padding:22px 24px;z-index:5;box-shadow:0 20px 60px rgba(0,0,0,.18)}
 .notes[hidden]{display:none}
 .notes h2{font-weight:300;font-size:22px;text-transform:uppercase;margin:0 0 10px}
 .notes ul{margin:10px 0 0;padding-left:18px}.notes li{margin:6px 0}
 .notes .x{position:absolute;right:12px;top:10px;background:none;border:0;font-size:22px;cursor:pointer;color:var(--mut)}
 .mut{color:var(--mut)}
-@media(max-width:700px){.top{gap:8px}.top a,.top button{padding:5px 10px;font-size:13px}.top .t{display:none}.th button{width:80px}.notes{inset:auto 8px 8px 8px}.blatt{height:auto;width:100%}}
+@media(max-width:700px){.top{gap:8px}.top .lg,.top .ein{display:none}.top a,.top button{padding:5px 10px;font-size:13px}.top .t{display:none}.th button{width:100px}.notes{inset:auto 8px 8px 8px}}
 @media(prefers-reduced-motion:reduce){.nav span{transition:none}}
 </style>
 </head>
 <body>
 <header class="top">
-  <b>GRIFFNER</b><span class="t">Concepts Planmappe · Bold, Calm, Light, Free · 56 pages, A4 landscape</span><span class="sp"></span>
+  <b>GRIFFNER</b><span class="t">Concepts Planmappe · Bold, Calm, Light, Free · 52 pages, A4 landscape, spreads</span><span class="sp"></span>
   <button type="button" id="lupe" aria-pressed="false">Zoom</button>
   <button type="button" id="hilfe" aria-expanded="false" aria-controls="notes">What's in it</button>
-  <a href="GRIFFNER_Concepts_Planmappe.pdf" download>PDF (21 MB)</a>
+  <a href="GRIFFNER_Concepts_Planmappe_Doppelseiten.pdf" download>PDF<span class="lg"> spreads (21 MB)</span></a>
+  <a class="ein" href="GRIFFNER_Concepts_Planmappe_Einzelseiten.pdf" download title="One page per sheet, for the printer">Single pages (21 MB)</a>
 </header>
-<main class="stage" id="stage" aria-roledescription="carousel" aria-label="Planmappe pages">
-  <div class="blatt" id="blatt"><img id="bild" alt=""><button class="nav l" id="zur" type="button" aria-label="Previous page"><span>‹</span></button><button class="nav r" id="vor" type="button" aria-label="Next page"><span>›</span></button></div>
+<main class="stage" id="stage" aria-roledescription="carousel" aria-label="Planmappe spreads">
+  <div class="blatt" id="blatt"><img id="bild" alt=""><button class="nav l" id="zur" type="button" aria-label="Previous spread"><span>‹</span></button><button class="nav r" id="vor" type="button" aria-label="Next spread"><span>›</span></button></div>
 </main>
 <div class="info" aria-live="polite"><span class="k" id="kap"></span><span id="seiten"></span><span class="z" id="zahl"></span></div>
-<nav class="th" id="th" aria-label="All pages"></nav>
+<nav class="th" id="th" aria-label="All spreads"></nav>
 <aside class="notes" id="notes" hidden>
   <button class="x" type="button" id="zu" aria-label="Close">×</button>
   <h2>The Planmappe booklet</h2>
-  <p class="mut">The four Concepts plan folders in one white booklet, in the order of griffner.com/concepts: Bold p. 3, Calm p. 23, Light p. 34, Free p. 44. Flip with ← → or swipe. Zoom (or Z) shows a page close up: move the mouse to look around, click to leave. The PDF keeps every plan as sharp as the original files.</p>
+  <p class="mut">The four Concepts plan folders in one white booklet, in the order of griffner.com/concepts: Bold p. 3, Calm p. 22, Light p. 32, Free p. 41. Shown spread by spread like the printed booklet. Flip with ← → or swipe. Zoom (or Z) shows a spread close up: move the mouse to look around, click to leave. Both PDFs keep every plan as sharp as the original files.</p>
   <ul>
     <li>Every house page is exactly as delivered: same pictures, same drawings, same resolution.</li>
     <li>Page numbers now run through the whole booklet (same type and place as before). On the Bold variants page the four “Pläne ab Seite …” lines point to the new page numbers.</li>
+    <li>One continuous booklet: the closing logo page of each plan folder is left out, so each house runs straight into the next.</li>
     <li>New: a cover and a back cover like the catalogue 2026, on white, and a contents page. In the PDF the contents lines are links, and each house is a bookmark.</li>
   </ul>
 </aside>
 <script>
-const D=[{"img": "img/s01.jpg", "th": "img/t01.jpg", "seite": "Page 1", "kap": "Cover"}, {"img": "img/s02.jpg", "th": "img/t02.jpg", "seite": "Page 2", "kap": "Contents"}, {"img": "img/s03.jpg", "th": "img/t03.jpg", "seite": "Page 3", "kap": "Bold"}, {"img": "img/s04.jpg", "th": "img/t04.jpg", "seite": "Page 4", "kap": "Bold"}, {"img": "img/s05.jpg", "th": "img/t05.jpg", "seite": "Page 5", "kap": "Bold"}, {"img": "img/s06.jpg", "th": "img/t06.jpg", "seite": "Page 6", "kap": "Bold"}, {"img": "img/s07.jpg", "th": "img/t07.jpg", "seite": "Page 7", "kap": "Bold"}, {"img": "img/s08.jpg", "th": "img/t08.jpg", "seite": "Page 8", "kap": "Bold"}, {"img": "img/s09.jpg", "th": "img/t09.jpg", "seite": "Page 9", "kap": "Bold"}, {"img": "img/s10.jpg", "th": "img/t10.jpg", "seite": "Page 10", "kap": "Bold"}, {"img": "img/s11.jpg", "th": "img/t11.jpg", "seite": "Page 11", "kap": "Bold"}, {"img": "img/s12.jpg", "th": "img/t12.jpg", "seite": "Page 12", "kap": "Bold"}, {"img": "img/s13.jpg", "th": "img/t13.jpg", "seite": "Page 13", "kap": "Bold"}, {"img": "img/s14.jpg", "th": "img/t14.jpg", "seite": "Page 14", "kap": "Bold"}, {"img": "img/s15.jpg", "th": "img/t15.jpg", "seite": "Page 15", "kap": "Bold"}, {"img": "img/s16.jpg", "th": "img/t16.jpg", "seite": "Page 16", "kap": "Bold"}, {"img": "img/s17.jpg", "th": "img/t17.jpg", "seite": "Page 17", "kap": "Bold"}, {"img": "img/s18.jpg", "th": "img/t18.jpg", "seite": "Page 18", "kap": "Bold"}, {"img": "img/s19.jpg", "th": "img/t19.jpg", "seite": "Page 19", "kap": "Bold"}, {"img": "img/s20.jpg", "th": "img/t20.jpg", "seite": "Page 20", "kap": "Bold"}, {"img": "img/s21.jpg", "th": "img/t21.jpg", "seite": "Page 21", "kap": "Bold"}, {"img": "img/s22.jpg", "th": "img/t22.jpg", "seite": "Page 22", "kap": "Bold"}, {"img": "img/s23.jpg", "th": "img/t23.jpg", "seite": "Page 23", "kap": "Calm"}, {"img": "img/s24.jpg", "th": "img/t24.jpg", "seite": "Page 24", "kap": "Calm"}, {"img": "img/s25.jpg", "th": "img/t25.jpg", "seite": "Page 25", "kap": "Calm"}, {"img": "img/s26.jpg", "th": "img/t26.jpg", "seite": "Page 26", "kap": "Calm"}, {"img": "img/s27.jpg", "th": "img/t27.jpg", "seite": "Page 27", "kap": "Calm"}, {"img": "img/s28.jpg", "th": "img/t28.jpg", "seite": "Page 28", "kap": "Calm"}, {"img": "img/s29.jpg", "th": "img/t29.jpg", "seite": "Page 29", "kap": "Calm"}, {"img": "img/s30.jpg", "th": "img/t30.jpg", "seite": "Page 30", "kap": "Calm"}, {"img": "img/s31.jpg", "th": "img/t31.jpg", "seite": "Page 31", "kap": "Calm"}, {"img": "img/s32.jpg", "th": "img/t32.jpg", "seite": "Page 32", "kap": "Calm"}, {"img": "img/s33.jpg", "th": "img/t33.jpg", "seite": "Page 33", "kap": "Calm"}, {"img": "img/s34.jpg", "th": "img/t34.jpg", "seite": "Page 34", "kap": "Light"}, {"img": "img/s35.jpg", "th": "img/t35.jpg", "seite": "Page 35", "kap": "Light"}, {"img": "img/s36.jpg", "th": "img/t36.jpg", "seite": "Page 36", "kap": "Light"}, {"img": "img/s37.jpg", "th": "img/t37.jpg", "seite": "Page 37", "kap": "Light"}, {"img": "img/s38.jpg", "th": "img/t38.jpg", "seite": "Page 38", "kap": "Light"}, {"img": "img/s39.jpg", "th": "img/t39.jpg", "seite": "Page 39", "kap": "Light"}, {"img": "img/s40.jpg", "th": "img/t40.jpg", "seite": "Page 40", "kap": "Light"}, {"img": "img/s41.jpg", "th": "img/t41.jpg", "seite": "Page 41", "kap": "Light"}, {"img": "img/s42.jpg", "th": "img/t42.jpg", "seite": "Page 42", "kap": "Light"}, {"img": "img/s43.jpg", "th": "img/t43.jpg", "seite": "Page 43", "kap": "Light"}, {"img": "img/s44.jpg", "th": "img/t44.jpg", "seite": "Page 44", "kap": "Free"}, {"img": "img/s45.jpg", "th": "img/t45.jpg", "seite": "Page 45", "kap": "Free"}, {"img": "img/s46.jpg", "th": "img/t46.jpg", "seite": "Page 46", "kap": "Free"}, {"img": "img/s47.jpg", "th": "img/t47.jpg", "seite": "Page 47", "kap": "Free"}, {"img": "img/s48.jpg", "th": "img/t48.jpg", "seite": "Page 48", "kap": "Free"}, {"img": "img/s49.jpg", "th": "img/t49.jpg", "seite": "Page 49", "kap": "Free"}, {"img": "img/s50.jpg", "th": "img/t50.jpg", "seite": "Page 50", "kap": "Free"}, {"img": "img/s51.jpg", "th": "img/t51.jpg", "seite": "Page 51", "kap": "Free"}, {"img": "img/s52.jpg", "th": "img/t52.jpg", "seite": "Page 52", "kap": "Free"}, {"img": "img/s53.jpg", "th": "img/t53.jpg", "seite": "Page 53", "kap": "Free"}, {"img": "img/s54.jpg", "th": "img/t54.jpg", "seite": "Page 54", "kap": "Free"}, {"img": "img/s55.jpg", "th": "img/t55.jpg", "seite": "Page 55", "kap": "Free"}, {"img": "img/s56.jpg", "th": "img/t56.jpg", "seite": "Page 56", "kap": "Back cover"}];
+const D=[{"img": "img/s01.jpg", "th": "img/t01.jpg", "seite": "Page 1", "kap": "Cover"}, {"img": "img/s02.jpg", "th": "img/t02.jpg", "seite": "Pages 2–3", "kap": "Contents / Bold"}, {"img": "img/s03.jpg", "th": "img/t03.jpg", "seite": "Pages 4–5", "kap": "Bold"}, {"img": "img/s04.jpg", "th": "img/t04.jpg", "seite": "Pages 6–7", "kap": "Bold"}, {"img": "img/s05.jpg", "th": "img/t05.jpg", "seite": "Pages 8–9", "kap": "Bold"}, {"img": "img/s06.jpg", "th": "img/t06.jpg", "seite": "Pages 10–11", "kap": "Bold"}, {"img": "img/s07.jpg", "th": "img/t07.jpg", "seite": "Pages 12–13", "kap": "Bold"}, {"img": "img/s08.jpg", "th": "img/t08.jpg", "seite": "Pages 14–15", "kap": "Bold"}, {"img": "img/s09.jpg", "th": "img/t09.jpg", "seite": "Pages 16–17", "kap": "Bold"}, {"img": "img/s10.jpg", "th": "img/t10.jpg", "seite": "Pages 18–19", "kap": "Bold"}, {"img": "img/s11.jpg", "th": "img/t11.jpg", "seite": "Pages 20–21", "kap": "Bold"}, {"img": "img/s12.jpg", "th": "img/t12.jpg", "seite": "Pages 22–23", "kap": "Calm"}, {"img": "img/s13.jpg", "th": "img/t13.jpg", "seite": "Pages 24–25", "kap": "Calm"}, {"img": "img/s14.jpg", "th": "img/t14.jpg", "seite": "Pages 26–27", "kap": "Calm"}, {"img": "img/s15.jpg", "th": "img/t15.jpg", "seite": "Pages 28–29", "kap": "Calm"}, {"img": "img/s16.jpg", "th": "img/t16.jpg", "seite": "Pages 30–31", "kap": "Calm"}, {"img": "img/s17.jpg", "th": "img/t17.jpg", "seite": "Pages 32–33", "kap": "Light"}, {"img": "img/s18.jpg", "th": "img/t18.jpg", "seite": "Pages 34–35", "kap": "Light"}, {"img": "img/s19.jpg", "th": "img/t19.jpg", "seite": "Pages 36–37", "kap": "Light"}, {"img": "img/s20.jpg", "th": "img/t20.jpg", "seite": "Pages 38–39", "kap": "Light"}, {"img": "img/s21.jpg", "th": "img/t21.jpg", "seite": "Pages 40–41", "kap": "Light / Free"}, {"img": "img/s22.jpg", "th": "img/t22.jpg", "seite": "Pages 42–43", "kap": "Free"}, {"img": "img/s23.jpg", "th": "img/t23.jpg", "seite": "Pages 44–45", "kap": "Free"}, {"img": "img/s24.jpg", "th": "img/t24.jpg", "seite": "Pages 46–47", "kap": "Free"}, {"img": "img/s25.jpg", "th": "img/t25.jpg", "seite": "Pages 48–49", "kap": "Free"}, {"img": "img/s26.jpg", "th": "img/t26.jpg", "seite": "Pages 50–51", "kap": "Free"}, {"img": "img/s27.jpg", "th": "img/t27.jpg", "seite": "Page 52", "kap": "Back cover"}];
 const bild=document.getElementById('bild'),th=document.getElementById('th'),zur=document.getElementById('zur'),vor=document.getElementById('vor');
 let at=0;
 D.forEach((d,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',d.seite+', '+d.kap);b.innerHTML='<img loading="lazy" alt="" src="'+d.th+'">';b.onclick=()=>geh(i);th.appendChild(b)});
