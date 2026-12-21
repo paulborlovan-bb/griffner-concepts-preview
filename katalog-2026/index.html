@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GRIFFNER print catalogue 2026 – for review</title>
-<meta name="claude:search" content="The GRIFFNER print catalogue 2026, 56 pages A4 landscape, to flip through spread by spread like the printed booklet, for review. Built after the meeting with Hannes: plain embossed-logo cover, forest foreword, Concepts chapter on white with one floor plan per page, projects, services, the 14 days, visit and contact.">
+<meta name="claude:search" content="The GRIFFNER print catalogue 2026, 72 pages A4 landscape, to flip through spread by spread like the printed booklet, for review (round 13 after Hannes's feedback): embossed-logo cover, forest foreword, About timeline and yellow page, Concepts on white with photo, facts, collage and sharp vector floor plans, Floating House over two spreads, the three circles and Schon drin, the full Projektumfang list, the 14 days, visit and imprint. Click Zoom to look closely.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap">
 <style>
@@ -21,7 +21,7 @@ button,a{font:inherit;color:inherit}
 .top a,.top button{background:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px;text-decoration:none;cursor:pointer;white-space:nowrap}
 .top a:hover,.top button:hover{border-color:var(--y)}
 .top a:focus-visible,.top button:focus-visible,.nav:focus-visible,.th button:focus-visible{outline:2px solid var(--y);outline-offset:3px}
-.stage{flex:1;position:relative;display:flex;align-items:center;justify-content:center;padding:18px max(3vw,14px) 10px;touch-action:pan-y}
+.stage{flex:1;position:relative;display:flex;align-items:center;justify-content:center;padding:18px max(3vw,14px) 10px;touch-action:pan-y pinch-zoom}
 .blatt{position:relative;max-width:100%;max-height:100%;aspect-ratio:2880/1018;width:100%;box-shadow:0 18px 50px rgba(0,0,0,.55)}
 .blatt img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .18s}
 .blatt::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(0,0,0,.25);pointer-events:none}
@@ -31,6 +31,8 @@ button,a{font:inherit;color:inherit}
 .nav.l span{left:12px}.nav.r span{right:12px}
 .stage:hover .nav span,.nav:focus-visible span{opacity:1}
 .nav[disabled]{cursor:default}.nav[disabled] span{display:none}
+.blatt.zoom{overflow:hidden;cursor:zoom-out}.blatt.zoom::after{display:none}.blatt.zoom .nav{display:none}.blatt.zoom img{transform:scale(2.8);transform-origin:var(--ox,50%) var(--oy,50%);transition:none}
+.top button[aria-pressed=true]{border-color:var(--y);color:var(--y)}
 .info{flex:none;display:flex;align-items:baseline;justify-content:center;gap:18px;padding:4px 14px 8px;font-size:14px}
 .info .k{color:var(--y);letter-spacing:.14em;text-transform:uppercase;font-size:12px;font-weight:400}
 .info .z{color:var(--mut)}
@@ -50,9 +52,10 @@ button,a{font:inherit;color:inherit}
 </head>
 <body>
 <header class="top">
-  <b>GRIFFNER</b><span class="t">Print catalogue 2026 · 56 pages, A4 landscape · draft for review</span><span class="sp"></span>
+  <b>GRIFFNER</b><span class="t">Print catalogue 2026 · 72 pages, A4 landscape · draft for review, round 13</span><span class="sp"></span>
+  <button type="button" id="lupe" aria-pressed="false">Zoom</button>
   <button type="button" id="hilfe" aria-expanded="false" aria-controls="notes">What's in it</button>
-  <a href="GRIFFNER_Catalogue_2026_print_draft.pdf" download>PDF (9 MB)</a>
+  <a href="GRIFFNER_Catalogue_2026_print_draft.pdf" download>PDF (58 MB)</a>
 </header>
 <main class="stage" id="stage" aria-roledescription="carousel" aria-label="Catalogue spreads">
   <div class="blatt" id="blatt"><img id="bild" alt=""><button class="nav l" id="zur" type="button" aria-label="Previous spread"><span>‹</span></button><button class="nav r" id="vor" type="button" aria-label="Next spread"><span>›</span></button></div>
@@ -61,27 +64,28 @@ button,a{font:inherit;color:inherit}
 <nav class="th" id="th" aria-label="All spreads"></nav>
 <aside class="notes" id="notes" hidden>
   <button class="x" type="button" id="zu" aria-label="Close">×</button>
-  <h2>This version</h2>
-  <p class="mut">Built on version 8 “Magazine path”, after the meeting on 21 December. Flip with ← → or swipe; the page numbers are the printed ones.</p>
+  <h2>This version (round 13)</h2>
+  <p class="mut">Hannes's and Paul's feedback on the 56-page draft, 21 December. Flip with ← → or swipe; the page numbers are the printed ones. Zoom (or Z) shows a spread close up: move the mouse to look around, click to leave.</p>
   <ul>
-    <li>Cover: only the logo in the middle (for embossing), “built different”, griffner.com and 2026.</li>
-    <li>Foreword on a full-page forest picture.</li>
-    <li>The big chapter word only once per chapter, on its first page, cut a little by the edge. Almost no lines.</li>
-    <li>Concepts on white: one floor per page, ground floor left, upper floor right.</li>
-    <li>No Investment chapter (prices change).</li>
-    <li>Projects: many houses on one page, the Floating House over a spread, then Haus am Waldrand, mit Weitblick, am Pfarrhof and am Hang.</li>
-    <li>Services in full, the 14 days over one spread, Day 15, Visit as a spread with Floating House photos, show houses next to “Lass uns über dein Haus sprechen.”</li>
-    <li>Back cover: logo and griffner.com.</li>
-    <li>Every photo at 300 dpi or more for print.</li>
+    <li>Cover: only the logo, exactly in the middle, grey on black for embossing, “built different” small and grey.</li>
+    <li>Foreword on a denser forest, the whole foreword in one paragraph. Contents in capitals.</li>
+    <li>About: new opening “Lern GRIFFNER kennen.”, the timeline as rows (picture, year, sentence), page 7 all yellow.</li>
+    <li>All small lead-in lines to the next page are gone. Chapter labels bigger. Every page on the same top, bottom, left and right lines.</li>
+    <li>Each Concept: a full photo with its name, a page with all facts, a picture spread across the fold, then the floor plans (vector, sharp when zoomed) and the other variants side by side.</li>
+    <li>Projects: longer text, a mixed photo wall, the Floating House over two spreads with the Studio F. A. Porsche quote, four houses with two large pictures each.</li>
+    <li>Services: the three circles and “Schon drin.” as on the website, plus the full “Dein Ausbau” list from griffner.com/services/projektumfang (4 pages).</li>
+    <li>Journey: a large picture of Gregor. Visit: one picture across the fold, longer texts, a new imprint page with the legal details.</li>
+    <li>Back cover: large “built different”, the GRIFFNER wordmark bottom right.</li>
+    <li>Viewer pictures and the PDF are about twice as sharp as before.</li>
   </ul>
 </aside>
 <script>
-const D=[{"img":"img/s01.jpg","th":"img/t01.jpg","seiten":"Page 1","kap":"Cover"},{"img":"img/s02.jpg","th":"img/t02.jpg","seiten":"Pages 2–3","kap":"Foreword / Contents"},{"img":"img/s03.jpg","th":"img/t03.jpg","seiten":"Pages 4–5","kap":"About"},{"img":"img/s04.jpg","th":"img/t04.jpg","seiten":"Pages 6–7","kap":"About"},{"img":"img/s05.jpg","th":"img/t05.jpg","seiten":"Pages 8–9","kap":"Concepts"},{"img":"img/s06.jpg","th":"img/t06.jpg","seiten":"Pages 10–11","kap":"Concepts"},{"img":"img/s07.jpg","th":"img/t07.jpg","seiten":"Pages 12–13","kap":"Concepts"},{"img":"img/s08.jpg","th":"img/t08.jpg","seiten":"Pages 14–15","kap":"Concepts"},{"img":"img/s09.jpg","th":"img/t09.jpg","seiten":"Pages 16–17","kap":"Concepts"},{"img":"img/s10.jpg","th":"img/t10.jpg","seiten":"Pages 18–19","kap":"Concepts"},{"img":"img/s11.jpg","th":"img/t11.jpg","seiten":"Pages 20–21","kap":"Concepts"},{"img":"img/s12.jpg","th":"img/t12.jpg","seiten":"Pages 22–23","kap":"Concepts"},{"img":"img/s13.jpg","th":"img/t13.jpg","seiten":"Pages 24–25","kap":"Concepts"},{"img":"img/s14.jpg","th":"img/t14.jpg","seiten":"Pages 26–27","kap":"Concepts"},{"img":"img/s15.jpg","th":"img/t15.jpg","seiten":"Pages 28–29","kap":"Concepts"},{"img":"img/s16.jpg","th":"img/t16.jpg","seiten":"Pages 30–31","kap":"Concepts"},{"img":"img/s17.jpg","th":"img/t17.jpg","seiten":"Pages 32–33","kap":"Projects"},{"img":"img/s18.jpg","th":"img/t18.jpg","seiten":"Pages 34–35","kap":"Projects"},{"img":"img/s19.jpg","th":"img/t19.jpg","seiten":"Pages 36–37","kap":"Projects"},{"img":"img/s20.jpg","th":"img/t20.jpg","seiten":"Pages 38–39","kap":"Projects"},{"img":"img/s21.jpg","th":"img/t21.jpg","seiten":"Pages 40–41","kap":"Services"},{"img":"img/s22.jpg","th":"img/t22.jpg","seiten":"Pages 42–43","kap":"Services"},{"img":"img/s23.jpg","th":"img/t23.jpg","seiten":"Pages 44–45","kap":"Services"},{"img":"img/s24.jpg","th":"img/t24.jpg","seiten":"Pages 46–47","kap":"Journey"},{"img":"img/s25.jpg","th":"img/t25.jpg","seiten":"Pages 48–49","kap":"Journey"},{"img":"img/s26.jpg","th":"img/t26.jpg","seiten":"Pages 50–51","kap":"Journey"},{"img":"img/s27.jpg","th":"img/t27.jpg","seiten":"Pages 52–53","kap":"Visit"},{"img":"img/s28.jpg","th":"img/t28.jpg","seiten":"Pages 54–55","kap":"Visit"},{"img":"img/s29.jpg","th":"img/t29.jpg","seiten":"Page 56","kap":"Back cover"}];
+const D=[{"img":"img/s01.jpg","th":"img/t01.jpg","seiten":"Page 1","kap":"Cover"},{"img":"img/s02.jpg","th":"img/t02.jpg","seiten":"Pages 2–3","kap":"Foreword / Contents"},{"img":"img/s03.jpg","th":"img/t03.jpg","seiten":"Pages 4–5","kap":"About"},{"img":"img/s04.jpg","th":"img/t04.jpg","seiten":"Pages 6–7","kap":"About"},{"img":"img/s05.jpg","th":"img/t05.jpg","seiten":"Pages 8–9","kap":"Concepts"},{"img":"img/s06.jpg","th":"img/t06.jpg","seiten":"Pages 10–11","kap":"Concepts"},{"img":"img/s07.jpg","th":"img/t07.jpg","seiten":"Pages 12–13","kap":"Concepts"},{"img":"img/s08.jpg","th":"img/t08.jpg","seiten":"Pages 14–15","kap":"Concepts"},{"img":"img/s09.jpg","th":"img/t09.jpg","seiten":"Pages 16–17","kap":"Concepts"},{"img":"img/s10.jpg","th":"img/t10.jpg","seiten":"Pages 18–19","kap":"Concepts"},{"img":"img/s11.jpg","th":"img/t11.jpg","seiten":"Pages 20–21","kap":"Concepts"},{"img":"img/s12.jpg","th":"img/t12.jpg","seiten":"Pages 22–23","kap":"Concepts"},{"img":"img/s13.jpg","th":"img/t13.jpg","seiten":"Pages 24–25","kap":"Concepts"},{"img":"img/s14.jpg","th":"img/t14.jpg","seiten":"Pages 26–27","kap":"Concepts"},{"img":"img/s15.jpg","th":"img/t15.jpg","seiten":"Pages 28–29","kap":"Concepts"},{"img":"img/s16.jpg","th":"img/t16.jpg","seiten":"Pages 30–31","kap":"Concepts"},{"img":"img/s17.jpg","th":"img/t17.jpg","seiten":"Pages 32–33","kap":"Concepts"},{"img":"img/s18.jpg","th":"img/t18.jpg","seiten":"Pages 34–35","kap":"Concepts"},{"img":"img/s19.jpg","th":"img/t19.jpg","seiten":"Pages 36–37","kap":"Concepts"},{"img":"img/s20.jpg","th":"img/t20.jpg","seiten":"Pages 38–39","kap":"Concepts"},{"img":"img/s21.jpg","th":"img/t21.jpg","seiten":"Pages 40–41","kap":"Projects"},{"img":"img/s22.jpg","th":"img/t22.jpg","seiten":"Pages 42–43","kap":"Projects"},{"img":"img/s23.jpg","th":"img/t23.jpg","seiten":"Pages 44–45","kap":"Projects"},{"img":"img/s24.jpg","th":"img/t24.jpg","seiten":"Pages 46–47","kap":"Projects"},{"img":"img/s25.jpg","th":"img/t25.jpg","seiten":"Pages 48–49","kap":"Projects"},{"img":"img/s26.jpg","th":"img/t26.jpg","seiten":"Pages 50–51","kap":"Services"},{"img":"img/s27.jpg","th":"img/t27.jpg","seiten":"Pages 52–53","kap":"Services"},{"img":"img/s28.jpg","th":"img/t28.jpg","seiten":"Pages 54–55","kap":"Services"},{"img":"img/s29.jpg","th":"img/t29.jpg","seiten":"Pages 56–57","kap":"Services"},{"img":"img/s30.jpg","th":"img/t30.jpg","seiten":"Pages 58–59","kap":"Services"},{"img":"img/s31.jpg","th":"img/t31.jpg","seiten":"Pages 60–61","kap":"Journey"},{"img":"img/s32.jpg","th":"img/t32.jpg","seiten":"Pages 62–63","kap":"Journey"},{"img":"img/s33.jpg","th":"img/t33.jpg","seiten":"Pages 64–65","kap":"Journey"},{"img":"img/s34.jpg","th":"img/t34.jpg","seiten":"Pages 66–67","kap":"Visit"},{"img":"img/s35.jpg","th":"img/t35.jpg","seiten":"Pages 68–69","kap":"Visit"},{"img":"img/s36.jpg","th":"img/t36.jpg","seiten":"Pages 70–71","kap":"Visit / Imprint"},{"img":"img/s37.jpg","th":"img/t37.jpg","seiten":"Page 72","kap":"Back cover"}];
 const bild=document.getElementById('bild'),th=document.getElementById('th'),zur=document.getElementById('zur'),vor=document.getElementById('vor');
 let at=0;
 D.forEach((d,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',d.seiten+', '+d.kap);b.innerHTML='<img loading="lazy" alt="" src="'+d.th+'">';b.onclick=()=>geh(i);th.appendChild(b)});
 const vorlad=i=>{if(D[i]){const im=new Image();im.src=D[i].img}};
-function geh(i,ohneHash){i=Math.max(0,Math.min(D.length-1,i));at=i;const d=D[i];
+function geh(i,ohneHash){i=Math.max(0,Math.min(D.length-1,i));at=i;const d=D[i];zoom(false);
   bild.src=d.img;bild.alt=d.seiten+' – '+d.kap;
   document.getElementById('kap').textContent=d.kap;document.getElementById('seiten').textContent=d.seiten;document.getElementById('zahl').textContent=(i+1)+' / '+D.length;
   zur.disabled=i===0;vor.disabled=i===D.length-1;
@@ -89,10 +93,16 @@ function geh(i,ohneHash){i=Math.max(0,Math.min(D.length-1,i));at=i;const d=D[i];
   th.children[i].scrollIntoView({block:'nearest',inline:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
   if(!ohneHash)history.replaceState(null,'','#'+(i+1));vorlad(i+1);vorlad(i-1)}
 zur.onclick=()=>geh(at-1);vor.onclick=()=>geh(at+1);
+const blatt=document.getElementById('blatt'),lupe=document.getElementById('lupe');
+const zoom=an=>{blatt.classList.toggle('zoom',an);lupe.setAttribute('aria-pressed',an)};
+lupe.onclick=()=>zoom(!blatt.classList.contains('zoom'));
+blatt.addEventListener('mousemove',e=>{if(!blatt.classList.contains('zoom'))return;const r=blatt.getBoundingClientRect();
+  blatt.style.setProperty('--ox',((e.clientX-r.left)/r.width*100).toFixed(2)+'%');blatt.style.setProperty('--oy',((e.clientY-r.top)/r.height*100).toFixed(2)+'%')});
+blatt.addEventListener('click',e=>{if(blatt.classList.contains('zoom')&&e.target===bild)zoom(false)});
 addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;
   if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();geh(at+1)}
   else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();geh(at-1)}
-  else if(e.key==='Home')geh(0);else if(e.key==='End')geh(D.length-1);else if(e.key==='Escape')zeig(false)});
+  else if(e.key==='z'||e.key==='Z')zoom(!blatt.classList.contains('zoom'));else if(e.key==='Home')geh(0);else if(e.key==='End')geh(D.length-1);else if(e.key==='Escape')zeig(false)});
 let x0=null,y0=0;const st=document.getElementById('stage');
 st.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
 st.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;
