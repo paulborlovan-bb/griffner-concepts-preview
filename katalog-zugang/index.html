@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="https://framerusercontent.com/images/xSSrHSrWxb2ceO94SyNFR0XgKk.png">
+<title>Katalog: online oder PDF / GRIFFNER (Entwurf)</title>
+<link rel="stylesheet" href="schrift.css">
+<link rel="stylesheet" href="stil.css?v=3">
+</head>
+<!-- Entwurf 2026-12-23 (Paul): Wie zeigen wir auf griffner.com/catalogue den Online-Katalog und das PDF?
+     Ansicht 1 = /catalogue (vor dem Formular), Ansicht 2 = /catalogue/thank-you (nach dem Formular). Es wird nichts gesendet. -->
+<body data-ansicht="1">
+<header class="kopf">
+  <span class="menu" aria-hidden="true"><i></i><i></i><b>Menu</b></span>
+  <span class="logo"><i></i><span class="wm" role="img" aria-label="GRIFFNER"></span></span>
+  <span class="lab ul kopf__k">Catalogue</span>
+</header>
+
+<main class="a1" data-a="1">
+  <section class="held">
+    <div class="held__t">
+      <p class="lab">Der GRIFFNER Katalog</p>
+      <h1>Dein Hausbau beginnt mit diesem Katalog.</h1>
+      <p class="txt">Alle Häuser und der komplette Leistungsumfang. Kostenlos, unverbindlich und ehrlicher als alles, was du sonst in die Hand bekommst.</p>
+      <a class="kn" href="#order"><span>Jetzt bestellen</span><em>↓</em></a>
+    </div>
+    <div class="duo">
+      <div class="fenster lauf" aria-hidden="true"><div><img src="img/online-1.webp" alt=""><img src="img/online-2.webp" alt=""><img src="img/online-3.webp" alt=""><img src="img/online-4.webp" alt=""><img src="img/online-1.webp" alt=""></div></div>
+      <div class="heft"><i></i><img src="img/pdf-08.webp" alt="Seite aus dem GRIFFNER Katalog"></div>
+      <span class="lab blatt">Durchblättern</span>
+      <p class="lab duo__l">Online und als PDF</p>
+    </div>
+  </section>
+  <section class="form" id="order">
+    <div class="form__f">
+      <p class="lab">Katalog bestellen</p><h2>In einer Minute bei dir.</h2>
+      <div class="felder">
+        <label><span class="lab">Vorname</span><i>Vorname</i></label><label><span class="lab">Nachname</span><i>Nachname</i></label>
+        <label><span class="lab">Telefon</span><i>+43 664 123 45 67</i></label><label><span class="lab">E-Mail</span><i>name@mail.at</i></label>
+        <label><span class="lab">Postleitzahl</span><i>z. B. 9112</i></label><label><span class="lab">Wohnort</span><i>z. B. Griffen</i></label>
+      </div>
+      <p class="klein">Der Rest des Formulars bleibt, wie er heute ist.</p>
+      <button type="button" class="kn kn--s" data-zu="2"><span>Katalog kostenlos bestellen</span><em>→</em></button>
+    </div>
+  </section>
+</main>
+
+<main class="a2" data-a="2" hidden>
+  <p class="lab gelb"><i></i>Los geht’s</p>
+  <h1>Inspiration für <span>dein Zuhause<b>.</b></span></h1>
+  <div class="wahl">
+    <a class="tuer tuer--o" href="https://griffner-katalog.pages.dev/v2" target="_blank" rel="noopener">
+      <div class="fenster lauf"><div><img src="img/online-1.webp" alt="Titelseite des Online-Katalogs"><img src="img/online-2.webp" alt=""><img src="img/online-3.webp" alt=""><img src="img/online-4.webp" alt=""><img src="img/online-1.webp" alt=""></div></div>
+      <span class="kn"><span>Katalog online ansehen</span><em>→</em></span>
+      <span class="fakt">Mit Filmen, auf jedem Gerät.</span>
+    </a>
+    <a class="tuer tuer--p" href="GRIFFNER_Katalog_2026.pdf" download>
+      <div class="heft"><i></i><img src="img/pdf-08.webp" alt="Seite aus dem Katalog als PDF"></div>
+      <span class="kn kn--l"><span>PDF herunterladen</span><em>↓</em></span>
+      <span class="fakt">82 Seiten, 16 MB. Zum Behalten.</span>
+    </a>
+    <div class="bei"><p class="txt">Dein Katalog liegt bereit. Nimm dir Zeit dafür, es lohnt sich.</p><span class="lab ul">Zur Startseite&nbsp; →</span></div>
+  </div>
+</main>
+
+<nav class="dr" aria-label="Nur im Entwurf"><span>Entwurf</span><button type="button" data-zu="1">1 Katalogseite</button><button type="button" data-zu="2">2 Nach dem Formular</button></nav>
+<script>
+const B=document.body,zeig=n=>{B.dataset.ansicht=n;document.querySelectorAll('[data-a]').forEach(m=>m.hidden=m.dataset.a!==n);
+  document.querySelectorAll('.dr [data-zu]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.zu===n));scrollTo(0,0)};
+document.querySelectorAll('[data-zu]').forEach(b=>b.onclick=()=>{zeig(b.dataset.zu);history.replaceState(0,'',b.dataset.zu==='2'?'#danke':location.pathname)});
+zeig(location.hash==='#danke'?'2':'1');
+</script>
+</body>
+</html>

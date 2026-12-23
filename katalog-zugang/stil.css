@@ -1,0 +1,99 @@
+/* Maße von griffner.com (1470 breit: Titel 81, Text 17,5, Label 12; Handy: 40, 16, 10). --e hält alles in einem Fenster. */
+*{box-sizing:border-box;margin:0}
+:root{--g:#FFB200;--e:min(1vw,1.88svh);--r:calc(var(--e)*5.44);--t:calc(var(--e)*5.5);--x:max(15px,calc(var(--e)*1.19));--l:max(10px,calc(var(--e)*.818))}
+html{background:#000;color:#fff;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font:400 var(--x)/1.45 "Ofelia Text",system-ui,sans-serif;min-height:100svh;overflow-x:hidden}
+[hidden]{display:none!important}
+img{display:block;width:100%}a{color:inherit;text-decoration:none}
+h1{font:350 var(--t)/1.02 "Ofelia Display",sans-serif;text-transform:uppercase;letter-spacing:0;text-wrap:balance}
+.lab{font:500 var(--l)/1.2 "Ofelia Text",sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.ul{border-bottom:1px solid currentColor;padding-bottom:5px;display:inline-block}
+.kopf{position:absolute;inset:0 0 auto;height:calc(var(--e)*7);z-index:5;padding:0 var(--r)}
+.kopf__k{position:absolute;right:5.44vw;top:calc(var(--e)*2.2)}
+.logo{position:absolute;left:50%;top:14px;translate:-50% 0;width:calc(var(--e)*4.9);display:grid;gap:7px}
+.logo>i{aspect-ratio:5/4;background:var(--g)}
+.wm{aspect-ratio:1000/127.11;background:#fff;-webkit-mask:url(img/wortmarke.svg) center/contain no-repeat;mask:url(img/wortmarke.svg) center/contain no-repeat}
+.menu{position:absolute;left:18px;top:34px;display:grid;gap:6px;justify-items:start}
+.menu i{height:1px;width:28px;background:#fff}.menu i+i{width:16px}
+.menu b{font:500 var(--l)/1.2 "Ofelia Text";letter-spacing:.2em;text-transform:uppercase;writing-mode:vertical-rl;rotate:180deg;margin:12px 0 0 7px}
+
+.kn{display:inline-flex;align-items:center;justify-content:space-between;gap:1.6em;background:#fff;color:#000;border:1px solid #fff;height:max(52px,calc(var(--e)*3.8));padding:0 calc(var(--e)*2);font:500 var(--l)/1.2 "Ofelia Text",sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:background .3s,color .3s}
+.kn em{font-style:normal;transition:translate .35s cubic-bezier(.2,.8,.2,1)}
+.kn--l{background:transparent;color:#fff}
+.kn--s{background:#000;border-color:#000;color:#fff}
+:is(a,button):focus-visible{outline:2px solid var(--g);outline-offset:4px}
+
+.fenster{overflow:hidden;aspect-ratio:16/9;background:#111}
+.heft{position:relative;aspect-ratio:1.4147}
+.heft img{position:relative;height:100%;object-fit:cover}
+.heft i{position:absolute;inset:0;background:#1b1b1b;border:1px solid #3a3a3a;rotate:3deg;translate:1.6% 2%}
+
+/* 1 Katalogseite */
+.held{position:relative;min-height:100svh;padding:calc(var(--e)*13.6) 0 calc(var(--e)*4) 5.44vw;display:grid;grid-template-columns:calc(var(--e)*57) 1fr}
+.held__t{display:grid;justify-items:start;align-content:start}
+.held h1{margin:calc(var(--e)*2.1) 0 calc(var(--e)*2.6);text-wrap:initial}
+.held .txt{max-width:30em}
+.held .kn{margin-top:calc(var(--e)*2.4)}
+.duo{position:relative;align-self:start;justify-self:end;width:min(100%,calc(var(--e)*42));margin-top:calc(var(--e)*.4)}
+.duo .fenster{width:100%;aspect-ratio:16/10}
+.duo .fenster img{height:100%;object-fit:cover;object-position:0 50%}
+.duo .heft{width:44%;margin:-15% 5.44vw 0 auto}
+.duo__l{position:absolute;left:0;bottom:0}
+.blatt{position:absolute;left:calc(var(--e)*1);top:calc(var(--e)*1);z-index:1;background:#000;padding:8px 10px;font-size:max(9px,calc(var(--l)*.85))}
+.form{padding:calc(var(--e)*4) 0 calc(var(--e)*8);display:grid;justify-items:end}
+.form__f{width:63.3vw;background:var(--g);color:#000;padding:calc(var(--e)*4.4)}
+.form h2{font:500 max(17px,calc(var(--e)*1.34))/1.1 "Ofelia Display";letter-spacing:.04em;text-transform:uppercase;margin-top:8px}
+.felder{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--e)*2.4) calc(var(--e)*4.2);margin:calc(var(--e)*2.4) 0}
+.felder label{display:grid;gap:.7em;border-bottom:1px solid #000;padding-bottom:.6em}
+.felder i{font:350 max(19px,calc(var(--e)*1.7))/1.2 "Ofelia Display";opacity:.5}
+.klein{margin-bottom:1.4em}
+
+/* 2 Nach dem Formular */
+.a2{min-height:100svh;padding:calc(var(--e)*9.4) 5.44vw calc(var(--e)*3)}
+.a2 .gelb{color:var(--g);display:flex;align-items:center;gap:14px}.gelb i{width:32px;height:1px;background:var(--g)}
+.a2 h1{margin:calc(var(--e)*1.1) 0 calc(var(--e)*2.7)}
+.a2 h1 span{white-space:nowrap}.a2 h1 b{font-weight:inherit;color:var(--g)}
+.wahl{--h:calc(var(--e)*20.6);display:grid;grid-template-columns:calc(var(--h)*1.7778) calc(var(--h)*1.4147) 1fr;gap:calc(var(--e)*3)}
+.tuer{display:grid;align-content:start}
+.tuer .kn{width:100%;margin-top:calc(var(--e)*1.6)}
+.fakt{margin-top:calc(var(--e)*.9);color:#a6a6a6;font-size:max(14px,calc(var(--e)*1.05))}
+.bei{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;height:calc(var(--h) + 2px)}
+
+/* der Online-Katalog bewegt sich, das PDF liegt still */
+.lauf>div{height:100%;animation:blatt 14s cubic-bezier(.7,0,.2,1) infinite}
+.lauf img{height:100%;object-fit:cover}
+@keyframes blatt{0%,18%{transform:none}25%,43%{transform:translateY(-100%)}50%,68%{transform:translateY(-200%)}75%,93%{transform:translateY(-300%)}100%{transform:translateY(-400%)}}
+.tuer .fenster,.tuer .heft,.duo .fenster,.duo .heft{animation:auf 1.1s cubic-bezier(.7,0,.2,1) both}
+.tuer--p .heft,.duo .heft{animation-name:legen;animation-delay:.25s}
+@keyframes auf{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes legen{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.heft i{animation:zweites 1s .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes zweites{from{rotate:0deg;translate:0 0}}
+@media (hover:hover){.tuer:hover .kn em{translate:6px 0}.tuer--p:hover .kn em{translate:0 5px}.tuer:hover .kn{background:var(--g);border-color:var(--g);color:#000}.held .kn:hover{background:var(--g);border-color:var(--g)}}
+
+@media (max-aspect-ratio:1/1){
+  :root{--e:min(1vw,.62svh);--t:clamp(34px,min(10.26vw,4.75svh),80px);--x:clamp(15px,1.9vw,18px);--l:clamp(10px,1.4vw,12px)}
+  .kopf{padding:0 6.2vw}.menu{left:12px;top:26px}.menu b{display:none}.kopf__k{right:6.2vw;top:22px}.logo{width:clamp(62px,10vw,84px)}
+  .held{display:block;padding:clamp(112px,15.6svh,190px) 6.2vw 32px;min-height:0}
+  .held h1{margin:26px 0 30px}
+  .held .kn{width:100%;margin:22px 0 0}
+  .held{display:flex;flex-direction:column}.held__t{display:contents}
+  .duo{order:3;margin:0 -6.2vw 26px 0}.held .txt{order:4;max-width:34em}.held .kn{order:5}
+  .duo .fenster{aspect-ratio:16/9}
+  .duo{width:auto;justify-self:auto}.duo .heft{width:42%;margin:-14% 6.2vw 0 auto}.duo__l{left:0;bottom:2px}
+  .form__f{width:93.8vw;padding:7vw 6.2vw}.felder{gap:22px 6vw}.form .kn{width:100%}
+  .a2{padding:clamp(108px,15svh,190px) 6.2vw 84px}
+  .a2 h1{margin:14px 0 clamp(16px,2.6svh,34px)}
+  .wahl{grid-template-columns:1fr;gap:clamp(20px,3svh,44px)}
+  .tuer .kn{margin-top:12px}.fakt{margin-top:9px}
+  .tuer--p{grid-template-columns:32% 1fr;column-gap:6vw;align-items:center}
+  .tuer--p .heft{grid-row:1/3}.tuer--p .kn{margin:0;align-self:end;padding:0 16px}.tuer--p .fakt{align-self:start}
+  .bei{height:auto;gap:18px}
+}
+@media (max-width:520px){.felder{grid-template-columns:1fr}.tuer--p .kn{letter-spacing:.12em;gap:.6em}.bei .txt{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+
+.dr{position:fixed;right:14px;bottom:14px;z-index:9;display:flex;gap:2px;align-items:center;background:#1c1c1c;font:400 12px/1 "Ofelia Text";color:#9a9a9a;padding:3px}
+.dr span{padding:0 9px}.dr button{font:inherit;color:#fff;background:none;border:0;padding:9px 11px;cursor:pointer}.dr [aria-pressed=true]{background:#fff;color:#000}
+@media (max-aspect-ratio:1/1) and (max-width:640px){.dr{position:static;justify-content:center;border-top:1px solid #000}}
